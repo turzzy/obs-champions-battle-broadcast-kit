@@ -1,0 +1,53 @@
+{
+	"Name": "対戦配信",
+	"Description": "チャンピオンズ対戦配信キットの Stream Deck キーです。相手の選出：見せ合いの相手6匹をキーに出し、相手が出したポケモンを押して印を付けます。大会：名前と点つきの＋1、取消、次の試合を開始（長押し）、配信する映像。個人配信：名前モザイク、選択カバー、見どころ、カウンター、一覧を消去、今日の勝敗。OBS のプラグインと obs-websocket が必要です。",
+	"Category": "対戦配信",
+	"com.champions-battle-broadcast-kit.deck.slot": {
+		"Name": "相手のポケモン",
+		"Tooltip": "相手の6匹のうち1匹を表示します。押すと選出の印を付け、もう一度押すと外します。"
+	},
+	"com.champions-battle-broadcast-kit.deck.clear": {
+		"Name": "相手の選出の印を消す",
+		"Tooltip": "相手の6匹に付けた印をすべて消します。"
+	},
+	"com.champions-battle-broadcast-kit.deck.score": {
+		"Name": "大会：＋1",
+		"Tooltip": "左か右の選手に1点入れます（キーに名前と点）。ドックの［＋1］と同じです。"
+	},
+	"com.champions-battle-broadcast-kit.deck.undo": {
+		"Name": "大会：直前の＋1を取消",
+		"Tooltip": "直前の＋1を取り消します。"
+	},
+	"com.champions-battle-broadcast-kit.deck.next": {
+		"Name": "大会：次の試合を開始",
+		"Tooltip": "1秒長押しで、下書きの2人を配信に出します（［次の試合を開始］と同じ）。"
+	},
+	"com.champions-battle-broadcast-kit.deck.feed": {
+		"Name": "大会：配信する映像",
+		"Tooltip": "左の選手・右の選手・観戦の画面を配信に出します。"
+	},
+	"com.champions-battle-broadcast-kit.deck.namemask": {
+		"Name": "名前モザイク",
+		"Tooltip": "名前モザイクのオン・オフを切り替えます（キーに今の状態）。ドックやホットキーと同じです。"
+	},
+	"com.champions-battle-broadcast-kit.deck.cover": {
+		"Name": "選択カバー",
+		"Tooltip": "選択カバーのオン・オフを切り替えます（キーに今の状態）。隠す範囲（技のみ・全体）は OBS の設定どおりで、キーに出ます。"
+	},
+	"com.champions-battle-broadcast-kit.deck.marker": {
+		"Name": "見どころを記録",
+		"Tooltip": "配信・録画中に、今の時刻を見どころとして保存します（録画中は章も入ります）。"
+	},
+	"com.champions-battle-broadcast-kit.deck.counter": {
+		"Name": "カウンターを加算",
+		"Tooltip": "配信中のシーンのカウンターに1を足します（キーに名前と数）。"
+	},
+	"com.champions-battle-broadcast-kit.deck.clearlists": {
+		"Name": "一覧を消去",
+		"Tooltip": "選出一覧を、次の見せ合いまで消します。"
+	},
+	"com.champions-battle-broadcast-kit.deck.record": {
+		"Name": "今日の勝敗",
+		"Tooltip": "配信中のシーンの今日の勝敗に、勝ち・負け・引き分け・直前を戻すを入れます（キーに本日の成績）。"
+	}
+}

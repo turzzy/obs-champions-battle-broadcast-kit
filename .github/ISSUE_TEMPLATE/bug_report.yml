@@ -1,0 +1,52 @@
+name: Bug report / 不具合の報告
+description: Report an issue with an existing feature. / 既存機能の不具合を報告します。
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Japanese or English is fine. / 日本語でも英語でもかまいません。
+        Please don't post screenshots that show other players' names. / ほかの人の名前が写った画像は貼らないでください。
+  - type: input
+    id: kit
+    attributes:
+      label: Kit version / キットのバージョン
+      description: Dock → Setup / Test → About this plugin / ドック →［設定・テスト］→「このプラグインについて」
+      placeholder: 0.11.0
+    validations:
+      required: true
+  - type: input
+    id: obs
+    attributes:
+      label: OBS version / OBS のバージョン
+      placeholder: "31.1.1"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: "macOS 15 (Apple silicon) / Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps / 手順
+      description: List the steps needed to reproduce the issue. / 不具合を再現する手順を記載してください。
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual / 期待した結果と実際の結果
+    validations:
+      required: true
+  - type: input
+    id: log
+    attributes:
+      label: OBS log URL / OBS のログの URL
+      description: "OBS: Help → Log Files → Upload Current Log File / OBS の［ヘルプ］→［ログファイル］→［現在のログファイルをアップロード］"

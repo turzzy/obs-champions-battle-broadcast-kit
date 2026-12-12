@@ -1,0 +1,20 @@
+# 更新履歴 / Changelog
+
+## 0.11.0 Beta 5
+
+チャンピオンズ対戦配信キットの初回配布版です。OBS Studio の表示言語に応じて日本語または英語で利用できます。<br>
+This is the first distribution of Champions Battle Broadcast Kit. The interface follows the OBS Studio language and is available in Japanese and English.
+
+| 機能 / Feature | 概要 / Summary |
+| --- | --- |
+| 配信シーン<br>Broadcast scenes | 個人配信と大会用のシーンを作成し、名前モザイクや技選択欄・ゲーム全体のカバーを設定できます。<br>Create personal or tournament scenes, mask the opponent’s name and configure separate covers for the move menu and full game frame. |
+| 選出一覧<br>Team lists | 両チームの6匹を表示します。個人配信では確定した選出順と、読み取れた味方の持ち物も表示します。日本語以外の認識は試験対応です。<br>Show both teams of six. Personal streams also show confirmed pick order and captured held items. Recognition in languages other than Japanese is experimental. |
+| 個人配信<br>Personal streams | 企画名、カウンター、勝敗、RTA タイマーまたは時計を表示し、コメント欄を追加できます。<br>Display a challenge title, counter, results, elapsed time or local time and a live chat overlay. |
+| 大会運営<br>Tournaments | 次戦の下書き、BO1・BO3 の得点管理、左選手・右選手・観戦の映像切り替えに対応します。<br>Prepare the next match, score BO1 or BO3 sets and switch between both player feeds and a spectator feed. |
+| 配信まとめ<br>Stream Summary | 見どころと勝敗入力時の時刻をまとめてコピーし、チャプターや進行ログを保存できます。<br>Copy highlights and numbered battle timestamps, save chapters and export an event log. |
+| 操作<br>Controls | OBS のホットキーと Stream Deck に対応し、15キー用の2ページのプロファイルが付属します。<br>Use OBS hotkeys or Stream Deck with the included two-page profile for 15-key devices. |
+
+Windows x64 は EXE と ZIP、macOS は Apple シリコン・Intel 共通の PKG を配布しています。Stream Deck 用プラグインは別途インストールしてください。<br>
+Windows x64 is available as an EXE installer or ZIP archive. The universal macOS PKG supports Apple silicon and Intel. Install the Stream Deck plugin separately.
+
+[導入手順 / Installation](README.md#installation) · [機能一覧 / Features](README.md#features) · [既知の制限 / Known limitations](README.md#known-limitations)

@@ -1,0 +1,233 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"UUID": "com.champions-battle-broadcast-kit.deck",
+	"Name": "Battle Broadcast",
+	"Version": "0.11.0.6",
+	"Author": "Champions Battle Broadcast Kit",
+	"Description": "Stream Deck keys for the Champions Battle Broadcast Kit. Opponent's picks: six keys show the opponent's six from the Team Preview; press the ones brought into the battle. Tournament: +1 with the player's name and score, undo, start the next match (hold) and game feeds. Personal stream: name mosaic, selection cover, highlight, counter, clear lists and today's record. Needs the OBS plugin and obs-websocket.",
+	"Icon": "imgs/plugin",
+	"Category": "Battle Broadcast",
+	"CategoryIcon": "imgs/category",
+	"CodePath": "bin/plugin.js",
+	"Nodejs": {
+		"Version": "24"
+	},
+	"PropertyInspectorPath": "ui/inspector.html",
+	"SDKVersion": 2,
+	"Software": {
+		"MinimumVersion": "6.9"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Actions": [
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.slot",
+			"Name": "Opponent's Pokémon",
+			"Tooltip": "Shows one of the opponent's six. Press to mark it as brought into the battle (press again to unmark).",
+			"Icon": "imgs/action-slot",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-slot",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.clear",
+			"Name": "Clear Opponent's Marks",
+			"Tooltip": "Clears the marks on the opponent's six.",
+			"Icon": "imgs/action-clear",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-clear",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.score",
+			"Name": "Tournament: +1",
+			"Tooltip": "Adds a point to the left or right player (name and score on the key). Same as the dock's +1.",
+			"Icon": "imgs/action-score",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-score",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.undo",
+			"Name": "Tournament: Undo last +1",
+			"Tooltip": "Takes back the last +1.",
+			"Icon": "imgs/action-undo",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-undo",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.next",
+			"Name": "Tournament: Start next match",
+			"Tooltip": "Hold for a second to put the draft's players on air (same as Start next match).",
+			"Icon": "imgs/action-next",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-next",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.feed",
+			"Name": "Tournament: Game feed",
+			"Tooltip": "Puts the left player's, right player's or spectator's game screen on air.",
+			"Icon": "imgs/action-feed",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-feed",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.namemask",
+			"Name": "Name mosaic",
+			"Tooltip": "Turns the name mosaic on or off (the key shows which). Same as the dock and the hotkey.",
+			"Icon": "imgs/action-namemask",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-namemask",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.cover",
+			"Name": "Selection cover",
+			"Tooltip": "Turns the selection cover on or off (the key shows which). It also shows the range set in OBS (moves only or whole).",
+			"Icon": "imgs/action-cover",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-cover",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.marker",
+			"Name": "Save highlight",
+			"Tooltip": "Saves the current time as a highlight while streaming or recording (and adds a chapter to the recording).",
+			"Icon": "imgs/action-marker",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-marker",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.counter",
+			"Name": "Counter +1",
+			"Tooltip": "Adds 1 to the counter in the scene on air (name and value on the key).",
+			"Icon": "imgs/action-counter",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-counter",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.clearlists",
+			"Name": "Clear lists",
+			"Tooltip": "Hides the team lists until the next Team Preview.",
+			"Icon": "imgs/action-clearlists",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-clearlists",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"UUID": "com.champions-battle-broadcast-kit.deck.record",
+			"Name": "Today's record",
+			"Tooltip": "Won, lost, draw or undo the last one for today's record in the scene on air (today's tally on the key).",
+			"Icon": "imgs/action-record",
+			"Controllers": [
+				"Keypad"
+			],
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/key-record",
+					"ShowTitle": false
+				}
+			]
+		}
+	],
+	"Profiles": [
+		{
+			"Name": "profiles/battle",
+			"DeviceType": 0,
+			"Readonly": false,
+			"DontAutoSwitchWhenInstalled": true,
+			"AutoInstall": true
+		}
+	]
+}

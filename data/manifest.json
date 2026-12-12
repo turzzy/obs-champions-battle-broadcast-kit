@@ -1,0 +1,8 @@
+{
+  "id": "obs-champions-battle-broadcast-kit",
+  "name": "obs-champions-battle-broadcast-kit",
+  "display_name": "チャンピオンズ対戦配信キット",
+  "version": "0.11.0",
+  "description": "名前モザイク・選択カバー・選出一覧の自動表示・大会の対戦カード・配信まとめ",
+  "long_description": "ポケモンチャンピオンズの対戦配信用OBSプラグインです。名前モザイク、選択カバー、両チームの選出一覧、個人配信の勝敗とタイマー、大会の対戦カード、配信後のチャプター作成に対応します。"
+}

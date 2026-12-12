@@ -1,0 +1,71 @@
+// Pixelates a fixed rectangle of the source frame. Each cell is the average of 16 samples
+// so that glyph shapes inside the name field cannot be recovered.
+uniform float4x4 ViewProj;
+uniform texture2d image;
+uniform float2 tex_size;
+uniform float4 mosaic_rect;
+uniform float block;
+uniform float enabled;
+
+sampler_state pointSampler {
+	Filter   = Point;
+	AddressU = Clamp;
+	AddressV = Clamp;
+};
+
+sampler_state linearSampler {
+	Filter   = Linear;
+	AddressU = Clamp;
+	AddressV = Clamp;
+};
+
+struct VertData {
+	float4 pos : POSITION;
+	float2 uv  : TEXCOORD0;
+};
+
+VertData VSDefault(VertData v_in)
+{
+	VertData vert_out;
+	vert_out.pos = mul(float4(v_in.pos.xyz, 1.0), ViewProj);
+	vert_out.uv  = v_in.uv;
+	return vert_out;
+}
+
+float4 SampleCell(float2 cell, float2 offs)
+{
+	float2 lo = mosaic_rect.xy + float2(0.5, 0.5);
+	float2 hi = mosaic_rect.xy + mosaic_rect.zw - float2(0.5, 0.5);
+	float2 p = clamp(cell + offs * block, lo, hi);
+	return image.Sample(linearSampler, p / tex_size);
+}
+
+float4 PSMosaic(VertData v_in) : TARGET
+{
+	float2 px = v_in.uv * tex_size;
+	if (enabled > 0.5 && px.x >= mosaic_rect.x && px.y >= mosaic_rect.y &&
+	    px.x < mosaic_rect.x + mosaic_rect.z && px.y < mosaic_rect.y + mosaic_rect.w) {
+		float2 cell = floor((px - mosaic_rect.xy) / block) * block + mosaic_rect.xy;
+		float4 acc = SampleCell(cell, float2(0.125, 0.125)) + SampleCell(cell, float2(0.375, 0.125)) +
+			     SampleCell(cell, float2(0.625, 0.125)) + SampleCell(cell, float2(0.875, 0.125)) +
+			     SampleCell(cell, float2(0.125, 0.375)) + SampleCell(cell, float2(0.375, 0.375)) +
+			     SampleCell(cell, float2(0.625, 0.375)) + SampleCell(cell, float2(0.875, 0.375)) +
+			     SampleCell(cell, float2(0.125, 0.625)) + SampleCell(cell, float2(0.375, 0.625)) +
+			     SampleCell(cell, float2(0.625, 0.625)) + SampleCell(cell, float2(0.875, 0.625)) +
+			     SampleCell(cell, float2(0.125, 0.875)) + SampleCell(cell, float2(0.375, 0.875)) +
+			     SampleCell(cell, float2(0.625, 0.875)) + SampleCell(cell, float2(0.875, 0.875));
+		float4 c = acc / 16.0;
+		c.a = 1.0;
+		return c;
+	}
+	return image.Sample(pointSampler, v_in.uv);
+}
+
+technique Draw
+{
+	pass
+	{
+		vertex_shader = VSDefault(v_in);
+		pixel_shader  = PSMosaic(v_in);
+	}
+}

@@ -1,0 +1,40 @@
+# Exclude everything
+/*
+
+# Except for default project files
+!/.github
+!/build-aux
+!/cmake
+!/data
+!/src
+!.clang-format
+!.gersemirc
+!.gitignore
+!buildspec.json
+!CMakeLists.txt
+!CMakePresets.json
+!LICENSE
+!README.md
+!CHANGELOG.md
+!SECURITY.md
+!THIRD-PARTY-NOTICES.md
+
+# Exclude lock files
+*.lock.json
+
+# Exclude macOS legacy resource forks
+.DS_Store
+
+# Exclude CMake build number cache
+/cmake/.CMakeBuildNumber
+
+# Project-specific files kept in the repository
+!/docs
+!/tests
+!/tools
+!/third_party
+
+# Python bytecode from the test scripts
+__pycache__/
+
+!/README.ja.md

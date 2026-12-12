@@ -1,0 +1,14 @@
+name: Feature request / 機能要望
+description: Request a new feature or improvement. / 新機能や改善を要望します。
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Requested feature or improvement / 希望する機能または改善内容
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Broadcast workflow / 使用する配信と操作の流れ

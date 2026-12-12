@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+	body { margin: 0; padding: 8px 12px; background: #2d2d2d; color: #d8d8d8; font: 12px -apple-system, 'Segoe UI', sans-serif; }
+	.row { display: flex; align-items: center; margin: 6px 0; }
+	.row label { flex: 0 0 96px; color: #969696; }
+	.row input, .row select { flex: 1; background: #3d3d3d; color: #d8d8d8; border: 0; border-radius: 3px; padding: 4px 6px; font: inherit; }
+	h2 { font-size: 12px; font-weight: 600; margin: 14px 0 4px; color: #b0b0b0; }
+	p.note { color: #969696; margin: 4px 0 0 96px; line-height: 1.5; }
+	#status { margin: 8px 0 0 96px; color: #9ad19a; }
+</style>
+</head>
+<body>
+<div id="slotBox">
+	<div class="row"><label id="lSlot">表示する相手</label>
+		<select id="slot">
+			<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+			<option value="4">4</option><option value="5">5</option><option value="6">6</option>
+		</select>
+	</div>
+	<p class="note" id="nSlot">見せ合いの画面の上から何匹目か（6つ置くと 1〜6 が順に入ります）</p>
+</div>
+<div id="sideBox">
+	<div class="row"><label id="lSide">選手</label>
+		<select id="side"><option value="left" id="oLeft">左の選手</option><option value="right" id="oRight">右の選手</option></select>
+	</div>
+	<p class="note" id="nSide">配信のスコアボードの左右です（2つ置くと左・右の順に入ります）</p>
+</div>
+<div id="feedBox">
+	<div class="row"><label id="lFeed">映像</label>
+		<select id="feed"><option value="player" id="oP1">左の選手の画面</option><option value="player2" id="oP2">右の選手の画面</option><option value="spectator" id="oSp">観戦の画面</option></select>
+	</div>
+	<p class="note" id="nFeed">3つ置くと左の選手・右の選手・観戦の順に入ります</p>
+</div>
+<div id="recordBox">
+	<div class="row"><label id="lRecord">入れるもの</label>
+		<select id="result"><option value="win" id="oWin">勝ち</option><option value="loss" id="oLoss">負け</option><option value="draw" id="oDraw">引き分け</option><option value="undo" id="oUndo">直前を戻す</option></select>
+	</div>
+	<p class="note" id="nRecord">4つ置くと勝ち・負け・引き分け・直前を戻すの順に入ります</p>
+</div>
+<h2 id="hObs">OBS への接続（全キー共通）</h2>
+<div class="row"><label id="lHost">ホスト</label><input id="host" placeholder="127.0.0.1"></div>
+<div class="row"><label id="lPort">ポート</label><input id="port" type="number" placeholder="4455"></div>
+<div class="row"><label id="lPass">パスワード</label><input id="password" type="password"></div>
+<p class="note" id="nObs">OBS の［ツール］→［WebSocket サーバー設定］の値です。</p>
+<div id="status"></div>
+<script>
+	let ws, uuid, actionInfo = {}, globals = {};
+	const $ = (id) => document.getElementById(id);
+	const EN = {
+		lSlot: 'Opponent slot', nSlot: 'Which of the six on the Team Preview, from the top (six keys get 1 to 6 in order).',
+		hObs: 'OBS connection (all keys)', lHost: 'Host', lPort: 'Port', lPass: 'Password',
+		nObs: 'The values in OBS [Tools] > [WebSocket Server Settings].',
+		lSide: 'Player', oLeft: 'Left player', oRight: 'Right player', nSide: 'Left or right on the scoreboard (two keys get left then right).',
+		lFeed: 'Feed', oP1: "Left player's screen", oP2: "Right player's screen", oSp: "Spectator's screen",
+		nFeed: 'Three keys get left player, right player and spectator in order.',
+		lRecord: 'Enters', oWin: 'Won', oLoss: 'Lost', oDraw: 'Draw', oUndo: 'Undo last', nRecord: 'Four keys get won, lost, draw and undo in order.',
+	};
+	function showSettings(s) {
+		if (s.slot) $('slot').value = String(s.slot);
+		if (s.side) $('side').value = s.side;
+		if (s.feed) $('feed').value = s.feed;
+		if (s.result) $('result').value = s.result;
+	}
+	function send(m) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); }
+	function saveGlobals() {
+		globals = { host: $('host').value.trim() || '127.0.0.1', port: Number($('port').value) || 4455, password: $('password').value };
+		send({ event: 'setGlobalSettings', context: uuid, payload: globals });
+		setTimeout(() => send({ event: 'sendToPlugin', action: actionInfo.action, context: uuid, payload: { status: true } }), 1500);
+	}
+	window.connectElgatoStreamDeckSocket = (port, inUUID, registerEvent, info, inActionInfo) => {
+		uuid = inUUID;
+		actionInfo = JSON.parse(inActionInfo || '{}');
+		const appInfo = JSON.parse(info || '{}');
+		if (!String((appInfo.application || {}).language || 'ja').startsWith('ja'))
+			for (const [id, text] of Object.entries(EN)) $(id).textContent = text;
+		const kind = (actionInfo.action || '').split('.').pop();
+		$('slotBox').style.display = kind === 'slot' ? '' : 'none';
+		$('sideBox').style.display = kind === 'score' ? '' : 'none';
+		$('feedBox').style.display = kind === 'feed' ? '' : 'none';
+		$('recordBox').style.display = kind === 'record' ? '' : 'none';
+		showSettings((actionInfo.payload || {}).settings || {});
+		ws = new WebSocket('ws://127.0.0.1:' + port);
+		ws.onopen = () => {
+			send({ event: registerEvent, uuid });
+			send({ event: 'getGlobalSettings', context: uuid });
+		};
+		ws.onmessage = (ev) => {
+			const m = JSON.parse(ev.data);
+			if (m.event === 'didReceiveGlobalSettings') {
+				globals = (m.payload || {}).settings || {};
+				$('host').value = globals.host || '127.0.0.1';
+				$('port').value = globals.port || 4455;
+				$('password').value = globals.password || '';
+			} else if (m.event === 'didReceiveSettings') {
+				showSettings((m.payload || {}).settings || {});
+			} else if (m.event === 'sendToPropertyInspector') {
+				$('status').textContent = (m.payload || {}).status || '';
+			}
+		};
+	};
+	$('slot').addEventListener('change', () => send({ event: 'setSettings', context: uuid, payload: { slot: Number($('slot').value) } }));
+	$('side').addEventListener('change', () => send({ event: 'setSettings', context: uuid, payload: { side: $('side').value } }));
+	$('feed').addEventListener('change', () => send({ event: 'setSettings', context: uuid, payload: { feed: $('feed').value } }));
+	$('result').addEventListener('change', () => send({ event: 'setSettings', context: uuid, payload: { result: $('result').value } }));
+	for (const id of ['host', 'port', 'password']) $(id).addEventListener('change', saveGlobals);
+</script>
+</body>
+</html>

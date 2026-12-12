@@ -1,0 +1,656 @@
+# English display texts of the Champions Battle Broadcast Kit.
+# One entry per line: <Japanese text in the source>\t<English>. Escapes: \n \t \\.
+# Check with: python3 tools/i18n/check.py <repo>
+切替中	Switching
+ゲーム枠なし	No game frame
+反映待ち	Applying
+表示が混在	Mixed display
+入力断（待機カード表示中）	Input lost (showing the standby card)
+名前の領域未設定（全面を保護中）	Name area not set (protecting the whole frame)
+選択の領域未設定（全面に表示中）	Selection area not set (covering the whole frame)
+名前欄は選択カバーで保護中	Name field protected by the selection cover
+ゲーム枠全体を隠しています	Hiding the whole game frame
+一部を隠しています	Hiding part of it
+隠していません	Not hiding
+シーン切替中	Switching scenes
+本番に対象がありません	No target in Program
+対象が複数あります	More than one target
+選出画面の相手の名前	Opponent's name on the team preview
+「様子を見る」画面の相手の名前	Opponent's name on the battle status screen
+メッセージ欄の1行目（名前が出る部分）	Message box, line 1 (where the name appears)
+メッセージ欄の2行目の先頭（交代技で戻るときのトレーナー名）	Start of message line 2 (trainer name when a switching move brings a Pokémon back)
+結果画面の相手の名前	Opponent's name on the result screen
+選出確定画面の相手の名前	Opponent's name after picks are confirmed
+勝ち	Won
+負け	Lost
+勝	W
+敗	L
+本日の集計を開始しました 	Started today's tally: 
+集計を開始できませんでした（	Could not start the tally (
+）	)
+先に「本日の集計を開始」を押してください	Press "Start today's tally" first
+勝敗を保存できませんでした（	Could not save the result (
+戻せる勝敗がありません	No result to undo
+直前の	Undid the last result (
+を戻しました 	): 
+戻せませんでした（	Could not undo (
+このDBは新しい版（	This database was made by a newer version (
+）で作成されています。上書きせずに停止しました。	). Stopped without overwriting it.
+版情報のないDBです。上書きせずに停止しました。	The database has no version information. Stopped without overwriting it.
+DBの移行に失敗しました（元のデータは変更していません）：	Database migration failed (the original data is unchanged): 
+DBを開けませんでした：	Could not open the database: 
+選出中	Choosing
+選出確定待ち	Waiting for the confirmed picks
+味方の選出を取得	Picks read
+選出未確認	Picks not confirmed
+見せ合い待ち	Waiting for Team Preview
+一覧を消去しました（次のゲームの見せ合いで再開）	Lists cleared (they return at the next game's Team Preview)
+次の試合を開始したため一覧を消去しました	Lists cleared because the next match started
+大会の読み取り（両者の6匹）に切り替えたため一覧を消去しました	Lists cleared after switching to the tournament reading
+個人配信の読み取りに切り替えたため一覧を消去しました	Lists cleared after switching to the personal-stream reading
+チャンピオンズ シングル・ダブル（選手視点）	Champions, Singles and Doubles (player view)
+対応していない対戦形式です（シングル・ダブルのみ）	Unsupported battle format (Singles and Doubles only)
+見どころ	Highlight
+配信開始	Stream start
+録画開始	Recording start
+進行ログのみ	Event log only
+補正後の時刻が0未満	Below 0 after the offset
+補正後の動画長を超えています	Past the video length after the offset
+不採用	Not used
+分割状況未確認の録画です（録画全体の通算時刻）	Recording with unconfirmed splits (times across the whole recording)
+動画の長さが不明です	Video length unknown
+チャプターが3行未満です	Fewer than 3 chapters
+10秒未満の章があります	A chapter is shorter than 10 seconds
+最後の章が10秒未満です	The last chapter is shorter than 10 seconds
+録画全体（分割）：全ファイルを順に連結した版用の通算時刻	Whole recording (split): times for all files joined in order
+時刻メモ（	Time notes (
+）\n	)\n
+【	[
+】\n	]\n
+対戦カード\n	Matches\n
+・	- 
+時刻メモ\n	Time notes\n
+チャプター\n	Chapters\n
+（	 (
+入力してください	Enter a value
+64文字以内で入力してください	Use 64 characters or fewer
+改行・タブ・制御文字は使えません	Line breaks, tabs and control characters are not allowed
+文字コードが正しくありません	Invalid character encoding
+複数行は貼り付けできません。1行だけコピーしてください	Cannot paste several lines. Copy a single line
+列数が正しくありません（2列：左・右、4列：左・右・ラウンド・形式）	Wrong number of columns (2: left, right; 4: left, right, round, format)
+左の選手名	Left player name
+右の選手名	Right player name
+ラウンド	Round
+：	: 
+4列目の試合形式は BO1 または BO3 です	The 4th column (format) must be BO1 or BO3
+要求の形式または値が正しくありません	Invalid request format or value
+卓IDが違います（初版は main のみ）	Wrong table ID (only "main" in this version)
+現在の採点元では得点を変更できません	The score cannot be changed with the current score source
+次戦の下書きが更新されています。内容を確認してください	The next-match draft has changed. Check it
+対戦カードまたは版が古くなっています。最新の状態を確認してください	The match or its revision is out of date. Check the latest state
+同じ requestId が別の内容で使われています	The same requestId was used with different content
+保存できませんでした	Could not save
+放送中の対戦がありません	No match on air
+セット終了後は加点できません。訂正または次の試合を開始してください	The set is over, so no more points. Correct the score or start the next match
+取り消せる加点がありません。必要なら「得点を訂正」を使ってください	No point to undo. Use "Correct score" if needed
+入力内容を確認してください	Check the entries
+左の選手名：	Left player name: 
+右の選手名：	Right player name: 
+ラウンド：	Round: 
+試合形式は BO1 または BO3 です	The format must be BO1 or BO3
+左のX：	Left X: 
+右のX：	Right X: 
+大会ソフトで採点中です	Scores come from the tournament software
+加点 	Point 
+加点取消 	Point undone 
+対戦カードが切り替わっています。現在のカードを確認してください	The match has changed. Check the current match
+BO3の得点は0〜2で、両者同時に2にはできません	BO3 scores are 0 to 2, and both cannot be 2
+BO1の得点は0〜1で、両者同時に1にはできません	BO1 scores are 0 to 1, and both cannot be 1
+得点訂正	Score corrected
+採点元の値が正しくありません	Invalid score source
+採点元が別の操作で変更されています	The score source was changed by another operation
+得点が試合形式の範囲外です	Score out of range for the format
+外部の得点更新	External score update
+配信	Stream
+録画	Recording
+出力	Output
+本番シーンが変わったため実行しませんでした	Not run because the Program scene changed
+（セット終了）	 (set over)
+大会ソフトで採点中	Scored by the tournament software
+／	 / 
+配信・録画（一時停止中を除く）が稼働していないため記録できません	Cannot save: not streaming or recording (or paused)
+見どころを保存できませんでした：	Could not save the highlight: 
+見どころを記録 	Highlight saved 
+　録画に章を追加	 - chapter added to the recording
+　時刻のみ保存	 - time only
+カウンターがありません	No counter
+0〜9999の整数を入力してください	Enter a whole number from 0 to 9999
+カウンター	Counter
+上限の9999に達しています	Already at the maximum of 9999
+勝敗ソースがありません	No Today's Record source
+　	 
+　（配信・録画が止まっているため成績のみ）	 (record only: not streaming or recording)
+今日の勝敗：	Today's Record: 
+加点を取り消しました 	Point undone 
+出力セッションを保存できませんでした：	Could not save the output session: 
+出力セッションの終了を保存できませんでした：	Could not save the end of the output session: 
+シーン切替を記録できませんでした：	Could not log the scene switch: 
+公開用ゲーム映像（対戦配信）	Public Game View (Battle Broadcast)
+入力映像・名前モザイク・選択カバーは［設定・テスト］で設定します。	Set the input, name mosaic and selection cover in the Setup / Test tab.
+配信に使う映像	Input on air
+ゲーム枠全体	Whole game frame
+元映像の音声をこのソースから出す	Play the input's audio from this source
+選択中	Choosing
+ゲーム画面を隠しています	Game screen hidden
+映像確認中	Checking the video
+右の選手の画面	Right player's screen
+観戦の画面	Spectator screen
+左の選手の画面（ゲームの映像）	Left player's screen (game input)
+文字入力中のため「	Not run while typing: "
+」を実行しませんでした	"
+対戦配信 	Battle Broadcast: 
+対戦配信：	Battle Broadcast: 
+名前モザイクを切り替え	Toggle name mosaic
+選択カバーを切り替え	Toggle selection cover
+見どころを記録	Save highlight
+カウンターを加算	Counter +1
+左に加点	Point to left
+右に加点	Point to right
+直前の加点を取り消す	Undo last point
+一覧を消去	Clear lists
+直前を戻す	Undo last
+対戦	Battle
+解説	Commentary
+休憩	Break
+結果	Results
+なし	None
+DBが使用できません	Database unavailable
+0勝 0敗	0W 0L
+勝敗は［個人配信］またはホットキーで記録・訂正できます。	Record or correct results in Personal Stream or with hotkeys.
+幅	Width
+高さ	Height
+［大会運営］で開始した試合を表示します。	Shows the match started in Tournament.
+企画名	Challenge title
+条件文	Rules
+カウンター名	Counter name
+値	Value
+対戦カード（対戦配信）	Match Card (Battle Broadcast)
+企画名・条件（対戦配信）	Challenge Title and Rules (Battle Broadcast)
+カウンター（対戦配信）	Counter (Battle Broadcast)
+今日の勝敗（対戦配信）	Today's Record (Battle Broadcast)
+縦1列（6×1）	Column (6×1)
+縦1列（3×1）	Column (3×1)
+2段（2×3）	2 rows (2×3)
+3段（3×2）	3 rows (3×2)
+横1列（1×6）	Row (1×6)
+横1列（1×3）	Row (1×3)
+自動表示はオフです	Automatic display is off
+対応していない画面設定です	Unsupported screen profile
+公開用ゲーム映像がありません	No Public Game View
+右の選手・観戦の画面を配信しているときは、選出一覧は「大会（左右の選手）」の読み取りだけ使えます	While the right player's or the spectator screen is on air, the lists work only with the "Tournament (left and right players)" reading
+ゲームの映像（左の選手の画面）が未設定です	Game input (left player's screen) not set
+入力または設定が変わったため一覧を消去しました	Lists cleared because the input or settings changed
+入力が途切れました（復帰後、新しい見せ合いから取得します）	Input lost (the lists return from the next Team Preview)
+まだ映像を解析していません（自動表示をオンにし、選手視点の映像を流してください）	Nothing analysed yet (turn on automatic display and play the player-view video)
+判定：	Detected: 
+　選出順 	  Pick order 
+見せ合いから選出一覧を表示します。読み取り方と並べ方は［設定・テスト］→［選出一覧］で設定します。	Shows teams from Team Preview. Set the input mode and layout under Setup / Test → Team lists.
+相手の6匹（対戦配信）	Opponent's Six (Battle Broadcast)
+味方のポケモン（対戦配信）	Your Pokémon (Battle Broadcast)
+  セット終了	  Set over
+元映像をドラッグして範囲を指定し、［確定］で保存します。数値は元映像に対する割合（%）です。	Drag to select an area and choose Apply to save it. Values are percentages of the original feed.
+左	Left
+上	Top
+縦横比を維持する	Keep aspect ratio
+幅と高さを同じ比率で調整します。ドラッグで新しい比率を設定できます。	Keeps the aspect ratio when you edit width or height. Drag to set a new ratio.
+初期位置に戻す	Reset to default
+名前欄を既定の位置に戻します。	Restore the default name area.
+確定	Apply
+キャンセル	Cancel
+オン	On
+オフ	Off
+%1　%2	%1  %2
+名前モザイク	Name mosaic
+選択カバー	Selection cover
+ホットキー［名前モザイクを切り替え］でも操作できます。	You can also use the Toggle name mosaic hotkey.
+ホットキー［選択カバーを切り替え］でも操作できます。	You can also use the Toggle selection cover hotkey.
+映像保護は OBS の配信・録画・会場出力に適用されます。	Protection applies to the stream, recording and venue feed from OBS.
+個人配信	Personal Stream
+大会運営	Tournament
+配信まとめ	Stream Summary
+設定・テスト	Setup / Test
+DBを開けませんでした	Could not open the database
+（映像保護は使用できます。大会運営・配信まとめは使用できません）	 (Video protection still works. Tournament and Stream Summary are unavailable)
+本番シーン　%1%2	Program scene  %1%2
+（%1）	 (%1)
+配信の映像：<span style='color:%1; font-weight:bold'>%2</span>	On stream: <span style='color:%1; font-weight:bold'>%2</span>
+反映待ち…	Applying…
+今の本番シーンにはゲーム映像がありません	The current Program scene has no game view
+解除後 %1	After release: %1
+今はゲーム枠を全部隠しています	The whole game frame is hidden now
+配信では相手の名前を隠しています	The opponent's name is hidden on stream
+配信に相手の名前が映ります	The opponent's name is visible on stream
+配信では選択画面を隠しています	Selection screens are hidden on stream
+配信に選択画面が映ります	Selection screens are visible on stream
+選出一覧：<span style='color:#E8B04B'>	Team lists: <span style='color:#E8B04B'>
+・<b>配信に表示中</b>	 · <b>on stream</b>
+（本番シーンに未配置）	 (not in the Program scene)
+相手6匹を取得	Opponent's six read
+見せ合いを確認中	Checking the Team Preview
+選出%1匹が先頭の6匹	six, %1 picks first
+6匹	6 Pokémon
+両者の選出がそろったので、選出%1匹を先頭に並べています	Both players' picks are in: the %1 picks are shown first
+<span style='color:#E8B04B'>選出未確認（両者とも6匹のまま）</span>	<span style='color:#E8B04B'>Picks not confirmed (both keep six)</span>
+%1の選出を取得。%2の選出がそろうまで両者とも元の並びです	%1's picks read. Both stay in team order until %2's picks are in
+左の選手	Left player
+右の選手	Right player
+両者の選出が決まると選出%1匹を先頭に並べ替えます	Once both players have picked, the %1 picks move to the front
+選出一覧（左右の選手）　左：%1　／　右：%2	Team lists (left and right players)  Left: %1  /  Right: %2
+選出%1匹を先頭に並べ替え	The %1 picks moved to the front
+味方6匹を取得	Your six read
+　選出が決まると%1匹を先頭に並べ替え	  the %1 picks move to the front once chosen
+<span style='color:#E8B04B'>選出未確認（味方は6匹のまま）</span>	<span style='color:#E8B04B'>Picks not confirmed (yours keep six)</span>
+<span style='color:#E8B04B'>選出未確認（味方は空）</span>	<span style='color:#E8B04B'>Picks not confirmed (yours empty)</span>
+選出一覧　相手：%1　／　味方：%2	Team lists  Opponent: %1  /  Yours: %2
+設定する場面	Scene to set up
+テロップ	Caption
+対象ソース	Source
+値を訂正	Correct value
+<b>今日の勝敗</b>	<b>Today's Record</b>
+勝敗ソース	Record source
+本日の集計を開始	Start today's tally
+<b>見どころ（章）</b>	<b>Highlights (chapters)</b>
+見どころの時刻は［配信まとめ］からチャプターとしてコピーできます。	Copy highlight timestamps as chapters from Stream Summary.
+配信まとめを開く	Open Stream Summary
+カウンター名は64文字以内で、改行を含めないでください	Counter names must be 64 characters or fewer, without line breaks
+配信か録画を始めると記録できます（一時停止中を除く）。	Start streaming or recording to save a highlight. Highlights are unavailable while paused.
+時刻を記録し、録画に章「見どころ」を追加します。	Saves the timestamp and adds a Highlight chapter to the recording.
+配信の経過時刻を記録します。	Saves the elapsed stream time.
+OBSのソース追加から「今日の勝敗（対戦配信）」を配置してください	Add "Today's Record (Battle Broadcast)" from the OBS sources menu
+本日 	Today 
+集計前	Not started
+新しく数えるときだけ、右のボタンで0勝0敗から始めます	Only when starting a new count: the button on the right starts again from 0W 0L
+初回は「本日の集計を開始」を押してください	The first time, press "Start today's tally"
+現在の集計（%1）を閉じて、0勝0敗から新しく数えます。\n閉じた集計は配信まとめから参照できます。	Closes the current tally (%1) and starts a new one from 0W 0L.\nClosed tallies can be seen in Stream Summary.
+新しく数える	Start a new count
+企画名・条件文は120文字以内で、改行を含めないでください	Challenge titles and rules must be 120 characters or fewer, without line breaks
+次の手順は、ここで設定した内容を使います。	The next step uses the settings from this step.
+「%1」の入力参照がありません	"%1" has no input
+「%1」名前の領域未設定	"%1": name area not set
+元映像の直接配置：%1 に「%2」	Raw input placed directly: "%2" in %1
+対戦シーン「%1」に公開用ゲーム映像がありません	Battle scene "%1" has no Public Game View
+シーン割当がありません	No scene roles set
+設定する公開用ソース	Public source to set up
+はじめに行う設定（上から順に）	First-time setup (top to bottom)
+OBS のシーン	OBS scene
+用途	Role
+ゲーム映像を選ぶ	Choose the game input
+ゲームの映像	Game input
+これを使う	Use this
+合わせる	Adjust
+選出画面の名前は、名前モザイクがオンの間は必ず隠します	The name on the team preview is always hidden while the name mosaic is on
+すべて初期位置に戻す	Reset all to default
+配信に出る映像を確かめる	Check the stream video
+ここまでの設定で、配信に出る映像を点検します	Checks the stream video with the settings so far
+もう一度点検	Check again
+必要なときだけ	When needed
+＋	+
+技選択欄だけ	Move menu only
+範囲を調整	Adjust area
+隠す範囲	Area to hide
+見え方を試す	Preview
+大会の映像入力（左・右・観戦）	Tournament inputs (left, right, spectator)
+配信用OBSの［ソース］に左右の選手映像を追加し、ここで割り当てます。観戦映像は、取り込める場合に追加します。	Add the two player feeds to Sources in the broadcast OBS and assign them here. Add the spectator feed if available.
+左の選手の画面	Left player's screen
+［選出一覧］の読み取り方を［大会：左右の選手の画面から読む］にすると、配信する映像を切り替えても左右の選出を読み取り続けます。	Choose the tournament reading mode under Team lists to keep reading both player feeds as you switch the feed on air.
+選出一覧（相手・味方のポケモン）	Team lists (opponent's and your Pokémon)
+シングル・ダブルの見せ合いから両チームの6匹を表示します。日本語以外のゲーム画面にも試験対応しています。	Shows both teams' six Pokémon from Singles and Doubles Team Preview. Recognition in languages other than Japanese is experimental.
+選出一覧を自動表示	Show the team lists automatically
+読み取り方	Reading
+相手の並べ方	Opponent's arrangement
+味方の並べ方	Your arrangement
+ゲーム画面の範囲を合わせる	Set the game screen area
+判定位置を確認	Check detection areas
+キーの割り当て	Key assignments
+OBS の［設定］→［ホットキー］で「対戦配信」を検索します。	In OBS, go to Settings → Hotkeys and search for Battle Broadcast.
+このプラグインについて	About this plugin
+チャンピオンズ対戦配信キット %1	Champions Battle Broadcast Kit %1
+任天堂・株式会社ポケモン・ゲームフリーク・クリーチャーズとは関係のない、非公式のファン製ツールです。ゲームの画像・ロゴ・フォントは使っていません。	An unofficial fan-made tool, not affiliated with Nintendo, The Pokémon Company, GAME FREAK or Creatures. It uses no game images, logos or fonts.
+Ko-fi の支援は開発と検証機材に使います。	Ko-fi contributions fund development and test equipment.
+開発を支援する（Ko-fi）	Support development (Ko-fi)
+先に「ゲーム映像を選ぶ」で映像を選んでください。	Choose a video in "Choose the game input" first.
+位置を合わせ直したため一覧を消去しました	Lists cleared because the area was adjusted
+判定位置を確認（手元だけ・保存しません）	Check detection areas (local only, not saved)
+水色：相手のアイコン　緑：自分のアイコン　桃色：選出順　赤：名前欄（文字認識のみ）　黄：ゲーム画面の範囲\n	Cyan: opponent's icons  Green: your icons  Pink: pick order  Red: name field (text recognition only)  Yellow: game screen area\n
+技選択欄を隠す範囲	Move menu cover area
+選択カバーを試す（配信には影響しません）	Try the selection cover (does not affect the stream)
+未設定	Not set
+上の「設定する公開用ソース」を選んでください。	Choose a source in "Public source to set up" above.
+初期位置	Default
+調整済み	Adjusted
+対戦シーンにある「%1」がゲームの映像のようです。	"%1" in the battle scene looks like the game input.
+　ゲーム画面の範囲：設定済み	  Game screen area: set
+　ゲーム画面の範囲：入力全体	  Game screen area: whole input
+対戦：	Battle: 
+選んだ映像が見つかりません	The chosen video was not found
+未設定（ゲーム枠全体を隠し中）	Not set (hiding the whole game frame)
+%1 か所（映像を選ぶと確かめられます）	%1 place(s) (choose a video to check them)
+%1 か所・初期位置	%1 place(s), default
+%1 か所・%2 か所を調整済み	%1 place(s), %2 adjusted
+問題なし	No problems
+前の手順のあとで点検	Checked after the previous steps
+要確認 %1 件	%1 to check
+準備ができました	Ready
+OBS のプレビューで配信映像を確認してください。	Check the broadcast feed in OBS Preview.
+次は「%1」です。	Next: "%1".
+配信中：%1	On air: %1
+使わない	Not used
+オン・大会（左右の選手）	On, tournament (left and right players)
+オン・個人配信	On, personal stream
+OBS の設定で割り当て	Assigned in OBS settings
+公開用ゲーム映像	Public Game View
+公開用ゲーム映像を作成できませんでした。	Could not create the Public Game View.
+企画名・条件	Challenge Title and Rules
+対戦カード	Match Card
+、	, 
+味方のポケモン	Your Pokémon
+相手の6匹	Opponent's Six
+相手の6匹（右下）	Opponent's Six (bottom right)
+%1（左下）	%1 (bottom left)
+✓ 問題は見つかりませんでした（%1 シーンを点検）	✓ No problems found (%1 scene(s) checked)
+確認が必要な所が %1 件あります\n・	%1 thing(s) to check\n- 
+\n・	\n- 
+公開シーンの確認：問題なし	Public scene check: no problems
+公開シーンの確認：	Public scene check: 
+（録画全体（分割））	 (whole recording, split)
+（録画全体（分割状況未確認））	 (whole recording, splits unconfirmed)
+稼働中	Running
+終了	Ended
+中断	Interrupted
+対象	Session
+動画時刻の補正（秒）	Video time offset (s)
+採用	Use
+OBS時刻	OBS time
+動画時刻	Video time
+共通見出し	Shared title
+この動画だけの見出し	This video's title
+チャプターをコピー	Copy chapters
+テキストを保存	Save text
+詳細	Details
+概要欄の下書きをコピー	Copy description draft
+進行ログを保存	Save event log
+DBが使用できないため配信まとめを表示できません	Stream Summary is unavailable because the database cannot be used
+不明	Unknown
+状態　%1　　長さ　%2	State  %1    Length  %2
+範囲外	Out of range
+見出しは120文字以内で、改行を含めないでください	Titles must be 120 characters or fewer, without line breaks
+勝敗　この動画の有効な試合 %1（%2）\n	Results  Valid matches in this video: %1 (%2)\n
+チャプターをコピーしました	Chapters copied
+チャプターを保存しました	Chapters saved
+概要欄の下書きをコピーしました	Description draft copied
+ファイルを保存できませんでした。 %1	Could not save the file. %1
+進行ログを保存しました：	Event log saved: 
+次の試合を準備 → 配信に出す → 勝った選手に［＋1］	Prepare the next match → Take it live → Press +1 for the winner
+配信中の試合	Match on air
+＋1　左	+1  Left
+＋1　右	+1  Right
+左の選手が1勝したときに押します	Press when the left player wins a game
+右の選手が1勝したときに押します	Press when the right player wins a game
+直前の＋1を取り消す	Undo +1
+得点を直す…	Fix score…
+左右を入れ替える	Swap sides
+配信のスコアボードの左右（名前と得点）を入れ替えます	Swaps the left and right sides (names and scores) of the stream scoreboard
+間違えたとき：	If wrong: 
+配信に使う映像：	Input on air: 
+観戦	Spectator
+［ゲーム映像を選ぶ］で選んだ左選手の映像を配信します。	Broadcast the left player's feed selected in Choose the game input.
+右の選手の Switch の映像を配信に出します	Puts the right player's Switch on air
+「観戦」で試合に入った Switch の映像を配信に出します	Puts the Switch that joined the match as a spectator on air
+次の試合（下書き）	Next match (draft)
+下書きは自動保存され、［次の試合を開始］で配信に反映されます。	The draft saves automatically. Select Start next match to take it live.
+BO1（1本先取）	BO1 (first to 1)
+BO3（2本先取）	BO3 (first to 2)
+例：準決勝（省略可）	e.g. Semifinal (optional)
+試合形式	Format
+下書きの選手を左右で入れ替えます。	Swap the players in the draft.
+外部の下書きを読み込む	Load the external draft
+入力中の下書きを保存	Keep the draft being typed
+下書き　保存済み	Draft  saved
+再試行	Retry
+次の試合を開始 ▶ 配信に出す	Start next match ▶ on air
+下書きを配信に出し、0–0 から開始します。配信・録画中は時刻を記録します。	Take the draft live at 0–0. Saves a timestamp when streaming or recording.
+設定と記録	Settings and records
+点を入れるのは	Points come from
+このドック（［＋1］ボタン）	This dock (the [+1] buttons)
+大会ソフト（外部から自動）	Tournament software (automatic, external)
+［大会ソフト］を選ぶと、連携先の得点を表示し、ドックでの加点を停止します。	Choose Tournament software to receive scores from the integration and disable scoring in the dock.
+配信まとめを開く（試合の結果と章の一覧）	Open Stream Summary (match results and chapters)
+外部の下書きを読み込みました	External draft loaded
+本番の左右を入れ替えました	Swapped left and right on air
+採点元を変更しました	Score source changed
+X：	X: 
+下書き　編集中	Draft  editing
+下書き　保存中	Draft  saving
+下書き　保存失敗	Draft  save failed
+下書き　外部の下書きと競合	Draft  conflicts with the external draft
+外部試合との対応付けを解除	Unlink from the external match
+外部から次戦が届きました\n外部：%1 vs %2　%3 %4\n入力中：%5 vs %6　%7 %8	The next match arrived from outside\nExternal: %1 vs %2  %3 %4\nBeing typed: %5 vs %6  %7 %8
+外部から次戦が届きました（下書きに反映）	The next match arrived from outside (put in the draft)
+外部の下書きとの競合を解決してから開始してください	Resolve the conflict with the external draft before starting
+試合を開始：	Match started: 
+保存できませんでした：	Could not save: 
+決着（次の試合を開始できます）	Decided (you can start the next match)
+試合中	In progress
+［次の試合］を入力し、［次の試合を開始］を押してください。	Fill in Next match and select Start next match.
+＋1　	+1  
+点は大会ソフトから届きます（このタブの［＋1］は使えません）。	Points come from the tournament software (the [+1] buttons in this tab do not work).
+この試合は決着しました。次の試合を開始してください。	This match is decided. Start the next match.
+得点を訂正	Correct score
+訂正を確定	Apply the correction
+現在のカードが切り替わっています。対戦カードを再確認してください	The current match has changed. Check the match again
+得点を訂正しました	Score corrected
+貼り付けできません：	Cannot paste: 
+（現在の値を保持しました）	 (kept the current values)
+チャンピオンズ対戦配信キット	Champions Battle Broadcast Kit
+表示モード	Display mode
+RTAタイマー（経過時間）	RTA timer (elapsed time)
+時計（現在時刻）	Clock (local time)
+経過時間は［個人配信］で操作します。時計は PC の現在時刻を24時間表示します。	Control elapsed time in Personal Stream. The clock shows the computer's local time in 24-hour format.
+RTAタイマー（対戦配信）	RTA Timer (Battle Broadcast)
+<b>RTAタイマー（経過時間）</b>	<b>RTA timer (elapsed time)</b>
+開始	Start
+0に戻す	Reset to 0
+経過時間を設定…	Set elapsed time…
+RTAタイマー	RTA timer
+表示する経過時間（時:分:秒。例 23:59:55）	Elapsed time to show (h:mm:ss, e.g. 23:59:55)
+一時停止	Pause
+再開	Resume
+OBSのソース追加から「RTAタイマー（対戦配信）」を配置してください	Add "RTA Timer (Battle Broadcast)" from the OBS sources menu
+24時間を超えても計測を続けます。OBS を閉じても進みます。	Keeps counting past 24 hours and while OBS is closed.
+RTAタイマーを止めて 0:00:00 に戻します。	Stops the RTA timer and sets it back to 0:00:00.
+時刻は「時:分:秒」（例 23:59:55、時は0〜9999）で入力してください	Enter the time as h:mm:ss (e.g. 23:59:55, hours 0 to 9999)
+RTAタイマーの状態を保存できませんでした（OBS を閉じるまでは動きます）	Could not save the RTA timer (it keeps working until OBS closes)
+文字サイズはソースの高さに連動します。［文字の大きさ］で調整し、［既定値］で初期設定に戻せます。	Text scales with source height. Adjust it with Text size or restore the original style with Defaults.
+フォント	Font
+文字の大きさ（%）	Text size (%)
+文字の色	Text colour
+補助の文字の色	Secondary text colour
+数字の色	Number colour
+文字の縁取りの太さ（0で縁取りなし）	Text outline width (0: no outline)
+文字の縁取りの色	Text outline colour
+背景画像（任意）	Background image (optional)
+画像 (*.png *.jpg *.jpeg *.bmp *.gif *.webp)	Images (*.png *.jpg *.jpeg *.bmp *.gif *.webp)
+枠の太さ（0で枠なし）	Border width (0: no border)
+枠の色	Border colour
+角の丸み	Corner radius
+見た目	Appearance
+数字を斜体にする	Italic numbers
+左の選手の背景の色（左端）	Left player's background (left end)
+背景の色（左端）	Background colour (left end)
+左の選手の背景の色（中央側）	Left player's background (centre side)
+背景の色（右端。左端と同じなら単色、両方を透明にすると文字だけ）	Background colour (right end; the same as the left end: plain, both transparent: text only)
+右の選手の背景の色（右端）	Right player's background (right end)
+右の選手の背景の色（中央側）	Right player's background (centre side)
+斜めの光の帯	Diagonal light band
+選ばなかったポケモンを薄く表示する	Dim the Pokémon not chosen
+勝敗を直す…	Correct the record…
+勝ち・負け・引き分けの件数を直接入力できます。	Enter wins, losses and draws directly.
+勝敗を直す	Correct the record
+今日の集計を指定した件数に更新します。配信・録画の時刻は記録しません。	Update today's totals. This edit leaves the match timeline unchanged.
+直す	Correct
+勝敗は「勝ち-負け」または「勝ち-負け-引き分け」の形で入れてください（例 58-20-1）	Enter the record as wins-losses or wins-losses-draws (for example 58-20-1)
+勝敗は変わっていません 	The record is unchanged: 
+勝敗を直しました 	Record corrected: 
+勝敗を直せませんでした（	Could not correct the record (
+勝ち・負け・引き分けは0〜9999で入れてください	Wins, losses and draws must be 0 to 9999
+ゲーム画面の範囲（黒い帯や枠を除いた部分）：%1	Game screen area (without black bars or borders): %1
+数字のフォント	Number font
+数字に影を付ける	Shadow under the numbers
+Switch の入力を選びます。入力の追加は OBS の［ソース］→［＋］から行います（映像キャプチャデバイス、メディアソースなど）。大会では左選手の入力を選びます。	Select the Switch feed. Add inputs such as Video Capture Device or Media Source under Sources → + in OBS. For tournaments, select the left player's feed.
+名前を隠す（個人配信）	Hide names (personal stream)
+名前モザイクとカバーは、映像を切り替えても同じ位置に適用されます。	The name mosaic and cover keep the same positions when you switch feeds.
+個人配信：自分の画面から読む	Personal stream: read from your own screen
+大会：左右の選手の画面から読む	Tournament: read from the left and right players' screens
+OBS の［ソース］→［＋］から映像を追加してください。	Add a video input under Sources → + in OBS.
+初期設定　%1 / %2 完了	Setup: %1 / %2 done
+自分の映像から両チームを読み取ります。選出確定後は、味方の3匹（ダブルは4匹）を先発順に表示します。	Reads both teams from your feed. Once confirmed, your three picks (four in Doubles) appear first in lead order.
+左選手（%1）を味方、右選手（%2）を相手に表示します。選出は両者がそろってから表示します。	Shows the left player (%1) under Your Pokémon and the right player (%2) under Opponent's Six. Picks appear once both are confirmed.
+左選手の映像から両チームの6匹を表示します。選出も表示するには、右選手の映像を追加してください。	Shows both teams' six Pokémon from the left feed. Add the right player's feed to show confirmed picks.
+対戦シーンを自動で点検します。元映像が直接表示されている場合は、OBS の［ソース］で目のアイコンを押して非表示にします。	Checks the battle scenes automatically. If the original feed is visible, hide it using the eye icon in OBS Sources.
+ゲーム枠全体と技選択欄に別々の画像や動画を設定できます。素材は枠いっぱいに表示され、動画は無音でループします。	Set separate images or videos for the full game frame and move menu. Media fills the area and videos loop silently.
+\n→ OBS の［ソース］の一覧で、その項目の目のアイコンを押して非表示にしてください。	\n→ Hide that item with its eye icon in OBS's [Sources] list.
+対戦シーンを作る	Make a battle scene
+配信者用のシーンを作る	Make a scene for streamers
+大会用のシーンを作る	Make a scene for tournaments
+選んだ入力を対戦シーンの公開用ゲーム映像に使います。	The battle scene's Public Game View uses the input you select.
+相手の名前欄は設定済みです。位置がずれる場合は［合わせる］で調整してください。	Name areas are preset. Select Adjust if an area needs repositioning.
+シーンの用途（自分で作ったシーンを使う）	Scene roles (to use scenes you made)
+自分で作った対戦シーンは、用途を［対戦］に設定し、OBS で［公開用ゲーム映像］を追加します。	For a custom battle scene, set its role to Battle and add a Public Game View source in OBS.
+「対戦シーンを作る」でシーンを作ってから、ゲーム映像を選びます。	Create a battle scene before choosing the game feed.
+公開用ゲーム映像がないシーン：	Scenes without a public game view: 
+未作成	Not made
+↳ 手順1のシーン（%1）で使うゲーム映像を選びます。	↳ Choose the game feed for the scene from Step 1 (%1).
+↳ 手順1でシーンを作ると、ここでゲーム映像を選べます	↳ Make a scene in step 1 to choose the game picture here
+↳ 手順2で選んだゲーム映像：%1	↳ Game picture chosen in step 2: %1
+↳ 手順2で映像を選ぶと、位置を確認できます。	↳ Choose a feed in Step 2 to check the position.
+↳ 点検するシーン「%1」・ゲーム映像「%2」	↳ Checking scene %1 with game feed %2.
+↳ 手順1・2が終わると点検します	↳ Checked once steps 1 and 2 are done
+対戦（大会用）	Battle (tournament)
+対戦（配信者用）	Battle (streamer)
+シーンを作成できませんでした。	Could not make the scene.
+今日の勝敗	Today's Record
+「%1」を作りました（用途：対戦）。置いたもの：%2。	Made "%1" (role: Battle). Placed: %2.
+なし（置いてあります）	nothing (already there)
+\n名前モザイクをオフにしました。位置と大きさは OBS のプレビューで変えられます。	\nTurned the name mosaic off. Move or resize things in the OBS preview.
+表示用のページ	a display page
+YouTube は配信 URL、Twitch・Kick はチャンネル URL を指定します。ツイキャス、ニコニコ生放送、TikTok などはコメント表示用 URL を使います。	Use a YouTube stream URL or a Twitch or Kick channel URL. For platforms such as TwitCasting, Niconico Live and TikTok, use a chat display URL.
+配信やチャンネルの URL	Stream or channel URL
+文字の大きさ	Text size
+読み直す	Reload
+OBS のブラウザ（obs-browser）が使えないため表示できません	Cannot be shown: OBS's browser (obs-browser) is not available
+URL がまだありません	No URL yet
+YouTube 配信 %1 のチャットを表示します。配信開始時に自動で読み直します。	Shows chat for YouTube stream %1 and reloads it when the stream starts.
+YouTube は配信 URL（youtube.com/watch?v=… または youtu.be/…）を入力してください。	Enter a YouTube stream URL such as youtube.com/watch?v=… or youtu.be/….
+%1 のチャンネル「%2」のチャットを表示します。次回の配信でも同じ URL を使えます。	Shows chat for %1 channel %2. You can reuse this URL for future streams.
+指定したコメント表示用ページを表示します。	Shows the chat display page at the supplied URL.
+対応する配信 URL、チャンネル URL、またはコメント表示用 URL を入力してください。	Enter a supported stream, channel or chat display URL.
+OBS の［ソース］→［＋］から［コメント欄（対戦配信）］を追加してください。	Add Comments (Battle Broadcast) from Sources → + in OBS.
+コメント欄（対戦配信）	Comments (Battle Broadcast)
+相手の選出（左から1番目）	Opponent's pick (1st from left)
+相手の選出（左から2番目）	Opponent's pick (2nd from left)
+相手の選出（左から3番目）	Opponent's pick (3rd from left)
+相手の選出（左から4番目）	Opponent's pick (4th from left)
+相手の選出（左から5番目）	Opponent's pick (5th from left)
+相手の選出（左から6番目）	Opponent's pick (6th from left)
+右の選手の画面を読んでいるので、相手の選出は自動で出ます	The right player's screen is read, so the opponent's picks are shown automatically
+相手の6匹がまだないので、印を付けられません	There is no opponent's six yet, so nothing can be marked
+相手の選出は%1匹までです。外すときは、印の付いたポケモンをもう一度押します	The opponent picks %1. To unmark one, press the marked Pokémon again
+相手の選出：左から%1番目に印を付けました（%2／%3）	Opponent's picks: marked no. %1 from the left (%2/%3)
+相手の選出：左から%1番目の印を外しました（%2／%3）	Opponent's picks: unmarked no. %1 from the left (%2/%3)
+左から%1番目のポケモンに登場順を付けます。もう一度押すと解除します。	Mark the Pokémon in position %1 from the left to record its appearance order. Press again to unmark it.
+相手の選出\n%1／%2	Opp. picks\n%1/%2
+<b>コメント欄</b>	<b>Comments</b>
+YouTube の配信の URL、Twitch・Kick のチャンネルの URL など	YouTube stream URL, Twitch or Kick channel URL, etc.
+表示する	Show
+配信者用は企画名・タイマー・勝敗・コメント欄、大会用はスコアボードを配置します。位置やサイズは OBS のプレビューで調整できます。	The streamer layout includes the title, timer, results and chat. The tournament layout includes the scoreboard. Adjust either layout in OBS Preview.
+コメント欄	Comments
+\nコメントを出すには、［個人配信］の［コメント欄］で URL を設定します。	\nTo show chat, set its URL under Comments in Personal Stream.
+相手の選出	Opp. picks
+YouTube は配信ページ、Twitch・Kick はチャンネルページの URL を貼り付けます。	Paste the YouTube stream URL or the Twitch or Kick channel URL.
+コピーした URL で表示	Show copied URL
+YouTube Studio を開く	Open YouTube Studio
+YouTube Studio の［ライブ配信を開始］から配信 URL を確認できます。	Find the stream URL under Go live in YouTube Studio.
+コピーした文字がありません。URL をコピーしてから押してください	Nothing has been copied. Copy the URL first, then press this
+相手の選出の印を消す	Clear opponent's pick marks
+相手の選出の印はありません	There are no marks on the opponent's picks
+相手の選出の印を消しました（%1匹）	Cleared the marks on the opponent's picks (%1)
+印を消す	Clear
+相手のポケモンに付けた登場順をすべて消します。	Clear the appearance order marks from all opposing Pokémon.
+選出一覧の自動表示がオフです	Automatic team lists are off
+右の選手の画面から自動で出ます	Shown automatically from the right player's screen
+一覧を消去中	Lists cleared
+記録ファイルを開けません	The record file cannot be opened
+決着	Decided
+ドックがありません	The dock is not open
+次の試合を開始の結果を待たずに次の操作が来ました	Another key was pressed before Start next match finished
+前の操作を処理中です	Still working on the previous operation
+その映像はまだ選ばれていません（設定・テストの「ゲーム映像を選ぶ」）	That screen has not been chosen yet (Setup / Test > "Choose the game input")
+今は使えません（ドック参照）	Not available now (see the dock)
+：オン	: on
+：オフ	: off
+一覧を消去しました（次の見せ合いまで出しません）	Lists cleared (hidden until the next Team Preview)
+引き分け	Draw
+分	D
+%1勝%2敗	%1W %2L
+%1分	 %1D
+%1戦目	Battle %1
+この動画で記録した勝敗はありません	No results were recorded in this video
+エンディング	Ending
+YouTube のチャプターにはなりません（	Not valid as YouTube chapters (
+）。時刻の一覧としては貼れます	); you can still paste it as a list of times
+動画の外になった勝敗 %1件は入れていません（時刻の補正を確認）	%1 result(s) fall outside the video and are left out (check the time offset)
+バトルの時刻をコピー	Copy battle times
+バトルの時刻をコピーしました	Battle times copied
+背景（配信者用）	Background (streamers)
+背景（大会用）	Background (tournaments)
+表示する素材	Cover media
+標準のループ動画	Built-in loop
+画像ファイル	Image file
+動画ファイル（ループ）	Video file (loop)
+透明＋選択中の表示	Transparent with Choosing label
+カバー画像	Cover image
+カバー動画	Cover video
+画像 (*.png *.jpg *.jpeg *.bmp *.webp)	Images (*.png *.jpg *.jpeg *.bmp *.webp)
+動画 (*.mp4 *.mov *.mkv *.webm *.m4v *.avi)	Videos (*.mp4 *.mov *.mkv *.webm *.m4v *.avi)
+ゲーム枠全体のカバー	Whole frame cover
+技選択欄のカバー	Move menu cover
+画像・動画を設定…	Choose images or videos…
+勝敗とバトルの時刻	Results and battle times
+見どころとチャプター	Highlights and chapters
+このセッションに見どころはありません。	No highlights in this session.
+見出し	Titles
+配信まとめを読み込めませんでした。	Could not load the stream summary.
+配信や録画の記録がありません。	No stream or recording sessions.
+読み込み中…	Loading…
+配信まとめの変更を保存できませんでした。	Could not save the summary change.
+コピーできる見どころがありません。	There are no highlights to copy.
+一括リセット…	Reset all…
+リセット	Reset
+リセットする	Reset
+新しい配信に向けて個人配信の入力と進行状況をリセットします。	Reset personal stream inputs and progress for a new stream.
+全シーンの企画名・条件文・コメントURLを消去します。\nカウンターと勝敗をゼロにし、RTAタイマーを停止してゼロに戻します。\n過去の記録は履歴に保存されます。	Clear titles, conditions, and chat URLs across the scene collection.\nReset counters and results to zero and stop and reset the RTA timer.\nPast results stay in the history.
+個人配信をリセットできませんでした。 %1	Could not reset the personal stream. %1
+シーンコレクションが変わったため、勝敗だけリセットしました。	The scene collection changed. Only the results were reset.
+個人配信をリセットしました	Personal stream reset
+個人配信をリセットしました。一部の変更は再起動後に引き継がれません。	Personal stream reset. Some changes could not be saved for the next launch.
+次に開始する配信・録画のまとめを開く準備をします。	Prepare Stream Summary for the next stream or recording.
+動画の調整を戻す…	Reset video adjustments…
+配信まとめを空にして、次に開始する配信・録画を自動で開きます。\n過去のまとめは対象欄から開けます。	Clear the summary view and automatically open the next stream or recording.\nUse the session menu to open a past summary.
+次の配信・録画を待っています	Waiting for the next stream or recording
+配信まとめのリセットを保存できませんでした。	Could not save the Stream Summary reset.
+新しい配信に向けて大会運営の入力と進行状況をリセットします。	Reset tournament inputs and progress for a new stream.
+表示中の試合と得点、次の試合の下書きをリセットします。\n試合形式はBO1、採点はこのドック、映像は左の選手に戻ります。\n過去の試合は履歴に保存されます。	Reset the current match, scores, and next match draft.\nThe format returns to BO1, scoring to this dock, and the feed to the left player.\nPast matches stay in the history.
+大会運営をリセットしました	Tournament reset
+大会運営をリセットしました。配信まとめの設定を保存できませんでした。	Tournament reset. Could not save the Stream Summary setting.
+この動画だけの見出しと時刻補正をクリアします。	Clear this video's custom titles and time offset.
+%1\nこの動画だけの見出しと時刻補正をクリアします。	%1\nClear this video's custom titles and time offset.
