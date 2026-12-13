@@ -311,13 +311,18 @@ void recordResult(const std::string &sourceUuid, Outcome outcome, const std::vec
 	}
 	Kit::get().record(
 		sourceUuid,
-		[sourceUuid, outcome, positions](RecordStore &rs) { return rs.add(sourceUuid, outcome, positions); },
+		[sourceUuid, outcome, positions, card = captureBattleCard(outcome)](RecordStore &rs) {
+			auto result = rs.add(sourceUuid, outcome, positions);
+			if (result.ok && card)
+				queueBattleCard(*card, result.state);
+			return result;
+		},
 		[done](const RecordResult &r) {
 			CommandResult c{r.ok, r.message};
 			if (r.ok && !r.positions.empty())
 				c.message += tl("　") + formatPositions(r.positions);
 			else if (r.ok)
-				c.message += tl("　（配信・録画が止まっているため成績のみ）");
+				c.message += tl("　（配信・録画停止中のためタイムスタンプなし）");
 			blog(LOG_INFO, "[obs-champions-battle-broadcast-kit] record: %s", c.message.c_str());
 			if (done)
 				done(c);

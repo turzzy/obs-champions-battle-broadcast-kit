@@ -129,7 +129,7 @@ BO1の得点は0〜1で、両者同時に1にはできません	BO1 scores are 0
 上限の9999に達しています	Already at the maximum of 9999
 勝敗ソースがありません	No Today's Record source
 　	 
-　（配信・録画が止まっているため成績のみ）	 (record only: not streaming or recording)
+　（配信・録画停止中のためタイムスタンプなし）	 (no timestamp: stream and recording stopped)
 今日の勝敗：	Today's Record: 
 加点を取り消しました 	Point undone 
 出力セッションを保存できませんでした：	Could not save the output session: 
@@ -654,3 +654,26 @@ YouTube のチャプターにはなりません（	Not valid as YouTube chapters
 大会運営をリセットしました。配信まとめの設定を保存できませんでした。	Tournament reset. Could not save the Stream Summary setting.
 この動画だけの見出しと時刻補正をクリアします。	Clear this video's custom titles and time offset.
 %1\nこの動画だけの見出しと時刻補正をクリアします。	%1\nClear this video's custom titles and time offset.
+ダブルバトル	Double Battle
+シングルバトル	Single Battle
+自分の構築	Your team
+相手の構築	Opponent
+相手名を取得できませんでした	Name unavailable
+選出順	Pick order
+登場順（手動）	Seen in battle (manual)
+未取得	Unavailable
+選出一覧を取得できなかったため、対戦画像は保存していません	No team preview available. No battle image was saved.
+対戦画像を保存できませんでした。保存先と空き容量を確認してください	Could not save the battle image. Check the folder and available space.
+対戦画像を保存しました：%1	Battle image saved: %1
+勝敗入力時に対戦画像を保存	Save battle image with result
+保存設定…	Save settings…
+フォルダを開く	Open folder
+対戦画像の設定を保存できませんでした	Could not save battle image settings.
+保存先を開けませんでした	Could not open the destination folder.
+対戦履歴の保存設定	Battle history settings
+保存先（PNG）	Save images to (PNG)
+変更…	Change…
+標準に戻す	Use default
+対戦画像の保存先	Choose a folder for battle images
+相手のトレーナー名を画像に含める	Include the opponent’s Trainer name
+オンにすると、配信のモザイク設定にかかわらず、見せ合い時の相手名をそのまま保存します。	When enabled, the image includes the unblurred name from Team Preview, even if the name is hidden on stream.

@@ -180,6 +180,24 @@ On your first day, click **Start today's tally** in the **Personal Stream** tab.
 - To start from an existing record (say 58–20), or if you forgot to click, use **Correct the record…** and type the numbers.
 - The record carries on past midnight. Click **Start today's tally** again only when you want to start over.
 
+<a id="feature-battle-history"></a>
+
+### Save a battle as a PNG
+
+![A saved battle image. Blue numbers show your picks in order. Red numbers show the opposing Pokémon you marked.](images/en/battle-history.png)
+
+In Personal Stream, the kit saves one image per result when a team list is available. You can use this without streaming or recording.
+
+1. Under **Today's Record**, **Save battle image with result** is on by default. Files go to the `CBKit` folder in your system Pictures folder. To choose another location, go to **Save settings… → Change…**.
+2. The kit reads your picks from the confirmation screen. Mark each opponent as it enters battle using OBS or Stream Deck. The image keeps both teams in their original order, numbers your picks and the opponents you marked, and includes any held items captured for your team.
+3. Before clearing the lists or starting the next Team Preview, select **Won**, **Lost** or **Draw** in OBS, with a hotkey or on Stream Deck. Select **Open folder** to view the image.
+
+A filename such as `CBKit_2026-12-13_21-35-08_WIN.png` uses the local date and time you entered the result. A numeric suffix prevents overwriting files with the same name.
+
+**The opponent's Trainer name is excluded by default.** To include it, enable the option in **Save settings…** before Team Preview. The name appears unblurred in the saved image even when hidden on stream. Check the image before sharing it.
+
+No image is saved if both lists are unavailable or tournament capture is selected. If saving fails, the result still counts. Undoing a result, correcting totals or resetting the stream leaves existing images intact. Delete unwanted images from the folder.
+
 <a id="challenge-title-and-counter"></a>
 
 <a id="feature-title"></a>

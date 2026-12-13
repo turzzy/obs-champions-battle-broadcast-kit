@@ -256,6 +256,13 @@ TEST("UT-S01", "opponent six: only a stable supported preview, all six at once, 
 	for (int fr = 0; fr < offlineConfig.stableFrames; ++fr)
 		offline.onFrame(offline.controlGeneration(), fr * 150, canvas.view(), {}, P());
 	CHECK(offline.snapshot().oppName != nullptr);
+	offline.setNameCrop(false);
+	CHECK(!offline.snapshot().oppName && offline.snapshot().opp);
+	offline.setNameCrop(true);
+	offline.onFrame(offline.controlGeneration(), 900, canvas.view(), {}, P());
+	CHECK(offline.snapshot().oppName && has(*offline.snapshot().oppName, kName));
+	offline.nextMatch();
+	CHECK(!offline.snapshot().oppName);
 	if (s.opp) {
 		CHECK_EQ(s.opp->w, 6 * P().oppCellW + 5 * P().gap);
 		for (int i = 0; i < 6; ++i) {
@@ -382,6 +389,11 @@ TEST("UT-S01-localized-layout", "localized team preview reads dim counts and the
 	run.feed(compact, 3);
 	const auto visible = run.s();
 	CHECK(visible.opp && visible.own && !visible.ownWithItems && !visible.oppName);
+	Tracker named;
+	named.setNameCrop(true);
+	for (int fr = 0; fr < 3; ++fr)
+		named.onFrame(named.controlGeneration(), fr * 150, compact.view(), {}, P());
+	CHECK(named.snapshot().oppName && has(*named.snapshot().oppName, kName));
 	if (visible.opp && visible.own)
 		for (int i = 0; i < 6; ++i) {
 			CHECK(has(*visible.opp, kOpp[i]));
@@ -894,6 +906,8 @@ TEST("FB-29u", "the own six are taken again from the confirmation screen: a card
 	left.feed(ready({1, 0, 2, 0, 3, 0}), 4);
 	CHECK_EQ(left.s().ownChosen, 3);
 	Snapshot s = left.s();
+	const std::array<int, 6> slotsInOrder{0, 2, 4, 1, 3, 5};
+	CHECK(s.ownSlots == slotsInOrder);
 	CHECK(s.own6 && !has(*s.own6, kPop) && s.own && !has(*s.own, kPop));
 	if (s.own6)
 		for (int i = 0; i < 6; ++i) {

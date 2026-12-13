@@ -1026,6 +1026,7 @@ void Tracker::discardLocked()
 	heldItems_ = {};
 	snap_.ownIcons = 0;
 	snap_.ownChosen = 0;
+	snap_.ownSlots = kTeamOrder;
 	snap_.picks = picks_;
 	snap_.oppName.reset();
 	snap_.own_state = OwnState::None;
@@ -1064,6 +1065,16 @@ void Tracker::nextMatch()
 	otherSince_.reset();
 	snap_.reason = tl("次の試合を開始したため一覧を消去しました");
 	publishLocked();
+}
+
+void Tracker::setNameCrop(bool on)
+{
+	std::lock_guard<std::mutex> lock(mtx_);
+	cfg_.includeNameCrop = on;
+	if (!on && snap_.oppName) {
+		snap_.oppName.reset();
+		publishLocked();
+	}
 }
 
 void Tracker::setBothSix(bool on)
@@ -1193,8 +1204,12 @@ bool Tracker::onObservation(uint64_t capturedGen, int64_t tMs, const Observation
 			cells.push_back({r.x + (r.w - w) / 2, r.y, w, r.h});
 		}
 		snap_.opp = std::make_shared<Image>(cropStrip(*f, cards, cells, p.oppCellW, p.cellH, p.gap));
-		if (cfg_.includeNameCrop && o.screen == Screen::Preview && !o.compactPreview)
-			snap_.oppName = std::make_shared<Image>(cropRect(*f, cards, p.oppName));
+		changed = true;
+	}
+	if (cfg_.includeNameCrop && !snap_.oppName && snap_.opp && o.screen == Screen::Preview &&
+	    oppStable_ >= cfg_.stableFrames && f) {
+		const auto &rect = o.compactPreview ? p.compactOppName : p.oppName;
+		snap_.oppName = std::make_shared<Image>(cropRect(*f, cards, rect));
 		changed = true;
 	}
 
@@ -1257,6 +1272,7 @@ bool Tracker::onObservation(uint64_t capturedGen, int64_t tMs, const Observation
 			snap_.ownWithItems = withHeldItems(*snap_.own, p, heldItems_, rows);
 			snap_.ownIcons = static_cast<int>(rows.size());
 			snap_.ownChosen = o.picks;
+			snap_.ownSlots = rows;
 			// The six in team order are taken again too: on the preview the card under the cursor is enlarged
 			// and sticks out of its cell (大会 shows these while the other player is still choosing).
 			snap_.own6 = std::make_shared<Image>(cropOwnStrip(*f, cards, L, p));

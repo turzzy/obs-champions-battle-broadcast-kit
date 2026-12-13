@@ -17,6 +17,8 @@
 #include <QClipboard>
 #include <QDesktopServices>
 #include <QDialog>
+#include <QDir>
+#include <QFileDialog>
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QFrame>
@@ -37,6 +39,91 @@ namespace pbk {
 int execDialog(QDialog &dlg);
 
 namespace {
+
+void addHistoryControls(QWidget *parent, QVBoxLayout *layout)
+{
+	auto *row = new QHBoxLayout();
+	auto *enable = new QCheckBox(tl("勝敗入力時に対戦画像を保存"), parent);
+	enable->setChecked(Kit::get().history.enabled);
+	auto *options = new QPushButton(tl("保存設定…"), parent);
+	auto *open = new QPushButton(tl("フォルダを開く"), parent);
+	row->addWidget(enable);
+	row->addStretch();
+	row->addWidget(options);
+	row->addWidget(open);
+	layout->addLayout(row);
+
+	auto *status = new QLabel(parent);
+	status->setWordWrap(true);
+	status->setTextFormat(Qt::PlainText);
+	status->setStyleSheet("color: #B8CAEB;");
+	status->hide();
+	layout->addWidget(status);
+	auto notify = [status](const QString &message) {
+		status->setText(message);
+		status->setVisible(!message.isEmpty());
+	};
+	QObject::connect(Kit::get().events, &KitEvents::historyNotice, status, notify);
+	auto apply = [enable, open, notify](const HistorySettings &s) {
+		const bool ok = saveHistorySettings(s);
+		enable->setChecked(Kit::get().history.enabled);
+		open->setToolTip(QDir::toNativeSeparators(Kit::get().history.folder));
+		notify(ok ? QString() : QString(tl("対戦画像の設定を保存できませんでした")));
+	};
+	open->setToolTip(QDir::toNativeSeparators(Kit::get().history.folder));
+	QObject::connect(enable, &QCheckBox::clicked, parent, [apply](bool on) {
+		auto s = Kit::get().history;
+		s.enabled = on;
+		apply(s);
+	});
+	QObject::connect(open, &QPushButton::clicked, parent, [notify] {
+		const QDir dir(Kit::get().history.folder);
+		if (!dir.mkpath(".") || !QDesktopServices::openUrl(QUrl::fromLocalFile(dir.absolutePath())))
+			notify(tl("保存先を開けませんでした"));
+	});
+	QObject::connect(options, &QPushButton::clicked, parent, [parent, apply] {
+		auto s = Kit::get().history;
+		QDialog dialog(parent);
+		dialog.setWindowTitle(tl("対戦履歴の保存設定"));
+		auto *form = new QVBoxLayout(&dialog);
+		form->addWidget(new QLabel(tl("保存先（PNG）"), &dialog));
+		auto *pathRow = new QHBoxLayout();
+		auto *path = new QLineEdit(QDir::toNativeSeparators(s.folder), &dialog);
+		path->setReadOnly(true);
+		path->setMinimumWidth(270);
+		auto *browse = new QPushButton(tl("変更…"), &dialog);
+		auto *reset = new QPushButton(tl("標準に戻す"), &dialog);
+		pathRow->addWidget(path);
+		pathRow->addWidget(browse);
+		pathRow->addWidget(reset);
+		form->addLayout(pathRow);
+		QObject::connect(browse, &QPushButton::clicked, &dialog, [&] {
+			const QString folder = QFileDialog::getExistingDirectory(&dialog, tl("対戦画像の保存先"), s.folder);
+			if (!folder.isEmpty()) {
+				s.folder = folder;
+				path->setText(QDir::toNativeSeparators(folder));
+			}
+		});
+		QObject::connect(reset, &QPushButton::clicked, &dialog, [&] {
+			s.folder = defaultHistoryFolder();
+			path->setText(QDir::toNativeSeparators(s.folder));
+		});
+		auto *name = new QCheckBox(tl("相手のトレーナー名を画像に含める"), &dialog);
+		name->setChecked(s.includeName);
+		form->addWidget(name);
+		auto *hint = new QLabel(tl("オンにすると、配信のモザイク設定にかかわらず、見せ合い時の相手名をそのまま保存します。"), &dialog);
+		hint->setWordWrap(true);
+		form->addWidget(hint);
+		auto *buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
+		form->addWidget(buttons);
+		QObject::connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+		QObject::connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+		if (execDialog(dialog) == QDialog::Accepted) {
+			s.includeName = name->isChecked();
+			apply(s);
+		}
+	});
+}
 
 std::string currentCollection()
 {
@@ -194,6 +281,7 @@ PersonalTab::PersonalTab(Dock *dock) : QWidget(dock), dock_(dock)
 	tallyRow->addWidget(tallyBtn_, 0, Qt::AlignRight | Qt::AlignBottom);
 	layout->addSpacing(8);
 	layout->addLayout(tallyRow);
+	addHistoryControls(this, layout);
 	auto *line2 = new QFrame(this);
 	line2->setFrameShape(QFrame::HLine);
 	line2->setFrameShadow(QFrame::Sunken);

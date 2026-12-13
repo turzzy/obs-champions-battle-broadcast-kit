@@ -5,8 +5,8 @@
 
 [機能一覧 / Features](#features) · [インストール / Installation](#installation) · [初期設定 / Initial setup](#initial-setup) · [運用例 / Examples](#example-workflows) · [操作ガイド / Guides](#guides-and-support) · [日本語のみ / Japanese only](README.ja.md)
 
-Nintendo Switch 版『ポケモンチャンピオンズ』の対戦を OBS Studio で配信するためのプラグインです。個人配信では、相手の名前を隠しながら両チームのポケモンと勝敗を表示し、対戦結果を記録できます。オフライン大会では、次の試合を準備しながら、進行に合わせて選手名・得点・配信映像を切り替えられます。<br>
-Champions Battle Broadcast Kit is an OBS Studio plugin for streaming Nintendo Switch battles in *Pokémon Champions*. On your own stream, hide the opponent’s name, show both teams and the score, and log each result. At an offline tournament, prepare the next match while updating player names, scores and the live game feed.
+Nintendo Switch 版『ポケモンチャンピオンズ』の対戦を OBS Studio で配信するためのプラグインです。個人配信では、相手の名前を隠しながら両チームのポケモンと勝敗を表示し、勝敗を入力すると両チームの構築・選出順・結果を1枚の画像に保存できます。オフライン大会では、次の試合を準備しながら、進行に合わせて選手名・得点・配信映像を切り替えられます。<br>
+Champions Battle Broadcast Kit is an OBS Studio plugin for streaming Nintendo Switch battles in *Pokémon Champions*. On your own stream, hide the opponent’s name, show both teams and the score, and save a PNG of both teams and your picks when you log a result. At an offline tournament, prepare the next match while updating player names, scores and the live game feed.
 
 初めてご利用の方は、[インストール手順](#インストール手順)に従ってプラグインを導入し、[初期設定](#初期設定)で配信シーンを作成してください。<br>
 Follow [Installation](#installation) to install the plugin, then [Initial setup](#initial-setup) to create a broadcast scene.
@@ -61,7 +61,15 @@ The mosaic and selection cover apply to OBS output. You can hide information on 
 | [相手の選出](docs/guide.ja.md#feature-marks)<br>[Opponent marks](docs/guide.en.md#feature-marks) | 場に出た相手を押して登場順を表示。印を個別・一括で解除。<br>Mark opposing Pokémon in order of appearance. Undo one mark or clear them all. |
 | [カウンター](docs/guide.ja.md#feature-counter)<br>[Counter](docs/guide.en.md#feature-counter) | 通算勝数などを自由に命名し、加算・訂正。<br>Name a running total, increment it or correct its value. |
 | [今日の勝敗](docs/guide.ja.md#feature-record)<br>[Today’s record](docs/guide.en.md#feature-record) | 勝ち・負け・引き分けを集計。直前の取り消し、訂正、新しい集計の開始に対応。<br>Track wins, losses and draws. Undo the last entry, correct totals or start a fresh tally. |
+| [対戦履歴（PNG）](docs/guide.ja.md#feature-battle-history)<br>[Battle history (PNG)](docs/guide.en.md#feature-battle-history) | 勝敗入力時に日時・成績・両チームの6匹・選出順・相手に付けた印を1枚の画像に保存。保存先を変更でき、相手名は初期設定で非表示。<br>Save each result, local time, record, both teams, your picks and marked opponents in one image. Choose a folder. Opponent names are off by default. |
 | [RTA タイマー・時計](docs/guide.ja.md#feature-timer)<br>[RTA timer and clock](docs/guide.en.md#feature-timer) | 24時間を超える計測、一時停止、途中からの再開、PC の現在時刻表示に対応。<br>Time runs beyond 24 hours, pause or resume from a set value, or show the computer’s local time. |
+
+**対戦履歴の保存**　初期設定では、勝敗入力時にピクチャ内の `CBKit` にPNGを保存します。保存先の変更と自動保存の停止は［個人配信］→［今日の勝敗］から行えます。相手名の保存は初期設定でオフです。<br>
+**Battle images** are saved as PNGs in the `CBKit` folder in Pictures when you log a result. To change the folder or turn off automatic saving, open **Personal Stream → Today’s Record**. Opponent names are excluded by default.
+
+| 日本語 / Japanese | 英語 / English |
+| --- | --- |
+| ![対戦履歴の保存例。青い番号は自分の選出順、赤い番号は手動で印を付けた相手の登場順](docs/images/ja/battle-history.png) | ![A saved battle image. Blue numbers show your picks in order. Red numbers show the opposing Pokémon you marked.](docs/images/en/battle-history.png) |
 
 <a id="オフライン大会用の機能"></a>
 <a id="offline-tournament-tools"></a>

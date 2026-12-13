@@ -67,6 +67,8 @@ Kit &Kit::get()
 bool Kit::start(const std::string &path)
 {
 	dbPath = path;
+	history = loadHistorySettings();
+	historyPool.setMaxThreadCount(1);
 	events = new KitEvents();
 	worker = std::make_unique<SerialWorker>();
 	outputs = std::make_unique<OutputClock>(clock);
@@ -114,6 +116,7 @@ void Kit::stop()
 {
 	if (worker)
 		worker->stop();
+	historyPool.waitForDone();
 	database.close();
 	dbReady = false;
 }

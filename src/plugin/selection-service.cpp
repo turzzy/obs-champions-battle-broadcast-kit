@@ -217,6 +217,8 @@ void SelectionService::resolve()
 	}
 	const bool perPlayer = raw2 != nullptr;
 	// The left screen is read as in 個人配信 when both screens are read, for both sides' six otherwise.
+	const auto &history = Kit::get().history;
+	ch_[0].tracker.setNameCrop(history.enabled && history.includeName && !s.bothSix);
 	ch_[0].tracker.setBothSix(s.bothSix && !perPlayer);
 	ch_[1].tracker.setBothSix(false);
 	char area[160];

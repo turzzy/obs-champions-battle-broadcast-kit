@@ -120,7 +120,7 @@ struct TrackerConfig {
 	int readyFrames = 2;         // consecutive Ready frames with the same readable order
 	int sigTolerance = 14;       // max mean grey difference of an icon between frames
 	int64_t newGameGapMs = 20000; // non-preview time that separates two games
-	bool includeNameCrop = false; // offline frame analysis only
+	bool includeNameCrop = false; // offline analysis or explicit opt-in for local battle history
 };
 
 // What may be shown now. Images are immutable once published.
@@ -134,13 +134,15 @@ struct Snapshot {
 	// After the confirmation, `own` is still six: the chosen ones in their order first (3 single / 4 double),
 	// then the others in team order. ownChosen: how many at the front are chosen (0: not confirmed yet).
 	int ownChosen = 0;
+	// Original team slot of each displayed own icon. Keeps held items aligned when exporting in team order.
+	std::array<int, 6> ownSlots{0, 1, 2, 3, 4, 5};
 	int picks = 3;             // chosen per player in the current game: 3 (single) or 4 (double)
 	// The own six in team order: from the preview, then from the confirmation screen once the picks are read.
 	std::shared_ptr<const Image> own6;
 	// Set by composePlayers(): icons, chosen ones at the front and cell width of each list (0: six / none / the
 	// profile's width).
 	int oppIcons = 0, oppChosen = 0, oppCellW = 0, ownCellW = 0;
-	std::shared_ptr<const Image> oppName; // optional crop for offline analysis, never drawn
+	std::shared_ptr<const Image> oppName; // optional name crop, never drawn on stream
 	OwnState own_state = OwnState::None;
 	bool suppressed = false;   // manual clear holds until a new game is seen
 	bool inPreview = false;    // a preview / ready screen is on the input now
@@ -162,6 +164,7 @@ public:
 	// included. Otherwise (個人配信) the own six are shown from the preview too, and replaced by the chosen three
 	// once the confirmation screen is read. Changing it discards both lists.
 	void setBothSix(bool on);
+	void setNameCrop(bool on);
 	bool bothSix() const { return bothSix_.load(); }
 	// Input lost or changed, view / area / profile changed, feature turned off or on: discard everything.
 	// The images are never restored from before; a manual clear stays in force.

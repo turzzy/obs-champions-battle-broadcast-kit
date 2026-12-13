@@ -62,6 +62,8 @@ Pick **対戦配信 / Battle Broadcast** from the profile menu at the top right 
 - Opponent 1–6 follow the same 2-row order as the opponent's list on stream. When the opponent sends out a Pokémon, press its key.
 - To clear the team lists, use **Clear lists** on page 2 or in the OBS dock (on this page its place goes to the page key).
 
+**Saving a battle image.** Tap each opposing Pokémon as it enters play. Enter the result before clearing the lists. If automatic saving is enabled in OBS, you get one PNG with both teams, your picks, the opponents you marked and the result. Undoing a result leaves the image in place. [Choose a folder and manage Trainer names](guide.en.md#feature-battle-history)
+
 ### Page 2: tournament
 
 ![Page 2, tournament](images/en/streamdeck-tournament.png)

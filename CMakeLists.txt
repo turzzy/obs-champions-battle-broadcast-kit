@@ -93,6 +93,8 @@ target_sources(
     src/core/text.cpp
     src/core/tournament.cpp
     src/core/vendor_api.cpp
+    src/plugin/battle-history.cpp
+    src/plugin/battle-history.hpp
     src/plugin/chat-source.cpp
     src/plugin/chat-source.hpp
     src/plugin/commands.cpp

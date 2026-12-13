@@ -1,6 +1,7 @@
 // Process-wide state of the plugin: database, worker, manual protection and caches.
 #pragma once
 
+#include "battle-history.hpp"
 #include "../core/clock.hpp"
 #include "../core/db.hpp"
 #include "../core/protection.hpp"
@@ -13,6 +14,7 @@
 
 #include <QObject>
 #include <QString>
+#include <QThreadPool>
 
 #include <atomic>
 #include <functional>
@@ -30,6 +32,7 @@ signals:
 	void stationChanged();
 	void externalDraftArrived();
 	void sessionsChanged();
+	void historyNotice(QString message);
 	void recordsChanged(); // a 今日の勝敗 state was read or committed
 	void protectionChanged();
 	void programChanged();
@@ -80,6 +83,8 @@ public:
 	std::map<std::string, SceneRole> roles() const;
 	void setRoles(std::map<std::string, SceneRole> r);
 
+	HistorySettings history; // UI thread only
+	QThreadPool historyPool;
 	SystemClock clock;
 	Db database;
 	std::unique_ptr<TournamentStore> ts;
