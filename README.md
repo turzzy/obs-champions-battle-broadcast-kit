@@ -332,8 +332,14 @@ Report problems or suggest improvements in English or Japanese. For a problem re
 <a id="support-development"></a>
 ## 開発へのご支援 / Support development
 
-支援は開発費と検証機材に充てます。すべての機能は支援の有無にかかわらず利用できます。ドックの［設定・テスト］→［このプラグインについて］からも Ko-fi を開けます。[Ko-fi で支援する](https://ko-fi.com/turzzy)<br>
-Contributions fund development and testing equipment. All features are available regardless of whether you contribute. You can also open Ko-fi from **Setup / Test → About this plugin**. [Support the project on Ko-fi](https://ko-fi.com/turzzy)
+本キットはすべての機能を無料でご利用いただけます。継続的な開発と動作検証のため、開発費や機材のご支援を受け付けています。<br>
+All features are free. If you’d like to help with development and testing, you can support the project in two ways.
+
+- [Ko-fi で開発費を支援する](https://ko-fi.com/turzzy)<br>[Contribute to development costs on Ko-fi](https://ko-fi.com/turzzy)
+- [Amazon のほしい物リストから機材を贈る](https://www.amazon.jp/hz/wishlist/ls/2FGFGFDEY1FQM?ref_=wl_share)<br>[Send equipment from the Amazon Japan wish list](https://www.amazon.jp/hz/wishlist/ls/2FGFGFDEY1FQM?ref_=wl_share)
+
+Ko-fi はドックの［設定・テスト］→［このプラグインについて］からも開けます。<br>
+You can also open Ko-fi from **Setup / Test → About this plugin** in the OBS dock.
 
 <a id="ライセンス"></a>
 <a id="license"></a>
@@ -352,8 +358,8 @@ You may use, modify, and redistribute the kit's original code under the GNU Gene
 本キットは、適用される法令が認める範囲で、現状有姿・無保証で提供します。特定の配信環境での動作、検出の正確性、配信や録画の継続、記録の保存を保証しません。保証の否認と責任の制限は GPL v2 第11条・第12条に従います。法令で制限できない利用者の権利と提供者の責任には、当該法令が適用されます。 [GPL v2 全文](LICENSE)<br>
 The kit is provided as is, without warranty, to the extent permitted by applicable law. The project makes no guarantee of compatibility with a particular streaming setup, detection accuracy, uninterrupted streaming or recording, or retention of records. The warranty disclaimer and limitation of liability follow sections 11 and 12 of GPL v2. Rights and liabilities that applicable law makes non-waivable remain in effect. [GPL v2 text](LICENSE)
 
-Ko-fi での支援は任意です。支援に伴う個別サポート、修正、更新の提供は約束していません。<br>
-Ko-fi contributions are voluntary and carry no commitment to provide individual support, fixes, or updates.
+ご支援は任意です。ご支援に伴う個別サポート、修正、更新の提供は約束していません。<br>
+Contributions are voluntary and carry no commitment to provide individual support, fixes, or updates.
 
 <a id="第三者の権利と配信大会"></a>
 <a id="third-party-rights-streaming-and-tournaments"></a>
