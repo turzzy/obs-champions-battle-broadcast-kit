@@ -3,16 +3,26 @@
 <a id="champions-battle-broadcast-kit"></a>
 # チャンピオンズ対戦配信キット / Champions Battle Broadcast Kit
 
-[機能一覧 / Features](#features) · [インストール / Installation](#installation) · [初期設定 / Initial setup](#initial-setup) · [運用例 / Examples](#example-workflows) · [操作ガイド / Guides](#guides-and-support) · [日本語のみ / Japanese only](README.ja.md)
+[機能一覧 / Features](#features) · [インストール / Installation](#installation) · [初期設定 / Initial setup](#initial-setup) · [運用例 / Examples](#example-workflows) · [操作ガイド / Guides](#guides-and-support) · [日本語のみ](README.ja.md) · [English only](README.en.md)
 
-Nintendo Switch 版『ポケモンチャンピオンズ』の対戦を OBS Studio で配信するためのプラグインです。個人配信では、相手の名前を隠しながら両チームのポケモンと勝敗を表示し、勝敗を入力すると両チームの構築・選出順・結果を1枚の画像に保存できます。オフライン大会では、次の試合を準備しながら、進行に合わせて選手名・得点・配信映像を切り替えられます。<br>
-Champions Battle Broadcast Kit is an OBS Studio plugin for streaming Nintendo Switch battles in *Pokémon Champions*. On your own stream, hide the opponent’s name, show both teams and the score, and save a PNG of both teams and your picks when you log a result. At an offline tournament, prepare the next match while updating player names, scores and the live game feed.
+『ポケモンチャンピオンズ』の見せ合いから両チームの6匹をOBSに自動表示し、勝敗を入力すると選出と結果をPNGに残せる無料の非公式プラグインです。<br>
+A free, unofficial OBS Studio overlay for Pokémon Champions. Show both teams automatically at Team Preview and save your picks and result as a PNG when you log a battle.
 
-初めてご利用の方は、[インストール手順](#インストール手順)に従ってプラグインを導入し、[初期設定](#初期設定)で配信シーンを作成してください。<br>
-Follow [Installation](#installation) to install the plugin, then [Initial setup](#initial-setup) to create a broadcast scene.
+**[最新版をダウンロード（ベータを含む）](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 6 のファイル](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta6) · [更新履歴](CHANGELOG.md)<br>
+**[Download the latest build, including betas](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 6 assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta6) · [Changelog](CHANGELOG.md)
 
-**Elgato Stream Deck に対応しています。** 個人配信では相手の選出への印付けや勝敗の記録、大会配信では加点・配信映像の切り替え・次の試合の開始を手元のキーで操作できます。[Stream Deck の接続設定](#stream-deck-の接続設定任意)<br>
-**Elgato Stream Deck support.** Mark opponents' Pokémon and log results from the keys during a personal stream. At a tournament, use Stream Deck to score games, change the on-air feed, and start the next match. [Stream Deck setup](#stream-deck-setup-optional)
+**OBS 31以降 ＋ Switchのキャプチャ映像** ｜ Windows 10/11 x64（EXE、実機未確認）・macOS 12以降（PKG、OBSの対応OSも要確認）。[動作環境](#動作環境)<br>
+**OBS 31+ and a Switch capture feed** | Windows 10/11 x64 (EXE, hardware testing pending) or macOS 12+ (PKG, check OBS compatibility). [Requirements](#requirements)
+
+OBSを終了 → AssetsからOSに合うファイルを導入 → ［ドック］でキットを開き、［設定・テスト］でシーンを作成。[導入手順](#インストール手順) · [初期設定](#初期設定) · [よくある質問](#よくある質問) · [English](README.en.md)<br>
+Quit OBS → install the file for your OS under Assets → open the kit in Docks and create a scene in Setup / Test. [Installation](#installation) · [Initial setup](#initial-setup) · [FAQ](#faq) · [日本語](README.ja.md)
+
+| 日本語 / Japanese | 英語 / English |
+| --- | --- |
+| ![個人配信の例。上に企画名と勝敗、右にコメント、下に両チームの6匹](docs/images/ja/stream-personal.jpg) | ![Personal stream with the title and results above the game, sample chat on the right and both teams below](docs/images/en/stream-personal.jpg) |
+
+図1　テスト用OBSの出力例です。ポケモンは図形、名前とコメントは架空です。大会では選手名・得点・配信映像も切り替えられます。<br>
+Figure 1. OBS output using test footage with shapes and fictional names and chat. For tournaments you can switch player names, scores and feeds.
 
 <a id="機能一覧"></a>
 <a id="features"></a>
@@ -51,9 +61,8 @@ The mosaic and selection cover apply to OBS output. You can hide information on 
 <a id="personal-stream-tools"></a>
 ### 個人の成績・企画進行を記録する機能 / Personal stream tools
 
-| 日本語 / Japanese | 英語 / English |
-| --- | --- |
-| ![個人配信の例。上に企画名と勝敗、右にコメント、下に両チームの6匹](docs/images/ja/stream-personal.jpg) | ![Personal stream with the title and results above the game, sample chat on the right and both teams below](docs/images/en/stream-personal.jpg) |
+個人配信では、試合中の表示に加えて、配信後に見返すための対戦履歴を残せます。<br>
+Keep a post-battle record alongside the overlays you use during play.
 
 | 機能<br>Feature | できること<br>What you can do |
 | --- | --- |
@@ -109,7 +118,7 @@ The sample screens use shapes for Pokémon and fictional chat messages on the ri
 | 項目<br>Component | 条件<br>Requirement |
 | --- | --- |
 | OBS Studio | 31 以降（現行ベータは macOS の OBS 33.0.3 で確認）。OBS の表示言語が日本語の場合は日本語、それ以外の場合は英語で表示します。<br>Version 31 or later. The current beta was checked with OBS 33.0.3 on macOS. The kit's interface is Japanese when OBS is set to Japanese and English otherwise. |
-| macOS | 12以降。Apple シリコン・Intel 向けのユニバーサルパッケージです。<br>Version 12 or later. The universal installer supports Apple silicon and Intel. |
+| macOS | キットは12以降（Appleシリコン・Intel）。OBS本体の要件も満たしてください。[macOS 12ではOBS 32.1.2まで](https://obsproject.com/kb/macos-versions)。<br>The kit targets 12+ (Apple silicon and Intel). Your Mac must also support the installed OBS version. [On macOS 12, use OBS 32.1.2 or earlier](https://obsproject.com/kb/macos-versions). |
 | Windows | Windows 10／11（x64）向け。Windows 実機での動作は未確認です。<br>Windows 10 or 11 (x64). Windows hardware testing is pending. |
 | ゲーム映像<br>Game input | Nintendo Switch の『ポケモンチャンピオンズ』を、キャプチャボードから 1920×1080 または 1280×720（16:9）で取り込みます。選出一覧は日本語の選手映像で検証済みです。他言語は試験対応です。名前モザイクの位置は日本語表示で測定しています。他の言語で遊ぶ場合は、プレビューで位置を確認してください。<br>The Nintendo Switch version of *Pokémon Champions*, captured at 1920×1080 or 1280×720 in a 16:9 frame. Team recognition was verified with Japanese player-view recordings. Other game languages have experimental support. The name-mosaic positions were measured on the Japanese display. Check them in the preview if you play in another language. |
 
@@ -119,8 +128,14 @@ The sample screens use shapes for Pokémon and fictional chat messages on the ri
 <a id="installation"></a>
 ## インストール手順 / Installation
 
-[リリース一覧](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)で使用するバージョンを開き、ページの **Assets** から、お使いの OS に合うファイルをダウンロードしてください。<br>
-Open the required version on the [Releases page](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases) and download the file for your operating system under **Assets**.
+[リリース一覧](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)から、お使いのOSに合うファイルを入手します。<br>
+Choose the package for your operating system on the [Releases page](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases).
+
+**初めての方へ**　一覧の一番上の版を開き、Assetsが閉じていれば展開します。通常はEXEかPKGのどちらか1つです。Source code、`-source.tar.gz`、Stream Deck用のファイルは基本操作には不要です。WindowsのEXEは未署名、macOSのPKGは未署名・未公証です。<br>
+**First install** Open the top release and expand Assets. Choose one EXE or PKG. Skip Source code, `-source.tar.gz` and the optional Stream Deck download for basic use. The Windows EXE is unsigned. The macOS PKG is unsigned and not notarized.
+
+入手元が不明な場合は開かないでください。照合する場合は同じ版の `CHECKSUMS.txt` を開き、ダウンロード先でWindowsならPowerShellの `Get-FileHash -Algorithm SHA256 "ファイル名"`、Macならターミナルの `shasum -a 256 "ファイル名"` を実行します。引用符の中を実際のファイル名に替え、同じ名前の行と値が一致しなければ使用を中止します。<br>
+Only open files from a source you trust. To check your file, open the same release’s `CHECKSUMS.txt`. In the download folder, run `Get-FileHash -Algorithm SHA256 "filename"` in PowerShell or `shasum -a 256 "filename"` in Mac Terminal, replacing the quoted name with your file’s name. Stop if the value differs from the matching line.
 
 <a id="macos"></a>
 
@@ -170,19 +185,35 @@ To update, quit OBS and replace the folder you copied. To uninstall, remove that
 - **更新**　OBS を終了し、新しいバージョンを同じ手順でインストールします。今日の勝敗・カウンター・見どころ・RTA タイマーの記録と設定は引き継がれます。<br>**Update** Quit OBS and install the new version the same way. Your records (today's tally, counters, highlights, the RTA timer) and settings are kept.
 - **アンインストール（macOS）**　OBS を終了し、`~/Library/Application Support/obs-studio/plugins/` から `obs-champions-battle-broadcast-kit.plugin` を削除します。<br>**Uninstall on macOS** Quit OBS and delete `obs-champions-battle-broadcast-kit.plugin` from `~/Library/Application Support/obs-studio/plugins/`.
 - **アンインストール（Windows EXE 版）**　OBS を終了し、Windows の設定にあるアプリ一覧から「Champions Battle Broadcast Kit」をアンインストールします。<br>**Uninstall on Windows (EXE)** Quit OBS and uninstall **Champions Battle Broadcast Kit** from the app list in Windows Settings.
-- **記録の削除**　記録は OBS の `plugin_config/obs-champions-battle-broadcast-kit` フォルダーに残ります（macOS は `~/Library/Application Support/obs-studio/`、Windows は `%APPDATA%\obs-studio\` の中）。記録も消す場合は、このフォルダーを削除します。<br>**Delete records** Records stay in OBS's `plugin_config/obs-champions-battle-broadcast-kit` folder (on macOS under `~/Library/Application Support/obs-studio/`, on Windows under `%APPDATA%\obs-studio\`). Delete that folder too to remove them.
+- **記録の削除**　記録は OBS の `plugin_config/obs-champions-battle-broadcast-kit` フォルダーに残ります（macOS は `~/Library/Application Support/obs-studio/`、Windows は `%APPDATA%\obs-studio\` の中）。記録も消す場合は、このフォルダーを削除します。 事前にバックアップしてください。保存済みPNGは別の保存先に残ります。<br>**Delete records** Records stay in OBS's `plugin_config/obs-champions-battle-broadcast-kit` folder (on macOS under `~/Library/Application Support/obs-studio/`, on Windows under `%APPDATA%\obs-studio\`). Delete that folder too to remove them. Back up the folder first. Saved PNGs remain in their separate destination.
 - **Stream Deck 用プラグイン**　Stream Deck アプリの［環境設定］→［プラグイン］から削除します。<br>**Stream Deck plugin** Remove it in the Stream Deck app under **Preferences → Plugins**.
 
 <a id="初期設定"></a>
 <a id="initial-setup"></a>
 ## 初期設定 / Initial setup
 
-1. **配信シーンを作成します。** ドックの［設定・テスト］で［配信者用のシーンを作る］または［大会用のシーンを作る］を押します。選んだ用途に応じて、ゲーム映像、選出一覧、対戦カードなどのソースが配置されます。<br>**Create a broadcast scene.** In the dock’s **Setup / Test** tab, select **Make a scene for streamers** or **Make a scene for tournaments**. The kit places the game feed, team lists and other sources such as the match card for the selected scene.
-2. **ゲーム映像の入力元を指定します。** Switch を取り込んでいるキャプチャボードを［ゲーム映像を選ぶ］で指定します。OBS の［ソース］一覧で、キャプチャボードの目のアイコンをクリックして元映像を非表示にします。配信シーンには、モザイクやカバーを適用した「公開用ゲーム映像」を表示します。<br>**Choose the game input.** Under **Choose the game input**, select your Switch capture device. In OBS **Sources**, click the eye icon to hide the raw capture. Keep **Public Game View** visible to show the feed with the mosaic and cover applied.
+1. **配信シーンを作成します。** OBSの［ドック］→［チャンピオンズ対戦配信キット］→［設定・テスト］で［配信者用のシーンを作る］を押します。大会は［大会用のシーンを作る］を選びます。<br>**Create a scene.** In OBS, open **Docks → Champions Battle Broadcast Kit → Setup / Test**. Choose **Make a scene for streamers** or **Make a scene for tournaments**.
+2. **入力を選びます。** Switchの映像が未登録なら［ソース］→［＋］→［映像キャプチャデバイス］で追加します。［ゲーム映像を選ぶ］で指定し、元映像は目のアイコンで非表示にします。「公開用ゲーム映像」は表示したままにします。<br>**Select the input.** If needed, add the Switch capture device via **Sources → + → Video Capture Device**. Select it under **Choose the game input**. Hide the raw source with the eye icon and leave **Public Game View** visible.
 3. **配信映像を確認します。** ［設定・テスト］に「要確認 ○件」と表示された場合は、該当項目の案内に従って設定を修正します。「準備ができました」と表示されたら、OBS のプレビューで見せ合い画面から両チームの一覧が表示されること、名前モザイクが相手の名前に重なること、選択カバーが指定の範囲を覆うことを確認します。<br>**Check the output.** If **Setup / Test** shows items to check, follow the instructions for each item. Once it says **Ready**, use the OBS preview to confirm that both lists appear at Team Preview, the mosaic hides the opponent’s name and the cover hides the intended area.
 
 キャプチャボードが選べない場合や、モザイクの位置がずれる場合の対処は、[OBS 操作ガイドの「トラブルシューティング」](docs/guide.ja.md#8-トラブルシューティング)にまとめています。<br>
 If you cannot select the capture device or the mosaic is misaligned, see [Troubleshooting in the OBS guide](docs/guide.en.md#troubleshooting).
+
+<a id="よくある質問"></a>
+<a id="faq"></a>
+## よくある質問 / FAQ
+
+**別アプリや仮想カメラは必要ですか？**　通常の表示には不要です。OBSの中で動きます。Stream Deckや大会ソフトとの連携時だけ、別途WebSocketを設定します。<br>
+**Do I need another app or Virtual Camera?** The overlay runs inside OBS. Enable WebSocket only for optional Stream Deck or tournament integrations.
+
+**どこまで自動ですか？**　個人配信では両チームの6匹と自分の選出順を読み取ります。場に出た相手はドックの画像を押して印を付けます。勝敗は［本日の集計を開始］後、次の見せ合いに進む前に手入力します。<br>
+**What is automatic?** On personal streams the kit reads both teams of six and your pick order. Click each opponent as it appears. Start a tally and enter each result manually before the next Team Preview.
+
+**6匹が空のままです。**　［設定・テスト］の［選出一覧］をオンにし、黒帯があれば［ゲーム画面の範囲を合わせる］で調整します。見せ合い中に［判定位置を確認］で枠を見比べてください。<br>
+**Why are the slots empty?** Enable team lists in Setup / Test, adjust the game area to exclude borders and inspect the detection guides during Team Preview.
+
+**相手の名前が見えます。**　配信中ならまず休憩シーンに切り替えます。元映像が非表示か、名前モザイクがオンかを確認し、位置を調整してテスト録画を見直します。自分の名前や観戦視点は保護しきれません。<br>
+**A name is visible. What now?** Switch to a break scene immediately if live. Hide the raw feed, enable and align the mosaic and review a test recording. It does not protect your own name or reliably cover spectator views.
 
 <a id="stream-deck-の接続設定任意"></a>
 <a id="stream-deck-setup-optional"></a>
@@ -199,7 +230,7 @@ Elgato Stream Deck を使うと、手元のキーで相手の選出に印を付�
 Use the Elgato Stream Deck keys to mark opposing Pokémon or update tournament scores. The keys show the current scores and whether the cover is on. The included 15-key profile, **対戦配信 / Battle Broadcast**, has separate pages for personal streams and tournaments.
 
 1. OBS の［ツール］→［WebSocket サーバー設定］でサーバーを有効にし、ポートとパスワードを確認します。<br>In OBS, enable the server under **Tools → WebSocket Server Settings**. Note the port and password.
-2. Stream Deck アプリ（6.9以降）をインストールした PC で `com.champions-battle-broadcast-kit.deck.streamDeckPlugin` を開きます。<br>With Stream Deck 6.9 or later installed, open `com.champions-battle-broadcast-kit.deck.streamDeckPlugin`.
+2. Stream Deck アプリ（[7.1以降を推奨](docs/streamdeck.ja.md)）で `com.champions-battle-broadcast-kit.deck.streamDeckPlugin` を開きます。<br>Open `com.champions-battle-broadcast-kit.deck.streamDeckPlugin` with the Stream Deck app ([7.1 or later recommended](docs/streamdeck.en.md)).
 3. Stream Deck アプリでキットのキーを選び、「OBS への接続」に接続先・ポート・パスワードを入力します。同じ PC で OBS を使う場合の接続先は `127.0.0.1` です。接続設定は各キーで共通です。<br>Select a kit key in the Stream Deck app. Under **OBS connection (all keys)**, enter the host, port and password. Use `127.0.0.1` when OBS runs on the same computer. All keys share these settings.
 
 プリセットの実機への取り込みは未確認です。各ページのキー配置と個別の割り当て方は、[Stream Deck 操作ガイド](docs/streamdeck.ja.md)をご覧ください。<br>
@@ -313,8 +344,8 @@ This is a beta. Check the OBS preview before every broadcast.
 <a id="privacy"></a>
 ## 個人情報の取り扱い / Privacy
 
-本キットは利用状況を収集せず、開発者や外部のサービスにデータを送信しません。選出一覧の判定は配信 PC 上で行います。キットが通信するのはコメント欄だけで、OBS のブラウザソースが指定した配信サイトやコメントビューアの URL に接続します。<br>
-The kit collects no usage data and sends nothing to the developer or any other service. Team recognition runs entirely on the broadcast computer. The only network connection the kit makes is the comments source, which opens the chat or overlay URL you provide in an OBS browser source.
+利用統計は収集しません。判定はPC上で行い、記録と対戦画像は指定先に保存します。コメント欄は指定先に接続し、任意のWebSocket連携では接続先と選出画像や得点などをやり取りします。相手名の画像保存を有効にすると、配信用モザイクを掛けてもPNGには元の名前が入ります。<br>
+There is no usage telemetry. Detection runs locally. Records and PNGs are written to their configured locations. Chat connects to the specified site. Optional WebSocket integrations can exchange team images and scores with connected clients. If you enable opponent names in PNGs, the original name appears even with the stream mosaic enabled.
 
 <a id="操作ガイドお問い合わせ"></a>
 <a id="guides-and-support"></a>
@@ -325,8 +356,11 @@ The kit collects no usage data and sends nothing to the developer or any other s
 | OBS の初期設定、配信中の操作、大会進行、配信後のチャプター作成<br>OBS setup, live controls, tournament operation and post-stream chapters | [OBS 操作ガイド](docs/guide.ja.md)<br>[OBS guide (Japanese)](docs/guide.ja.md) | [OBS 操作ガイド（英語）](docs/guide.en.md)<br>[OBS guide](docs/guide.en.md) |
 | Stream Deck の接続設定とキー配置<br>Stream Deck setup and key layout | [Stream Deck 操作ガイド](docs/streamdeck.ja.md)<br>[Stream Deck guide (Japanese)](docs/streamdeck.ja.md) | [Stream Deck 操作ガイド（英語）](docs/streamdeck.en.md)<br>[Stream Deck guide](docs/streamdeck.en.md) |
 
-不具合や要望は日本語・英語のどちらでも受け付けています。不具合の場合は OS、OBS とキットのバージョン、行った操作、実際の表示や動作をお知らせください。OBS の［ヘルプ］→［ログファイル］→［現在のログファイルをアップロード］で取得した URL があれば、原因の特定に役立ちます。[GitHub Issues](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues)<br>
-Report problems or suggest improvements in English or Japanese. For a problem report, include your OS, OBS and kit versions, the steps you followed, and the result you observed. An OBS log link from **Help → Log Files → Upload Current Log File** helps diagnose the issue. [GitHub Issues](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues)
+[不具合を報告](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues/new?template=bug_report.yml) · [機能を要望](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues/new?template=feature_request.yml) · [セキュリティ報告](SECURITY.md) · [開発者のはてなブログ「ポケモン対戦の教科書」](https://turzzy-poke.hatenablog.com/) · [対戦の振り返り方](https://turzzy-poke.hatenablog.com/entry/improvement-and-review)<br>
+[Report a bug](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues/new?template=feature_request.yml) · [Security](SECURITY.md) · [Developer’s Hatena Blog (Japanese)](https://turzzy-poke.hatenablog.com/) · [How to review a battle (Japanese)](https://turzzy-poke.hatenablog.com/entry/improvement-and-review)
+
+報告には取得したファイル名（ベータ番号）、OS、OBSの版、再現手順と実際の表示を添えてください。配信キー、パスワード、名前、個人のパス、未編集のログは公開しないでください。<br>
+Include the downloaded filename (beta number), OS, OBS version, steps and actual behavior. Keep stream keys, passwords, names, personal paths and raw logs private.
 
 <a id="開発へのご支援"></a>
 <a id="support-development"></a>

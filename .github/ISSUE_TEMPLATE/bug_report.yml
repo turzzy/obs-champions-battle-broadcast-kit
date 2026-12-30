@@ -6,29 +6,48 @@ body:
     attributes:
       value: |
         Japanese or English is fine. / 日本語でも英語でもかまいません。
-        Please don't post screenshots that show other players' names. / ほかの人の名前が写った画像は貼らないでください。
+        This issue is public. Remove names, stream keys, passwords, personal paths and private URLs. / 公開されます。名前・配信キー・パスワード・個人のパス・非公開URLは除いてください。
+        For vulnerabilities see SECURITY.md. / 脆弱性は SECURITY.md を参照してください。
   - type: input
     id: kit
     attributes:
       label: Kit version / キットのバージョン
-      description: Dock → Setup / Test → About this plugin / ドック →［設定・テスト］→「このプラグインについて」
-      placeholder: 0.11.0
+      description: Use the downloaded filename including the beta number. If unknown, see Setup / Test → About this plugin. / ベータ番号を含む取得ファイル名。不明なら［設定・テスト］→［このプラグインについて］の版。
+      placeholder: "0.11.0-beta6-windows-x64-setup.exe"
     validations:
       required: true
   - type: input
     id: obs
     attributes:
       label: OBS version / OBS のバージョン
-      placeholder: "31.1.1"
+      description: See the OBS window title or About dialog. / OBSのタイトルバーまたはバージョン情報を確認します。
+      placeholder: "33.0.3"
     validations:
       required: true
   - type: input
     id: os
     attributes:
-      label: OS
+      label: OS version and CPU / OSの版とCPU
+      description: Windows Settings → System → About or Apple menu → About This Mac / Windowsの設定→システム→バージョン情報、またはAppleメニュー→このMacについて
       placeholder: "macOS 15 (Apple silicon) / Windows 11"
     validations:
       required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation / 導入方法
+      options:
+        - Windows EXE
+        - Windows ZIP
+        - macOS PKG
+        - Other or unknown / その他・不明
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Affected setup / 関連する設定
+      description: For detection, include game language, Singles or Doubles, player or spectator, resolution and borders. For Stream Deck, include device and app version. / 認識なら言語・シングルかダブル・選手か観戦・解像度・黒帯の有無、Stream Deckなら機種とアプリの版。
   - type: textarea
     id: steps
     attributes:
@@ -45,8 +64,8 @@ body:
       label: Expected and actual / 期待した結果と実際の結果
     validations:
       required: true
-  - type: input
+  - type: textarea
     id: log
     attributes:
-      label: OBS log URL / OBS のログの URL
-      description: "OBS: Help → Log Files → Upload Current Log File / OBS の［ヘルプ］→［ログファイル］→［現在のログファイルをアップロード］"
+      label: Redacted log excerpt (optional) / 匿名化したログ抜粋（任意）
+      description: Only include relevant lines. Never attach the entire log. / 必要な行だけを記載し、ログ全体は添付しないでください。

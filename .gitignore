@@ -36,5 +36,5 @@
 
 # Python bytecode from the test scripts
 __pycache__/
-
 !/README.ja.md
+!/README.en.md

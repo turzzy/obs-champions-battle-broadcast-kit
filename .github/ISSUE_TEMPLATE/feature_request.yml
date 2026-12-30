@@ -2,6 +2,9 @@ name: Feature request / 機能要望
 description: Request a new feature or improvement. / 新機能や改善を要望します。
 labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: This request is public. Omit names and credentials. / 公開されます。個人名や認証情報は記載しないでください。
   - type: textarea
     id: what
     attributes:
@@ -12,3 +15,10 @@ body:
     id: why
     attributes:
       label: Broadcast workflow / 使用する配信と操作の流れ
+      description: What is difficult today? When would you use this? / 今の手順のどこで困り、いつ使いたいですか？
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, OBS, kit version or attached device (if relevant) / 関連するOS・OBS・キットの版・機材

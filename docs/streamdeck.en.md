@@ -11,7 +11,7 @@ Assign supported broadcast actions to an Elgato Stream Deck. Keys can show the o
 ## Requirements
 
 - The Champions Battle Broadcast Kit installed in OBS (the OBS plugin)
-- Stream Deck app 6.9 or later (macOS 12+ or Windows 10+)
+- Stream Deck app 7.1+ recommended. Beta 6 declares 6.9, but [Node.js 24 is available from 7.1](https://docs.elgato.com/streamdeck/sdk/introduction/plugin-environment/). Startup on 6.9 or 7.0 is uncertain. [Current app requirements](https://help.elgato.com/hc/en-us/articles/34512594204049-Elgato-Stream-Deck-Software-System-Requirements) specify Windows 11 x64 or macOS 13+.
 - The Stream Deck plugin `com.champions-battle-broadcast-kit.deck.streamDeckPlugin`, from the [latest release](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)
 
 ## Installation and connection
@@ -43,7 +43,7 @@ The package includes a two-page profile for 15-key devices. Importing the preset
 | Port | The port from step 1 (usually 4455) |
 | Password | The password from step 1 |
 
-The connection is shared by every key, so you only enter it once. The password is stored only in the Stream Deck app.
+All keys share credentials via Stream Deck global settings. Keep OBS authentication enabled and prefer the same computer. The connection is unencrypted. Do not expose it to the internet.
 
 ## The preset profile (15 keys)
 
@@ -60,7 +60,7 @@ Pick **対戦配信 / Battle Broadcast** from the profile menu at the top right 
 | Bottom | Name mosaic · Selection cover · Highlight · Clear marks · ▶ Tournament (next page) |
 
 - Opponent 1–6 follow the same 2-row order as the opponent's list on stream. When the opponent sends out a Pokémon, press its key.
-- To clear the team lists, use **Clear lists** on page 2 or in the OBS dock (on this page its place goes to the page key).
+- To clear the team lists, use **Clear lists** on page 2 or assign the corresponding hotkey in OBS.
 
 **Saving a battle image.** Tap each opposing Pokémon as it enters play. Enter the result before clearing the lists. If automatic saving is enabled in OBS, you get one PNG with both teams, your picks, the opponents you marked and the result. Undoing a result leaves the image in place. [Choose a folder and manage Trainer names](guide.en.md#feature-battle-history)
 

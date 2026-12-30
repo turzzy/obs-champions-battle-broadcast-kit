@@ -2,10 +2,16 @@
 
 ## 0.11.0 Beta 6
 
+[2026-12-13 JST · 配布ファイル / Assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta6)
+
+[対戦履歴の使い方](docs/guide.ja.md#feature-battle-history) · [PNG guide](docs/guide.en.md#feature-battle-history)
+
 個人配信で勝敗を入力すると、構築・選出・勝敗を1枚のPNGに保存できます。保存先を選択でき、対戦相手の名前は初期設定では保存されません。<br>
 Personal streams can now save a PNG of both teams, pick order, marked opponents and the result. Choose where to save it. The opponent’s name is excluded by default.
 
 ## 0.11.0 Beta 5
+
+[2026-12-13 JST · 配布ファイル / Assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta5)
 
 チャンピオンズ対戦配信キットの初回配布版です。OBS Studio の表示言語に応じて日本語または英語で利用できます。<br>
 This is the first distribution of Champions Battle Broadcast Kit. The interface follows the OBS Studio language and is available in Japanese and English.

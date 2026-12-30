@@ -141,7 +141,7 @@ Recognition in other game languages is experimental. The kit uses card positions
 - **Team Preview and pick confirmation** — Latin American Spanish and Simplified Chinese
 - **Pick confirmation** — German, Korean, French, Italian, European Spanish, and Traditional Chinese
 
-Share a short player-view recording or screenshot showing both team columns. Include the game language and battle format (Singles or Doubles). Trainer names can be obscured. [GitHub Issues](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues)
+Share a short player-view recording or screenshot showing both team columns. Include the game language and battle format (Singles or Doubles). Hide Trainer names and account details before sharing. [GitHub Issues](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues)
 
 <a id="feature-items"></a>
 
@@ -427,7 +427,7 @@ Under **Appearance**, adjust text outlines, border colour and width, corner radi
 | The mosaic is in the wrong place | Check that the game fills the frame at 16:9 (black borders or zoom shift it). If an area is still off, fix it with **Adjust** in **Setup / Test → When needed → Hide names (personal stream)** |
 | The comments box shows a background or an input box | Paste the URL again and check the preview. If the issue persists, report the platform and the elements that appeared |
 
-Still stuck? Open an [issue](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues). Include the URL from OBS **Help → Log Files → Upload Current Log File**; it makes the cause much easier to find.
+Still stuck? [Report a bug](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues/new?template=bug_report.yml) with versions and steps. Share only relevant log lines after removing names, paths and credentials.
 
 ## Support development
 

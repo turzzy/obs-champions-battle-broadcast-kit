@@ -1,10 +1,16 @@
 # チャンピオンズ対戦配信キット
 
-Nintendo Switch 版『ポケモンチャンピオンズ』の対戦を OBS Studio で配信するためのプラグインです。個人配信では、相手の名前を隠しながら両チームのポケモンと勝敗を表示し、勝敗を入力すると両チームの構築・選出順・結果を1枚の画像に保存できます。オフライン大会では、次の試合を準備しながら、進行に合わせて選手名・得点・配信映像を切り替えられます。
+『ポケモンチャンピオンズ』の見せ合いから両チームの6匹をOBSに自動表示し、勝敗を入力すると選出と結果をPNGに残せる無料の非公式プラグインです。
 
-初めてご利用の方は、[インストール手順](#インストール手順)に従ってプラグインを導入し、[初期設定](#初期設定)で配信シーンを作成してください。[日英併記版 / Bilingual README](README.md)
+**[最新版をダウンロード（ベータを含む）](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 6 のファイル](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta6) · [更新履歴](CHANGELOG.md)
 
-**Elgato Stream Deck に対応しています。** 個人配信では相手の選出への印付けや勝敗の記録、大会配信では加点・配信映像の切り替え・次の試合の開始を手元のキーで操作できます。[Stream Deck の接続設定](#stream-deck-の接続設定任意)
+**OBS 31以降 ＋ Switchのキャプチャ映像** ｜ Windows 10/11 x64（EXE、実機未確認）・macOS 12以降（PKG、OBSの対応OSも要確認）。[動作環境](#動作環境)
+
+OBSを終了 → AssetsからOSに合うファイルを導入 → ［ドック］でキットを開き、［設定・テスト］でシーンを作成。[導入手順](#インストール手順) · [初期設定](#初期設定) · [よくある質問](#よくある質問) · [English](README.en.md)
+
+![個人配信の例。上に企画名と勝敗、右にコメント、下に両チームの6匹](docs/images/ja/stream-personal.jpg)
+
+図1　テスト用OBSの出力例です。ポケモンは図形、名前とコメントは架空です。大会では選手名・得点・配信映像も切り替えられます。
 
 ## 機能一覧
 
@@ -34,7 +40,7 @@ Nintendo Switch 版『ポケモンチャンピオンズ』の対戦を OBS Studi
 
 ### 個人の成績・企画進行を記録する機能
 
-![個人配信の例。上に企画名と勝敗、右にコメント、下に両チームの6匹](docs/images/ja/stream-personal.jpg)
+個人配信では、試合中の表示に加えて、配信後に見返すための対戦履歴を残せます。
 
 | 機能 | できること |
 | --- | --- |
@@ -78,7 +84,7 @@ Nintendo Switch 版『ポケモンチャンピオンズ』の対戦を OBS Studi
 | 項目 | 条件 |
 | --- | --- |
 | OBS Studio | 31 以降（現行ベータは macOS の OBS 33.0.3 で確認）。OBS の表示言語が日本語の場合は日本語、それ以外の場合は英語で表示します。 |
-| macOS | 12以降。Apple シリコン・Intel 向けのユニバーサルパッケージです。 |
+| macOS | キットは12以降（Appleシリコン・Intel）。OBS本体の要件も満たしてください。[macOS 12ではOBS 32.1.2まで](https://obsproject.com/kb/macos-versions)。 |
 | Windows | Windows 10／11（x64）向け。Windows 実機での動作は未確認です。 |
 | ゲーム映像 | Nintendo Switch の『ポケモンチャンピオンズ』を、キャプチャボードから 1920×1080 または 1280×720（16:9）で取り込みます。選出一覧は日本語の選手映像で検証済みです。他言語は試験対応です。名前モザイクの位置は日本語表示で測定しています。他の言語で遊ぶ場合は、プレビューで位置を確認してください。 |
 
@@ -86,7 +92,11 @@ Nintendo Switch 版『ポケモンチャンピオンズ』の対戦を OBS Studi
 
 ## インストール手順
 
-[リリース一覧](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)で使用するバージョンを開き、ページの **Assets** から、お使いの OS に合うファイルをダウンロードしてください。
+[リリース一覧](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)から、お使いのOSに合うファイルを入手します。
+
+**初めての方へ**　一覧の一番上の版を開き、Assetsが閉じていれば展開します。通常はEXEかPKGのどちらか1つです。Source code、`-source.tar.gz`、Stream Deck用のファイルは基本操作には不要です。WindowsのEXEは未署名、macOSのPKGは未署名・未公証です。
+
+入手元が不明な場合は開かないでください。照合する場合は同じ版の `CHECKSUMS.txt` を開き、ダウンロード先でWindowsならPowerShellの `Get-FileHash -Algorithm SHA256 "ファイル名"`、Macならターミナルの `shasum -a 256 "ファイル名"` を実行します。引用符の中を実際のファイル名に替え、同じ名前の行と値が一致しなければ使用を中止します。
 
 <a id="macos"></a>
 
@@ -123,16 +133,26 @@ ZIP 版を更新するときは OBS を終了し、手動配置したフォル�
 - **更新**　OBS を終了し、新しいバージョンを同じ手順でインストールします。今日の勝敗・カウンター・見どころ・RTA タイマーの記録と設定は引き継がれます。
 - **アンインストール（macOS）**　OBS を終了し、`~/Library/Application Support/obs-studio/plugins/` から `obs-champions-battle-broadcast-kit.plugin` を削除します。
 - **アンインストール（Windows EXE 版）**　OBS を終了し、Windows の設定にあるアプリ一覧から「Champions Battle Broadcast Kit」をアンインストールします。
-- **記録の削除**　記録は OBS の `plugin_config/obs-champions-battle-broadcast-kit` フォルダーに残ります（macOS は `~/Library/Application Support/obs-studio/`、Windows は `%APPDATA%\obs-studio\` の中）。記録も消す場合は、このフォルダーを削除します。
+- **記録の削除**　記録は OBS の `plugin_config/obs-champions-battle-broadcast-kit` フォルダーに残ります（macOS は `~/Library/Application Support/obs-studio/`、Windows は `%APPDATA%\obs-studio\` の中）。記録も消す場合は、このフォルダーを削除します。 事前にバックアップしてください。保存済みPNGは別の保存先に残ります。
 - **Stream Deck 用プラグイン**　Stream Deck アプリの［環境設定］→［プラグイン］から削除します。
 
 ## 初期設定
 
-1. **配信シーンを作成します。** ドックの［設定・テスト］で［配信者用のシーンを作る］または［大会用のシーンを作る］を押します。選んだ用途に応じて、ゲーム映像、選出一覧、対戦カードなどのソースが配置されます。
-2. **ゲーム映像の入力元を指定します。** Switch を取り込んでいるキャプチャボードを［ゲーム映像を選ぶ］で指定します。OBS の［ソース］一覧で、キャプチャボードの目のアイコンをクリックして元映像を非表示にします。配信シーンには、モザイクやカバーを適用した「公開用ゲーム映像」を表示します。
+1. **配信シーンを作成します。** OBSの［ドック］→［チャンピオンズ対戦配信キット］→［設定・テスト］で［配信者用のシーンを作る］を押します。大会は［大会用のシーンを作る］を選びます。
+2. **入力を選びます。** Switchの映像が未登録なら［ソース］→［＋］→［映像キャプチャデバイス］で追加します。［ゲーム映像を選ぶ］で指定し、元映像は目のアイコンで非表示にします。「公開用ゲーム映像」は表示したままにします。
 3. **配信映像を確認します。** ［設定・テスト］に「要確認 ○件」と表示された場合は、該当項目の案内に従って設定を修正します。「準備ができました」と表示されたら、OBS のプレビューで見せ合い画面から両チームの一覧が表示されること、名前モザイクが相手の名前に重なること、選択カバーが指定の範囲を覆うことを確認します。
 
 キャプチャボードが選べない場合や、モザイクの位置がずれる場合の対処は、[OBS 操作ガイドの「トラブルシューティング」](docs/guide.ja.md#8-トラブルシューティング)にまとめています。
+
+## よくある質問
+
+**別アプリや仮想カメラは必要ですか？**　通常の表示には不要です。OBSの中で動きます。Stream Deckや大会ソフトとの連携時だけ、別途WebSocketを設定します。
+
+**どこまで自動ですか？**　個人配信では両チームの6匹と自分の選出順を読み取ります。場に出た相手はドックの画像を押して印を付けます。勝敗は［本日の集計を開始］後、次の見せ合いに進む前に手入力します。
+
+**6匹が空のままです。**　［設定・テスト］の［選出一覧］をオンにし、黒帯があれば［ゲーム画面の範囲を合わせる］で調整します。見せ合い中に［判定位置を確認］で枠を見比べてください。
+
+**相手の名前が見えます。**　配信中ならまず休憩シーンに切り替えます。元映像が非表示か、名前モザイクがオンかを確認し、位置を調整してテスト録画を見直します。自分の名前や観戦視点は保護しきれません。
 
 ## Stream Deck の接続設定（任意）
 
@@ -143,7 +163,7 @@ Stream Deck 用プラグインは別ファイルです。OBS 用インストー�
 Elgato Stream Deck を使うと、手元のキーで相手の選出に印を付けたり、大会の得点を更新したりできます。キーには現在の得点やカバーのオン・オフが表示されます。15キー用には、個人配信と大会をページで切り替えるプロファイル「対戦配信 / Battle Broadcast」が付属します。
 
 1. OBS の［ツール］→［WebSocket サーバー設定］でサーバーを有効にし、ポートとパスワードを確認します。
-2. Stream Deck アプリ（6.9以降）をインストールした PC で `com.champions-battle-broadcast-kit.deck.streamDeckPlugin` を開きます。
+2. Stream Deck アプリ（[7.1以降を推奨](docs/streamdeck.ja.md)）で `com.champions-battle-broadcast-kit.deck.streamDeckPlugin` を開きます。
 3. Stream Deck アプリでキットのキーを選び、「OBS への接続」に接続先・ポート・パスワードを入力します。同じ PC で OBS を使う場合の接続先は `127.0.0.1` です。接続設定は各キーで共通です。
 
 プリセットの実機への取り込みは未確認です。各ページのキー配置と個別の割り当て方は、[Stream Deck 操作ガイド](docs/streamdeck.ja.md)をご覧ください。
@@ -224,7 +244,7 @@ Stream Deck の大会用ページでは、加点・取消・映像の切り替�
 
 ## 個人情報の取り扱い
 
-本キットは利用状況を収集せず、開発者や外部のサービスにデータを送信しません。選出一覧の判定は配信 PC 上で行います。キットが通信するのはコメント欄だけで、OBS のブラウザソースが指定した配信サイトやコメントビューアの URL に接続します。
+利用統計は収集しません。判定はPC上で行い、記録と対戦画像は指定先に保存します。コメント欄は指定先に接続し、任意のWebSocket連携では接続先と選出画像や得点などをやり取りします。相手名の画像保存を有効にすると、配信用モザイクを掛けてもPNGには元の名前が入ります。
 
 ## 操作ガイド・お問い合わせ
 
@@ -233,7 +253,9 @@ Stream Deck の大会用ページでは、加点・取消・映像の切り替�
 | OBS の初期設定、配信中の操作、大会進行、配信後のチャプター作成 | [OBS 操作ガイド](docs/guide.ja.md) | [OBS 操作ガイド（英語）](docs/guide.en.md) |
 | Stream Deck の接続設定とキー配置 | [Stream Deck 操作ガイド](docs/streamdeck.ja.md) | [Stream Deck 操作ガイド（英語）](docs/streamdeck.en.md) |
 
-不具合や要望は日本語・英語のどちらでも受け付けています。不具合の場合は OS、OBS とキットのバージョン、行った操作、実際の表示や動作をお知らせください。OBS の［ヘルプ］→［ログファイル］→［現在のログファイルをアップロード］で取得した URL があれば、原因の特定に役立ちます。[GitHub Issues](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues)
+[不具合を報告](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues/new?template=bug_report.yml) · [機能を要望](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues/new?template=feature_request.yml) · [セキュリティ報告](SECURITY.md) · [開発者のはてなブログ「ポケモン対戦の教科書」](https://turzzy-poke.hatenablog.com/) · [対戦の振り返り方](https://turzzy-poke.hatenablog.com/entry/improvement-and-review)
+
+報告には取得したファイル名（ベータ番号）、OS、OBSの版、再現手順と実際の表示を添えてください。配信キー、パスワード、名前、個人のパス、未編集のログは公開しないでください。
 
 ## 開発へのご支援
 

@@ -11,7 +11,7 @@ Elgato Stream Deck で、対応する配信操作をキーに割り当てられ�
 ## 動作要件
 
 - OBS に、チャンピオンズ対戦配信キット（OBS のプラグイン）が入っていること
-- Stream Deck アプリ 6.9 以降（macOS 12 以降・Windows 10 以降）
+- Stream Deck アプリ7.1以降を推奨。Beta 6の設定上の下限は6.9ですが、指定された[Node.js 24は7.1から](https://docs.elgato.com/streamdeck/sdk/introduction/plugin-environment/)です。6.9・7.0での起動は保証できません。[アプリの現行要件](https://help.elgato.com/hc/en-us/articles/34512594204049-Elgato-Stream-Deck-Software-System-Requirements)はWindows 11 x64またはmacOS 13以降です。
 - Stream Deck 用のプラグイン `com.champions-battle-broadcast-kit.deck.streamDeckPlugin`（[Releases](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases) にあります）
 
 ## インストールと接続
@@ -43,7 +43,7 @@ OBS のメニュー［ツール］→［WebSocket サーバー設定］を開き
 | ポート | 手順1で控えたポート（通常は 4455） |
 | パスワード | 手順1で控えたパスワード |
 
-接続の設定はすべてのキーで共通です。一度入力すれば、ほかのキーにも適用されます。パスワードは Stream Deck アプリの中にだけ保存されます。
+各キー共通の接続情報はStream Deckのグローバル設定に保存されます。OBSの認証は有効にし、同じPCでの接続を推奨します。通信は暗号化されないため、インターネットには公開しないでください。
 
 ## プリセットのプロファイル（15キー）
 
@@ -60,7 +60,7 @@ Stream Deck アプリの右上のプロファイル名から、「対戦配信 /
 | 下 | 名前モザイク・選択カバー・見どころ・印を消す・▶大会（次のページ） |
 
 - 相手1〜6は、配信画面の相手の一覧（2段）と同じ並びです。対戦で相手がポケモンを出したら、該当するキーを押します。
-- 選出の一覧を消すときは、2ページ目か OBS のドックの［一覧を消去］を押します（このページでは、そのキーの場所をページ切り替えに使っています）。
+- 選出の一覧を消すときは、2ページ目の［一覧を消去］またはOBSで割り当てた同名のホットキーを使います。
 
 **対戦画像の保存**　見せ合い後、相手のポケモンが場に出た順にキーを押し、一覧を消す前に勝敗を入力します。OBSの［個人配信］で自動保存がオンなら、構築・選出順・相手の印・結果を1枚のPNGに保存します。［勝敗を1つ戻す］を押しても保存済みの画像は残ります。[保存先と相手名の設定](guide.ja.md#feature-battle-history)
 

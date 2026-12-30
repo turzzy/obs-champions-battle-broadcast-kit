@@ -141,7 +141,7 @@ Switch の映像を取り込んでいる OBS のソース（キャプチャボ�
 - **見せ合い・選出確定** — 中南米スペイン語、簡体字中国語
 - **選出確定** — ドイツ語、韓国語、フランス語、イタリア語、欧州スペイン語、繁体字中国語
 
-選手視点で両チームの欄が見える短い録画かスクリーンショットを、ゲームの表示言語と対戦形式（シングル／ダブル）を添えてお寄せください。トレーナー名は隠して構いません。 [GitHub Issues](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues)
+選手視点で両チームの欄が見える短い録画かスクリーンショットを、ゲームの表示言語と対戦形式（シングル／ダブル）を添えてお寄せください。共有前にトレーナー名やアカウント情報を隠してください。 [GitHub Issues](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues)
 
 <a id="feature-items"></a>
 
@@ -428,7 +428,7 @@ Stream Deck を使う場合は、[Stream Deck 操作ガイド](streamdeck.ja.md)
 | モザイクの位置がずれている | ゲームの映像が 16:9 で枠いっぱいに表示されているか確認します（黒い縁や拡大があるとずれます）。それでもずれる箇所は、［設定・テスト］→［必要なときだけ］→［名前を隠す（個人配信）］の［合わせる］で調整します |
 | コメント欄に背景や入力欄が出る | URL を貼り直してプレビューを確認します。解消しない場合は、配信サイト名と表示された内容を Issues に記載してください |
 
-解決しない場合は、[GitHub Issues](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues) でお知らせください。OBS の［ヘルプ］→［ログファイル］→［現在のログファイルをアップロード］で取得した URL を添えていただくと、原因の特定に役立ちます。
+解決しない場合は[不具合報告](https://github.com/turzzy/obs-champions-battle-broadcast-kit/issues/new?template=bug_report.yml)に版と手順を記入してください。ログは必要な行だけを抜き出し、名前・パス・認証情報を除いてください。
 
 ## 開発へのご支援
 
