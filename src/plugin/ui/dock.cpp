@@ -198,7 +198,7 @@ Dock::Dock(QWidget *parent) : QWidget(parent)
 	listLabel_->setTextFormat(Qt::RichText);
 	root->addWidget(listLabel_);
 
-	// 相手の選出（手動の印）: press the ones that came out in battle; the same as the hotkeys 相手の選出（左から N 番目）.
+	// 相手の選出（自動・手動）: press the ones that came out in battle; the same as the hotkeys 相手の選出（左から N 番目）.
 	oppMarkRow_ = new QWidget(this);
 	auto *mr = new QHBoxLayout(oppMarkRow_);
 	mr->setContentsMargins(0, 0, 0, 0);
@@ -231,8 +231,11 @@ Dock::Dock(QWidget *parent) : QWidget(parent)
 		b->setCursor(Qt::PointingHandCursor);
 		b->setStyleSheet("QPushButton { border: none; padding: 0; background: transparent; } "
 				 "QPushButton:hover { background: rgba(255, 255, 255, 0.10); border-radius: 8px; }");
-		b->setToolTip(
-			QString(tl("左から%1番目のポケモンに登場順を付けます。もう一度押すと解除します。")).arg(i + 1));
+		b->setContextMenuPolicy(Qt::CustomContextMenu);
+		connect(b, &QWidget::customContextMenuRequested, this, [this, i] {
+			SelectionService::get().toggleOppMega(i);
+			refreshStatus();
+		});
 		connect(b, &QPushButton::clicked, this, [this, i] {
 			commands::toggleOppMark(i);
 			refreshStatus();
@@ -470,6 +473,10 @@ void Dock::refreshOppMarks(const SelectionStatus &ls)
 		const QImage strip(img.rgba.data(), img.w, img.h, img.w * 4, QImage::Format_RGBA8888);
 		const QImage rounded = theme::roundListCells(strip, cellW, p.gap);
 		for (int i = 0; i < 6; ++i) {
+			QString tip = QString(tl("左から%1番目のポケモンに登場順を付けます。もう一度押すと解除します。")).arg(i + 1);
+			if (sn.picks == 3)
+				tip += QStringLiteral("\n") + tl("シングルは登場順を自動認識します。印のあるポケモンを右クリックするとメガシンカの印（M）を切り替えます。");
+			oppMarkBtns_[size_t(i)]->setToolTip(tip);
 			const int x = i * (cellW + p.gap);
 			oppMarkCells_[size_t(i)] = x < img.w ? rounded.copy(x, 0, std::min(cellW, img.w - x), img.h) : QImage();
 		}

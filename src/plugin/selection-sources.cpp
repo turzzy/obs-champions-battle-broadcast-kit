@@ -68,6 +68,7 @@ struct ListSource {
 	bool opponent = true;
 	gs_texture_t *tex = nullptr;
 	uint64_t texVersion = 0;
+	std::weak_ptr<const sel::Image> textureImage;
 	bool texWithItems = false;
 	std::atomic<bool> dimOthers{true}; // 選ばなかったポケモンを薄く表示する
 	Overlays overlays;                  // graphics thread
@@ -154,7 +155,7 @@ void lsRender(void *data, gs_effect_t *)
 	const auto &img = s->opponent ? snap.opp : (withItems ? snap.ownWithItems : snap.own);
 	Grid g = gridFor(s->opponent, snap);
 	const bool hasImage = img && !img->empty();
-	if (hasImage && (!s->tex || s->texVersion != snap.version || s->texWithItems != withItems)) {
+	if (hasImage && (!s->tex || s->textureImage.lock() != img || s->texVersion != snap.version || s->texWithItems != withItems)) {
 		if (s->tex)
 			gs_texture_destroy(s->tex);
 		// Each icon as a box with rounded corners (FB-44).
@@ -164,6 +165,7 @@ void lsRender(void *data, gs_effect_t *)
 		s->tex = gs_texture_create(static_cast<uint32_t>(img->w), static_cast<uint32_t>(img->h), GS_RGBA, 1,
 					   planes, 0);
 		s->texVersion = snap.version;
+		s->textureImage = img;
 		s->texWithItems = withItems;
 	}
 	const bool prevSrgb = gs_framebuffer_srgb_enabled();
@@ -176,7 +178,7 @@ void lsRender(void *data, gs_effect_t *)
 	// The ones after the chosen ones were not chosen: a dark veil over them (the cells are opaque crops).
 	const int chosen = s->opponent ? snap.oppChosen : snap.ownChosen;
 	const int dimFrom = chosen > 0 && s->dimOthers ? chosen : kSlots;
-	// Opponent picks marked by hand (FB-42): a rounded frame and the order label (FB-44); once all are marked, the
+	// Opponent picks (FB-42): a rounded frame and the order label (FB-44); once all are marked, the
 	// others are veiled like the own list's.
 	const std::vector<int> marks = stripCells > 0 && s->opponent && chosen == 0 ? svc.oppMarks(snap) : std::vector<int>{};
 	const bool marksFull = !marks.empty() && static_cast<int>(marks.size()) >= snap.picks;

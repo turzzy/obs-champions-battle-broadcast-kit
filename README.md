@@ -8,8 +8,8 @@
 『ポケモンチャンピオンズ』の見せ合いから両チームの6匹をOBSに自動表示し、勝敗を入力すると選出と結果をPNGに残せる無料の非公式プラグインです。<br>
 A free, unofficial OBS Studio overlay for Pokémon Champions. Show both teams automatically at Team Preview and save your picks and result as a PNG when you log a battle.
 
-**[最新版をダウンロード（ベータを含む）](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 6 のファイル](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta6) · [更新履歴](CHANGELOG.md)<br>
-**[Download the latest build, including betas](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 6 assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta6) · [Changelog](CHANGELOG.md)
+**[最新版をダウンロード（ベータを含む）](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 7 のファイル](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta7) · [更新履歴](CHANGELOG.md)<br>
+**[Download the latest build, including betas](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 7 assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta7) · [Changelog](CHANGELOG.md)
 
 **OBS 31以降 ＋ Switchのキャプチャ映像** ｜ Windows 10/11 x64（EXE、実機未確認）・macOS 12以降（PKG、OBSの対応OSも要確認）。[動作環境](#動作環境)<br>
 **OBS 31+ and a Switch capture feed** | Windows 10/11 x64 (EXE, hardware testing pending) or macOS 12+ (PKG, check OBS compatibility). [Requirements](#requirements)
@@ -67,7 +67,7 @@ Keep a post-battle record alongside the overlays you use during play.
 | 機能<br>Feature | できること<br>What you can do |
 | --- | --- |
 | [持ち物](docs/guide.ja.md#feature-items)<br>[Held items](docs/guide.en.md#feature-items) | 見せ合いで取得した道具を味方の右下に重ね、選出順に合わせて移動。<br>Show captured item icons on your Pokémon and keep each item with its holder when picks reorder. |
-| [相手の選出](docs/guide.ja.md#feature-marks)<br>[Opponent marks](docs/guide.en.md#feature-marks) | 場に出た相手を押して登場順を表示。印を個別・一括で解除。<br>Mark opposing Pokémon in order of appearance. Undo one mark or clear them all. |
+| [相手の選出](docs/guide.ja.md#feature-marks)<br>[Opponent marks](docs/guide.en.md#feature-marks) | シングルでは登場順を自動表示。メガシンカは黄色のMで表示。番号は手動で修正可能。<br>Singles automatically show the order of appearance and a yellow M for Mega Evolution. Correct marks manually. |
 | [カウンター](docs/guide.ja.md#feature-counter)<br>[Counter](docs/guide.en.md#feature-counter) | 通算勝数などを自由に命名し、加算・訂正。<br>Name a running total, increment it or correct its value. |
 | [今日の勝敗](docs/guide.ja.md#feature-record)<br>[Today’s record](docs/guide.en.md#feature-record) | 勝ち・負け・引き分けを集計。直前の取り消し、訂正、新しい集計の開始に対応。<br>Track wins, losses and draws. Undo the last entry, correct totals or start a fresh tally. |
 | [対戦履歴（PNG）](docs/guide.ja.md#feature-battle-history)<br>[Battle history (PNG)](docs/guide.en.md#feature-battle-history) | 勝敗入力時に日時・成績・両チームの6匹・選出順・相手に付けた印を1枚の画像に保存。保存先を変更でき、相手名は初期設定で非表示。<br>Save each result, local time, record, both teams, your picks and marked opponents in one image. Choose a folder. Opponent names are off by default. |
@@ -206,8 +206,8 @@ If you cannot select the capture device or the mosaic is misaligned, see [Troubl
 **別アプリや仮想カメラは必要ですか？**　通常の表示には不要です。OBSの中で動きます。Stream Deckや大会ソフトとの連携時だけ、別途WebSocketを設定します。<br>
 **Do I need another app or Virtual Camera?** The overlay runs inside OBS. Enable WebSocket only for optional Stream Deck or tournament integrations.
 
-**どこまで自動ですか？**　個人配信では両チームの6匹と自分の選出順を読み取ります。場に出た相手はドックの画像を押して印を付けます。勝敗は［本日の集計を開始］後、次の見せ合いに進む前に手入力します。<br>
-**What is automatic?** On personal streams the kit reads both teams of six and your pick order. Click each opponent as it appears. Start a tally and enter each result manually before the next Team Preview.
+**どこまで自動ですか？**　個人配信では両チームの6匹と自分の選出順を読み取ります。シングルでは相手の登場順もHP欄から読み取ります。ダブルではドックで印を付けます。勝敗は［本日の集計を開始］後、次の見せ合いに進む前に手入力します。<br>
+**What is automatic?** On personal streams the kit reads both teams of six and your pick order. In singles, it reads opposing Pokémon from the HP bar. In doubles, mark them manually. Start a tally and enter each result manually before the next Team Preview.
 
 **6匹が空のままです。**　［設定・テスト］の［選出一覧］をオンにし、黒帯があれば［ゲーム画面の範囲を合わせる］で調整します。見せ合い中に［判定位置を確認］で枠を見比べてください。<br>
 **Why are the slots empty?** Enable team lists in Setup / Test, adjust the game area to exclude borders and inspect the detection guides during Team Preview.
@@ -265,7 +265,7 @@ In this example, the streamer scene shows both the total wins in a 100-win chall
 
 1. **選出一覧を確認します。** 見せ合い画面が表示されると、自分と相手の6匹が配信画面に並びます。選出確定後は、自分が選んだ3匹（ダブルは4匹）が先発から順に並びます。読み取り結果が誤っている場合は、OBS のホットキー［一覧を消去］を使うと、次の見せ合いまで空の枠に戻ります。<br>**Check both team lists.** Team Preview fills each side with six Pokémon. Once you confirm your picks, your three selected Pokémon (four in Doubles) appear first, starting with the lead. If the capture is wrong, use the **Clear lists** OBS hotkey to return to empty slots until the next Team Preview.
 2. **選択中の情報をカバーで隠します。** 技や交代先を選び始める前にドック上部の［選択カバー］を押し、選択を終えたらもう一度押して解除します。交代先や選出画面を隠すときは、事前に［ゲーム枠全体］を設定してください。<br>**Hide your choices.** Press **Selection cover** at the top of the dock before choosing a move or switch. Press it again when done. Select **Whole game frame** in advance to hide switches or team selection.
-3. **相手の選出に印を付けます。** 相手がポケモンを場に出したら、ドックの［相手の選出］に並ぶ6匹のうち、該当するポケモンのボタンを押します。配信画面の相手の一覧に、登場順の番号が付きます。押し間違えたときは同じボタンをもう一度押すと、その印を外せます。<br>**Mark opposing Pokémon.** When the opponent sends out a Pokémon, press its button among the six under **Opp. picks** in the dock. The on-screen list numbers each Pokémon in order of appearance. Press the same button again to remove a mark.
+3. **相手の選出を確認します。** シングルでは相手のHP欄から初登場順に番号が付きます。誤った番号はドックの［相手の選出］で外し、正しい順に押し直します。ダブルでは登場順に手動で押します。<br>**Check opposing picks.** In singles, the kit numbers opposing Pokémon as they first appear in the HP bar. Under **Opp. picks** in the dock, clear incorrect marks and select the Pokémon in order. In doubles, mark each one manually.
 4. **見どころと対戦結果を記録します。** 振り返りたい場面では、配信中または録画中に［見どころを記録］を押します。各対戦が終わったら［勝ち］［負け］［引き分け］のいずれかを押し、その日の成績を更新します。この企画では、勝った対戦でカウンターの［+1］も押し、通算勝数を更新します。<br>**Record highlights and results.** Press **Save highlight** while streaming or recording to flag a moment for review. After each battle, press **Won**, **Lost** or **Draw** to update today’s record. For this challenge, also press **+1** on the counter after each win.
 
 選択カバーの切り替えや相手の選出への印付けは、OBS の［設定］→［ホットキー］で「対戦配信」を検索し、キーに割り当てられます。Stream Deck から操作する場合は、個人配信用のページを使用します。[Stream Deck 操作ガイド](docs/streamdeck.ja.md)<br>

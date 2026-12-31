@@ -78,7 +78,7 @@ Opponent opponent()
 		o.complete = o.marked > 0 && o.marked >= o.picks;
 	}
 	o.imageState = std::to_string(st.snap.version) + "|" + o.reason + "|" + std::to_string(o.picks) +
-		       (o.complete ? "|c" : "|-") + (english() ? "|en" : "|ja");
+		       "|mega=" + std::to_string(st.snap.oppMega) + (o.complete ? "|c" : "|-") + (english() ? "|en" : "|ja");
 	for (int m : o.mark)
 		o.imageState += "," + std::to_string(m);
 	return o;

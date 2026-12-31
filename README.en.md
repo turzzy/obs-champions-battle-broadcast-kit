@@ -2,7 +2,7 @@
 
 A free, unofficial OBS Studio overlay for Pokémon Champions. Show both teams automatically at Team Preview and save your picks and result as a PNG when you log a battle.
 
-**[Download the latest build, including betas](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 6 assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta6) · [Changelog](CHANGELOG.md)
+**[Download the latest build, including betas](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 7 assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta7) · [Changelog](CHANGELOG.md)
 
 **OBS 31+ and a Switch capture feed** | Windows 10/11 x64 (EXE, hardware testing pending) or macOS 12+ (PKG, check OBS compatibility). [Requirements](#requirements)
 
@@ -45,7 +45,7 @@ Keep a post-battle record alongside the overlays you use during play.
 | Feature | What you can do |
 | --- | --- |
 | [Held items](docs/guide.en.md#feature-items) | Show captured item icons on your Pokémon and keep each item with its holder when picks reorder. |
-| [Opponent marks](docs/guide.en.md#feature-marks) | Mark opposing Pokémon in order of appearance. Undo one mark or clear them all. |
+| [Opponent marks](docs/guide.en.md#feature-marks) | Singles automatically show the order of appearance and a yellow M for Mega Evolution. Correct marks manually. |
 | [Counter](docs/guide.en.md#feature-counter) | Name a running total, increment it or correct its value. |
 | [Today’s record](docs/guide.en.md#feature-record) | Track wins, losses and draws. Undo the last entry, correct totals or start a fresh tally. |
 | [Battle history (PNG)](docs/guide.en.md#feature-battle-history) | Save each result, local time, record, both teams, your picks and marked opponents in one image. Choose a folder. Opponent names are off by default. |
@@ -148,7 +148,7 @@ If you cannot select the capture device or the mosaic is misaligned, see [Troubl
 
 **Do I need another app or Virtual Camera?** The overlay runs inside OBS. Enable WebSocket only for optional Stream Deck or tournament integrations.
 
-**What is automatic?** On personal streams the kit reads both teams of six and your pick order. Click each opponent as it appears. Start a tally and enter each result manually before the next Team Preview.
+**What is automatic?** On personal streams the kit reads both teams of six and your pick order. In singles, it reads opposing Pokémon from the HP bar. In doubles, mark them manually. Start a tally and enter each result manually before the next Team Preview.
 
 **Why are the slots empty?** Enable team lists in Setup / Test, adjust the game area to exclude borders and inspect the detection guides during Team Preview.
 
@@ -187,7 +187,7 @@ In this example, the streamer scene shows both the total wins in a 100-win chall
 
 1. **Check both team lists.** Team Preview fills each side with six Pokémon. Once you confirm your picks, your three selected Pokémon (four in Doubles) appear first, starting with the lead. If the capture is wrong, use the **Clear lists** OBS hotkey to return to empty slots until the next Team Preview.
 2. **Hide your choices.** Press **Selection cover** at the top of the dock before choosing a move or switch. Press it again when done. Select **Whole game frame** in advance to hide switches or team selection.
-3. **Mark opposing Pokémon.** When the opponent sends out a Pokémon, press its button among the six under **Opp. picks** in the dock. The on-screen list numbers each Pokémon in order of appearance. Press the same button again to remove a mark.
+3. **Check opposing picks.** In singles, the kit numbers opposing Pokémon as they first appear in the HP bar. Under **Opp. picks** in the dock, clear incorrect marks and select the Pokémon in order. In doubles, mark each one manually.
 4. **Record highlights and results.** Press **Save highlight** while streaming or recording to flag a moment for review. After each battle, press **Won**, **Lost** or **Draw** to update today’s record. For this challenge, also press **+1** on the counter after each win.
 
 To assign keys for the cover or opponent marks, search for “Battle Broadcast” under **Settings → Hotkeys** in OBS. On Stream Deck, use the personal stream page. [Stream Deck guide](docs/streamdeck.en.md)

@@ -80,6 +80,8 @@ struct Observation {
 	Screen screen = Screen::Other;
 	int picks = 3;                 // Preview / Ready: 3 (single battle) or 4 (double battle)
 	int cardDx = 0, cardDy = 0;     // observed card grid translation in reference pixels
+	double cardScale = 1.0;        // uniform scale about the game area centre
+	bool readyAligned = false; // Ready displacement is usable for the battle HUD
 	bool compactPreview = false;   // preview with the narrower, translucent opponent cards
 	int provisional = 0;           // Preview: own cards marked as chosen so far
 	std::array<int, 6> order{};    // Ready: 1..picks for chosen rows, 0 for others, -1 unreadable
@@ -142,6 +144,11 @@ struct Snapshot {
 	// Set by composePlayers(): icons, chosen ones at the front and cell width of each list (0: six / none / the
 	// profile's width).
 	int oppIcons = 0, oppChosen = 0, oppCellW = 0, ownCellW = 0;
+	// Scale and translation measured when the six stabilised. Relative to the configured 1920x1080 game area.
+	int battleDx = 0, battleDy = 0;
+	double battleScale = 1.0;
+	Area battleArea(Area base) const;
+	int oppMega = -1; // displayed Mega Evolution badge, 0..5; the tracker keeps the original strip
 	std::shared_ptr<const Image> oppName; // optional name crop, never drawn on stream
 	OwnState own_state = OwnState::None;
 	bool suppressed = false;   // manual clear holds until a new game is seen
@@ -215,7 +222,7 @@ private:
 // player's six, the right list is the six seen on the left screen.
 Snapshot composePlayers(const Snapshot &left, const Snapshot &right, const Profile &p);
 
-// 相手の選出（手動の印、FB-42）: which of the opponent's six the streamer saw in battle, in the order they were
+// 相手の選出（自動・手動、FB-42）: which of the opponent's six the streamer saw in battle, in the order they were
 // marked (index 0..5 in the list's team order). The marks belong to one game: another game starts from none.
 // Thread-safe (dock, hotkeys and the graphics thread).
 class OppMarks {
@@ -225,8 +232,18 @@ public:
 	Result toggle(uint64_t gameGen, bool haveList, int index, int picks);
 	std::vector<int> order(uint64_t gameGen) const; // empty for another game
 	void clear();
+	// Automatic reads never undo an operator's decision about a slot.
+	bool observe(uint64_t game, int slot, int replaces, std::shared_ptr<const Image> mega = {});
+	void toggleMega(uint64_t game, int slot, std::shared_ptr<const Image> strip);
+	void applyDisplay(Snapshot &s) const;
 
 private:
+	void startGame(uint64_t game);
+	std::array<bool, 6> manual_{};
+	int replaceable_ = -1;
+	int mega_ = -1;
+	bool manualMega_ = false;
+	std::shared_ptr<const Image> display_;
 	mutable std::mutex mtx_;
 	uint64_t game_ = 0;
 	std::vector<int> order_;

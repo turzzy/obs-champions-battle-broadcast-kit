@@ -74,9 +74,10 @@ public:
 	void setSettings(const SelectionSettings &s);
 
 	void clearManual(); // 一覧を消去 (any thread)
-	// 相手の選出（手動の印、FB-42）: in 個人配信, and in 大会 while the right player's screen is not read (then
+	// 相手の選出（自動・手動、FB-42）: in 個人配信, and in 大会 while the right player's screen is not read (then
 	// the opponent's choice comes from that screen). Any thread. Returns the message for the dock.
 	std::string toggleOppMark(int index);
+	void toggleOppMega(int index);
 	std::string clearOppMarks(); // all marks of the current game; the message to show
 	// The marks that apply to `s` (empty: none, another game, or read from the right player's screen).
 	std::vector<int> oppMarks(const sel::Snapshot &s) const;

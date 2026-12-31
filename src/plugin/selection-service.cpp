@@ -1,4 +1,6 @@
 #include "selection-service.hpp"
+#include "../core/opponent.hpp"
+#include "theme.hpp"
 #include "../core/i18n.hpp"
 
 #include "game-view.hpp"
@@ -21,6 +23,27 @@ namespace {
 
 constexpr uint64_t kIntervalNs = 150ull * 1000 * 1000; // about 6.7 analysed frames per second
 constexpr uint32_t kMaxWidth = 1920;
+
+// Bake the badge into a display-only copy shared by the dock, stream and history.
+std::shared_ptr<const sel::Image> megaStrip(const sel::Image &preview, int slot, const sel::Image *icon)
+{
+	const auto &p = sel::championsSingleProfile();
+	auto out = std::make_shared<sel::Image>(preview);
+	if (icon)
+		sel::blendMegaIcon(*out, slot, *icon);
+	QImage strip(out->rgba.data(), out->w, out->h, out->w * 4, QImage::Format_RGBA8888);
+	QPainter pt(&strip);
+	pt.translate(slot * (p.oppCellW + p.gap), 0);
+	const QRect badge(p.oppCellW - 43, 5, 38, 32);
+	pt.setRenderHint(QPainter::Antialiasing);
+	pt.setPen(Qt::NoPen);
+	pt.setBrush(QColor(255, 210, 71));
+	pt.drawRoundedRect(badge, 7, 7);
+	pt.setPen(QColor(28, 18, 45));
+	pt.setFont(theme::font(25, true));
+	pt.drawText(badge, Qt::AlignCenter, QStringLiteral("M"));
+	return out;
+}
 
 int64_t nowMs()
 {
@@ -372,6 +395,7 @@ void SelectionService::captureChannel(Channel &c, uint64_t now)
 
 void SelectionService::workerLoop()
 {
+	sel::OpponentReader opponent;
 	Frame work;
 	for (;;) {
 		int which = 0;
@@ -395,12 +419,27 @@ void SelectionService::workerLoop()
 		sel::Observation obs = sel::classify(fv, area, *p);
 		tracker.onObservation(work.ctl, work.tMs, obs, &fv, area, *p);
 		sel::Snapshot after = tracker.snapshot();
+		bool markChanged = false;
 		if (which == 0) {
+			bool singleInput;
+			{
+				std::lock_guard<std::mutex> lock(mtx_);
+				singleInput = !perPlayer_;
+			}
+			if (singleInput && work.ctl == after.controlGen && work.ctl == tracker.controlGeneration()) {
+				auto event = opponent.read(after, fv, area, work.tMs);
+				if (event.slot >= 0 && work.ctl == tracker.controlGeneration()) {
+					auto strip = event.megaIcon ? megaStrip(*after.opp, event.slot, event.megaIcon.get()) : nullptr;
+					markChanged = oppMarks_.observe(after.gameGen, event.slot, event.replaces, std::move(strip));
+				}
+			} else {
+				opponent = {};
+			}
 			std::lock_guard<std::mutex> lock(lastMtx_);
 			std::swap(last_, work); // keep the newest frame of the left screen for the local check dialog
 			lastObs_ = obs;
 		}
-		if (after.version != before) {
+		if (markChanged || after.version != before) {
 			Kit::get().postToUi([] {
 				if (Kit::get().events)
 					emit Kit::get().events->protectionChanged();
@@ -431,6 +470,13 @@ SelectionStatus SelectionService::status() const
 	st.oppDrawn = st.snap.opp && oppDrawnVersion_.load() == st.snap.version && now - oppDrawnMs_.load() < 1000;
 	st.ownDrawn = st.snap.own && ownDrawnVersion_.load() == st.snap.version && now - ownDrawnMs_.load() < 1000;
 	return st;
+}
+
+void SelectionService::toggleOppMega(int index)
+{
+	auto team = ch_[0].tracker.snapshot();
+	if (team.opp && team.picks == 3 && index >= 0 && index < 6)
+		oppMarks_.toggleMega(team.gameGen, index, megaStrip(*team.opp, index, nullptr));
 }
 
 std::string SelectionService::clearOppMarks()
@@ -504,8 +550,10 @@ sel::Snapshot SelectionService::lists() const
 	}
 	sel::Snapshot left = ch_[0].tracker.snapshot();
 	const sel::Profile *p = sel::profileById(profile);
-	if (!perPlayer || !p)
+	if (!perPlayer || !p) {
+		oppMarks_.applyDisplay(left);
 		return left;
+	}
 	return sel::composePlayers(left, ch_[1].tracker.snapshot(), *p);
 }
 
@@ -542,6 +590,7 @@ bool SelectionService::drawable(sel::Snapshot &out) const
 		out = sel::composePlayers(left, right, *p);
 	} else {
 		out = left;
+		oppMarks_.applyDisplay(out);
 	}
 	if (!showItems)
 		out.ownWithItems.reset();
@@ -570,7 +619,9 @@ QImage SelectionService::checkImage(std::string *summary) const
 	QImage out = img.convertToFormat(QImage::Format_RGB32);
 	QPainter g(&out);
 	sel::Area a = s.areaSet ? s.area : sel::Area{};
-	const sel::Area cards = sel::alignedCardArea(a, lastObs_);
+	const auto team = ch_[0].tracker.snapshot();
+	const bool battle = team.opp && !team.inPreview && team.picks == 3 && !s.bothSix;
+	const sel::Area cards = battle ? team.battleArea(a) : sel::alignedCardArea(a, lastObs_);
 	auto map = [&](const sel::RefRect &r) {
 		return QRectF((cards.x + cards.w * r.x / 1920.0) * out.width(),
 			      (cards.y + cards.h * r.y / 1080.0) * out.height(), cards.w * r.w / 1920.0 * out.width(),
@@ -580,6 +631,20 @@ QImage SelectionService::checkImage(std::string *summary) const
 	g.setBrush(Qt::NoBrush);
 	g.setPen(QPen(QColor(255, 255, 0), 3));
 	g.drawRect(QRectF(a.x * out.width(), a.y * out.height(), a.w * out.width(), a.h * out.height()));
+	if (battle) {
+		g.setPen(QPen(QColor(0, 230, 255), 3));
+		g.drawRect(map(sel::opponentBar));
+		g.setPen(QPen(QColor(255, 120, 200), 2));
+		g.drawRect(map(sel::opponentPortrait));
+		g.end();
+		if (summary)
+			*summary = QString(tl("相手のHP欄　倍率 %3%　位置補正 X %1 / Y %2（1920×1080基準）"))
+				.arg(team.battleDx)
+				.arg(team.battleDy)
+				.arg(team.battleScale * 100, 0, 'f', 1)
+				.toStdString();
+		return out;
+	}
 	for (int i = 0; i < 6; ++i) {
 		g.setPen(QPen(QColor(0, 230, 255), 3));
 		g.drawRect(map(L.oppIcon[i]));

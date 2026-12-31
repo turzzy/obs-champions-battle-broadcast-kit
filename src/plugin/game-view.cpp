@@ -598,6 +598,11 @@ void gvRender(void *data, gs_effect_t *)
 				struct vec2 size;
 				vec2_set(&size, float(W), float(H));
 				gs_effect_set_vec2(gs_effect_get_param_by_name(eff, "tex_size"), &size);
+				// OBS validates every uniform even on the first, unmasked pass.
+				struct vec4 empty;
+				vec4_zero(&empty);
+				gs_effect_set_vec4(gs_effect_get_param_by_name(eff, "mosaic_rect"), &empty);
+				gs_effect_set_float(gs_effect_get_param_by_name(eff, "block"), 1.0f);
 				gs_effect_set_float(gs_effect_get_param_by_name(eff, "enabled"), 0.0f);
 			}
 			while (gs_effect_loop(eff, "Draw"))

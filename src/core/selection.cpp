@@ -526,11 +526,23 @@ bool headerMatches(const FrameView &f, const Area &a, const Profile &p)
 	return battlePicks(f, a, p) != 0;
 }
 
+static Area transformedArea(Area a, int dx, int dy, double scale = 1.)
+{
+	a.x += a.w * (dx / kRefW + (1. - scale) * .5);
+	a.y += a.h * (dy / kRefH + (1. - scale) * .5);
+	a.w *= scale;
+	a.h *= scale;
+	return a;
+}
+
 Area alignedCardArea(Area a, const Observation &o)
 {
-	a.x += a.w * o.cardDx / kRefW;
-	a.y += a.h * o.cardDy / kRefH;
-	return a;
+	return transformedArea(a, o.cardDx, o.cardDy, o.cardScale);
+}
+
+Area Snapshot::battleArea(Area base) const
+{
+	return transformedArea(base, battleDx, battleDy, battleScale);
 }
 
 const Layout &cardLayout(const Profile &p, const Observation &o)
@@ -648,23 +660,26 @@ int compactPreviewPicks(const FrameView &f, const Area &a, const Layout &layout)
 	return previewSelectionLimit(f, a, layout.previewCounter);
 }
 
+bool redPixel(const Mapper &map, int x, int y)
+{
+	const FrameView &f = map.f;
+	const int px = map.x(x), py = map.y(y);
+	if (px < 0 || px >= f.w || py < 0 || py >= f.h)
+		return false;
+	const auto *v = f.bgra + static_cast<size_t>(py) * f.stride + px * 4;
+	return isRed({v[2], v[1], v[0]});
+}
+
 // The format title can move independently of the columns. Use its position to bound the
 // search, then anchor the crop to the top and left edges of the six opponent cards.
 void alignCards(const FrameView &f, const Area &a, const Layout &layout, int titleDx, int titleDy, Observation &o)
 {
 	const Mapper map{f, a};
-	auto redAt = [&](int x, int y) -> int {
-		x = map.x(x);
-		y = map.y(y);
-		if (x < 0 || x >= f.w || y < 0 || y >= f.h)
-			return 0;
-		const uint8_t *px = f.bgra + static_cast<size_t>(y) * f.stride + x * 4;
-		return isRed({px[2], px[1], px[0]}) ? 1 : 0;
-	};
 	auto edgeOffset = [&](bool horizontal, int hint) {
 		int best = 0, bestScore = 0;
 		// The ready screen can lower both card columns without moving the format title.
-		const int margin = horizontal ? 6 : 24;
+		// An offset plus the casual-battle title spacing can exceed the header search range.
+		const int margin = horizontal && hint != 0 ? 6 : 24;
 		for (int offset = std::min(hint, 0) - margin; offset <= std::max(hint, 0) + margin; ++offset) {
 			int score = 0;
 			for (const RefRect &r : layout.oppStrip) {
@@ -673,7 +688,7 @@ void alignCards(const FrameView &f, const Area &a, const Layout &layout, int tit
 					const int x = left + (horizontal ? offset : o.cardDx + sample);
 					const int y = top + (horizontal ? 28 + sample : offset);
 					auto at = [&](int distance) {
-						return redAt(x + (horizontal ? distance : 0), y + (horizontal ? 0 : distance));
+						return redPixel(map, x + (horizontal ? distance : 0), y + (horizontal ? 0 : distance));
 					};
 					score += 2 * (at(0) - at(-1)) + at(5) - at(-5);
 				}
@@ -689,9 +704,77 @@ void alignCards(const FrameView &f, const Area &a, const Layout &layout, int tit
 	o.cardDy = edgeOffset(false, titleDy);
 }
 
-} // namespace
+// Find the repeated red card edges before relying on fixed-position probes.
+// All distances are in the configured game's 1920 x 1080 coordinate system.
+struct GridFit {
+	double scale;
+	int dx, dy;
+};
 
-Observation classify(const FrameView &f, const Area &a, const Profile &p)
+std::optional<GridFit> measureGrid(const FrameView &f, const Area &a, const Profile &p)
+{
+	const Mapper map{f, a};
+	// Look for a tall rising edge, not just a large red region in the stadium.
+	int left = 0, best = 0;
+	for (int x = 1210; x <= 1690; x += 5) {
+		int score = 0;
+		for (int y = 100; y < 960; y += 10)
+			score += redPixel(map, x + 8, y) - redPixel(map, x - 8, y);
+		if (score > best) {
+			left = x;
+			best = score;
+		}
+	}
+	if (best < 42)
+		return {};
+	// The left margin of each card excludes the portrait and type badges.
+	// Smooth isolated compression artefacts before measuring the six rows.
+	std::array<int, 6> tops{}, bottoms{};
+	int count = 0, start = 0, gap = 0;
+	for (int y = 50; y < 1010 && count < 6; ++y) {
+		int votes = 0;
+		for (int offset : {15, 20, 25, 30, 35, 40, 45})
+			votes += redPixel(map, left + offset, y);
+		if (votes >= 4) {
+			if (!start)
+				start = y;
+			gap = 0;
+		} else if (start && ++gap == 3) {
+			const int end = y - 2;
+			if (end - start >= 86 && end - start <= 137) {
+				tops[count] = start;
+				bottoms[count++] = end;
+			}
+			start = 0;
+		}
+	}
+	if (count != 6)
+		return {};
+	// Fit both edges of each row. The centre-to-centre spacing in the
+	// recordings is about 126 pixels, independent of the corner radius.
+	// For two observations per row, the sum of squared row offsets is 35.
+	double slope = 0;
+	for (int i = 0; i < 6; ++i)
+		slope += (i - 2.5) * (tops[i] + bottoms[i]) / 35.;
+	if (slope < 110 || slope > 142)
+		return {};
+	for (int i = 0; i < 6; ++i) {
+		if (std::abs(tops[i] - tops[0] - i * slope) > 4 || std::abs(bottoms[i] - bottoms[0] - i * slope) > 4)
+			return {};
+	}
+	double scale = slope / 126.1;
+	if (std::abs(scale - 1.) < .005)
+		return {}; // keep the native path for sub-pixel pitch noise
+	const Layout &layout = left > 1440 ? p.preview : p.ready;
+	const int x0 = layout.oppStrip[0].x - 4, y0 = layout.oppStrip[0].y - 28;
+	const int dx = static_cast<int>(std::lround(left - 960 - (x0 - 960) * scale));
+	const int dy = static_cast<int>(std::lround(tops[0] - 540 - (y0 - 540) * scale));
+	if (std::abs(dx) > 60 || std::abs(dy) > 60)
+		return {};
+	return GridFit{scale, dx, dy};
+}
+
+Observation classifyAt(const FrameView &f, const Area &a, const Profile &p, bool scaled = false)
 {
 	Observation o;
 	if (!f.valid() || f.w < 2 || f.h < 2)
@@ -727,6 +810,16 @@ Observation classify(const FrameView &f, const Area &a, const Profile &p)
 	int titleDx = 0, titleDy = 0;
 	if (readyLike || previewLike || shiftedPreview || shiftedReady) {
 		o.picks = battlePicks(f, a, p, &titleDx);
+		// Allow for rounding when projecting the title above the scaled grid.
+		if (scaled && !o.picks) {
+			for (int dy : {-1, 1}) {
+				o.picks = battlePicks(f, transformedArea(a, 0, dy), p, &titleDx);
+				if (o.picks) {
+					titleDy = dy;
+					break;
+				}
+			}
+		}
 		if (!o.picks) {
 			// The lower title row also occurs when move details are open on the Team Preview.
 			titleDy = 12;
@@ -740,6 +833,19 @@ Observation classify(const FrameView &f, const Area &a, const Profile &p)
 	if (readyLike || shiftedReady) {
 		alignCards(f, a, p.ready, titleDx, titleDy, o);
 		const Area cards = alignedCardArea(a, o);
+		// Ready alone can have lower columns with an unmoved title. Confirm
+		// the vertical translation independently before using it in battle.
+		o.readyAligned = o.picks && std::abs(o.cardDy - titleDy) <= 2;
+		if (!o.picks) {
+			for (int dy : {0, 2, -2}) {
+				const int alignedPicks = battlePicks(f, transformedArea(cards, 0, dy), p);
+				if (alignedPicks) {
+					o.readyAligned = true;
+					o.picks = alignedPicks;
+					break;
+				}
+			}
+		}
 		int seen[5] = {};
 		int chosen = 0;
 		for (int i = 0; i < 6; ++i) {
@@ -766,6 +872,10 @@ Observation classify(const FrameView &f, const Area &a, const Profile &p)
 			o.screen = Screen::PreviewPartial;
 			return o;
 		}
+		// Starting OBS during Ready may leave only the grid and digits visible.
+		// A title cropped by zoom cannot independently confirm the Y offset.
+		if (scaled && !knownFormat && o.orderValid && cards.y + cards.h * p.header.y / kRefH < 0.)
+			o.readyAligned = true;
 		for (int i = 0; i < 6; ++i) {
 			signature(f, cards, p.ready.oppIcon[i], &o.oppSig[i * 64]);
 			signature(f, cards, p.ready.ownIcon[i], &o.ownSig[i * 64]);
@@ -783,7 +893,10 @@ Observation classify(const FrameView &f, const Area &a, const Profile &p)
 					return Observation{Screen::PreviewPartial};
 		}
 		if (!o.picks) {
-			o.picks = previewSelectionLimit(f, cards, p.preview.previewCounter);
+			if (o.cardDx || o.cardDy)
+				o.picks = battlePicks(f, cards, p);
+			if (!o.picks)
+				o.picks = previewSelectionLimit(f, cards, p.preview.previewCounter);
 			if (!o.picks) {
 				o.picks = 3;
 				o.screen = previewLike ? Screen::Unsupported : Screen::PreviewPartial;
@@ -801,6 +914,28 @@ Observation classify(const FrameView &f, const Area &a, const Profile &p)
 	if (oppRedP == 6 || ownCardP == 6 || (oppRedR == 6 && ownWhiteR + ownBlueR >= 4))
 		o.screen = Screen::PreviewPartial;
 	return o;
+}
+
+} // namespace
+
+Observation classify(const FrameView &f, const Area &a, const Profile &p)
+{
+	if (!f.valid() || f.w < 2 || f.h < 2)
+		return {};
+	const auto fit = measureGrid(f, a, p);
+	if (fit) {
+		// Refine the coarse edge estimate in scaled coordinates, then convert
+		// the residual back to reference pixels before saving the transform.
+		const auto zoomed = transformedArea(a, fit->dx, fit->dy, fit->scale);
+		auto o = classifyAt(f, zoomed, p, true);
+		if (o.screen == Screen::Preview || o.screen == Screen::Ready) {
+			o.cardDx = fit->dx + static_cast<int>(std::lround(o.cardDx * fit->scale));
+			o.cardDy = fit->dy + static_cast<int>(std::lround(o.cardDy * fit->scale));
+			o.cardScale = fit->scale;
+			return o;
+		}
+	}
+	return classifyAt(f, a, p);
 }
 
 int maxSigDiff(const uint8_t *a, const uint8_t *b, int icons)
@@ -1020,6 +1155,8 @@ const char *const kUnsupported = "対応していない対戦形式です（シ�
 void Tracker::discardLocked()
 {
 	snap_.opp.reset();
+	snap_.battleDx = snap_.battleDy = 0;
+	snap_.battleScale = 1.;
 	snap_.own.reset();
 	snap_.ownWithItems.reset();
 	snap_.own6.reset();
@@ -1090,6 +1227,9 @@ void Tracker::inputReset(const std::string &reason)
 {
 	std::lock_guard<std::mutex> lock(mtx_);
 	++ctl_;
+	// A fresh strip after reconnect must never inherit marks or a Mega image from a discarded strip.
+	if (snap_.opp && !suppressed_)
+		contextKnown_ = false;
 	discardLocked();
 	otherSince_.reset(); // time without input is not evidence of a new game
 	snap_.inPreview = false;
@@ -1203,6 +1343,11 @@ bool Tracker::onObservation(uint64_t capturedGen, int64_t tMs, const Observation
 			const int w = o.compactPreview ? r.w : std::min(r.w, p.oppCellW);
 			cells.push_back({r.x + (r.w - w) / 2, r.y, w, r.h});
 		}
+		// Freeze this translation for the game. Ready can move the columns down
+		// independently of the battle HUD, so never overwrite it with that layout.
+		snap_.battleDx = o.cardDx;
+		snap_.battleScale = o.cardScale;
+		snap_.battleDy = o.screen == Screen::Preview || o.readyAligned ? o.cardDy : 0;
 		snap_.opp = std::make_shared<Image>(cropStrip(*f, cards, cells, p.oppCellW, p.cellH, p.gap));
 		changed = true;
 	}
@@ -1306,22 +1451,93 @@ bool Tracker::current(Snapshot &out) const
 	return true;
 }
 
+void OppMarks::startGame(uint64_t game)
+{
+	game_ = game;
+	order_.clear();
+	manual_.fill(false);
+	manualMega_ = false;
+	replaceable_ = mega_ = -1;
+	display_.reset();
+}
+
+bool OppMarks::observe(uint64_t game, int slot, int replaces, std::shared_ptr<const Image> mega)
+{
+	std::lock_guard<std::mutex> lock(mtx_);
+	if (game < game_ || slot < 0 || slot >= 6)
+		return false;
+	if (game != game_)
+		startGame(game);
+	const bool replace = replaces >= 0 && replaces == replaceable_;
+	if (slot != replaceable_)
+		replaceable_ = -1;
+	const bool marked = std::find(order_.begin(), order_.end(), slot) != order_.end();
+	if (mega) {
+		if (!marked || manualMega_)
+			return false;
+		mega_ = slot;
+		display_ = std::move(mega);
+		return true;
+	}
+	if (manual_[slot])
+		return false;
+	if (replace && !order_.empty() && order_.back() == replaces && mega_ != replaces) {
+		if (marked)
+			order_.pop_back();
+		else
+			order_.back() = slot;
+		return true;
+	}
+	if (marked || order_.size() >= 3)
+		return false;
+	order_.push_back(slot);
+	replaceable_ = slot;
+	return true;
+}
+
+void OppMarks::toggleMega(uint64_t game, int slot, std::shared_ptr<const Image> strip)
+{
+	std::lock_guard<std::mutex> lock(mtx_);
+	if (game != game_ || std::find(order_.begin(), order_.end(), slot) == order_.end())
+		return;
+	manualMega_ = true;
+	mega_ = mega_ == slot ? -1 : slot;
+	display_ = mega_ < 0 ? nullptr : std::move(strip);
+}
+
+void OppMarks::applyDisplay(Snapshot &s) const
+{
+	std::lock_guard<std::mutex> lock(mtx_);
+	if (s.opp && s.gameGen == game_ && display_) {
+		s.opp = display_;
+		s.oppMega = mega_;
+	}
+}
+
 OppMarks::Result OppMarks::toggle(uint64_t gameGen, bool haveList, int index, int picks)
 {
 	if (!haveList || index < 0 || index > 5)
 		return Result::NoList;
 	std::lock_guard<std::mutex> lock(mtx_);
-	if (gameGen != game_) {
-		game_ = gameGen;
-		order_.clear();
-	}
+	if (gameGen < game_)
+		return Result::NoList;
+	if (gameGen != game_)
+		startGame(gameGen);
 	auto it = std::find(order_.begin(), order_.end(), index);
 	if (it != order_.end()) {
 		order_.erase(it);
+		manual_[index] = true;
+		replaceable_ = -1;
+		if (mega_ == index) {
+			mega_ = -1;
+			display_.reset();
+		}
 		return Result::Unmarked;
 	}
 	if (static_cast<int>(order_.size()) >= std::max(1, picks))
 		return Result::Full;
+	manual_[index] = true;
+	replaceable_ = -1;
 	order_.push_back(index);
 	return Result::Marked;
 }
@@ -1335,7 +1551,11 @@ std::vector<int> OppMarks::order(uint64_t gameGen) const
 void OppMarks::clear()
 {
 	std::lock_guard<std::mutex> lock(mtx_);
+	for (int slot : order_)
+		manual_[slot] = true;
 	order_.clear();
+	replaceable_ = mega_ = -1;
+	display_.reset();
 }
 
 } // namespace pbk::sel

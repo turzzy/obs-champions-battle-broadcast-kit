@@ -1,5 +1,12 @@
 # 更新履歴 / Changelog
 
+## 0.11.0 Beta 7
+
+[相手の選出の操作ガイド](docs/guide.ja.md#feature-marks) · [Opponent picks guide](docs/guide.en.md#feature-marks)
+
+シングルではHP欄のアイコンから相手の初登場順を自動表示します。ドック、ホットキー、Stream Deckで番号を修正できます。日本語のメガシンカ表示を確認できると画像が切り替わり、黄色のMが付きます。通常の見せ合い画面から映像の倍率と位置を試合ごとに補正します。ダブルの印付けは手動です。「へんしん」は自動判定の対象外です。<br>
+In singles, the kit numbers opposing Pokémon as they first appear in the HP bar. Correct the order from the dock, hotkeys or Stream Deck. Japanese Mega Evolution messages can trigger an updated portrait and a yellow M. The kit estimates scale and position at each standard Team Preview. Doubles use manual marks. Transform is unsupported.
+
 ## 0.11.0 Beta 6
 
 [2026-12-13 JST · 配布ファイル / Assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta6)

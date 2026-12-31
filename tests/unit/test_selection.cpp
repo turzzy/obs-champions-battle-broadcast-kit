@@ -616,12 +616,14 @@ TEST("UT-S03", "clear, late results, same screen continuing, next game with the 
 	// Input lost without a clear: nothing is restored; the list is taken again from new frames.
 	Run in2;
 	in2.feed(preview(), 5);
+	auto firstGame = in2.s().gameGen;
 	in2.t.inputReset("入力が途切れました");
 	CHECK(!in2.s().opp);
 	in2.feed(preview(), 1);
 	CHECK(!in2.s().opp);
 	in2.feed(preview(), 3);
 	CHECK(in2.s().opp != nullptr);
+	CHECK(in2.s().gameGen != firstGame);
 
 	// Render-time check: a snapshot from before a control change is never "current".
 	Snapshot cur;
@@ -778,10 +780,28 @@ TEST("UT-S06", "shifted cards produce the same preview crops and confirmed picks
 		Run moved;
 		moved.feed(shifted, 4);
 		const Snapshot b = moved.s();
+		CHECK_EQ(b.battleDx, dx);
+		CHECK_EQ(b.battleDy, dy);
+		const Area base{0.1, 0.2, 0.75, 0.6};
+		const auto corrected = b.battleArea(base);
+		CHECK(std::abs(corrected.x - (0.1 + dx * 0.75 / 1920)) < 1e-8);
+		CHECK(std::abs(corrected.y - (0.2 + dy * 0.6 / 1080)) < 1e-8);
 		CHECK(a.opp && b.opp && a.opp->rgba == b.opp->rgba);
 		CHECK(a.own && b.own && a.own->rgba == b.own->rgba);
+		Run fromReady;
+		fromReady.feed(translate(confirmed, dx, dy), 4);
+		CHECK_EQ(fromReady.s().battleDx, dx);
+		CHECK_EQ(fromReady.s().battleDy, dy);
 		moved.feed(translate(confirmed, dx, dy), 4);
 		const Snapshot picks = moved.s();
+		CHECK_EQ(picks.battleDx, dx);
+		CHECK_EQ(picks.battleDy, dy);
+		moved.feed(other(), 3);
+		CHECK_EQ(moved.s().battleDx, dx);
+		CHECK_EQ(moved.s().battleDy, dy);
+		moved.t.nextMatch();
+		CHECK_EQ(moved.s().battleDx, 0);
+		CHECK_EQ(moved.s().battleDy, 0);
 		CHECK_EQ(picks.ownChosen, expected.ownChosen);
 		CHECK(expected.own && picks.own && expected.own->rgba == picks.own->rgba);
 	}
@@ -797,10 +817,14 @@ TEST("UT-S06", "shifted cards produce the same preview crops and confirmed picks
 	CHECK(o.screen == Screen::Ready && o.orderValid);
 	CHECK_EQ(o.cardDx, 0);
 	CHECK_EQ(o.cardDy, readyDy);
+	Run late;
+	late.feed(lowered, 4);
+	CHECK_EQ(late.s().battleDy, 0);
 	Run readyOnly;
 	readyOnly.feed(normal, 4);
 	readyOnly.feed(lowered, 4);
 	const Snapshot picks = readyOnly.s();
+	CHECK_EQ(picks.battleDy, 0); // Ready-only vertical movement never shifts the battle HUD
 	CHECK_EQ(picks.ownChosen, expected.ownChosen);
 	CHECK(expected.own && picks.own && expected.own->rgba == picks.own->rgba);
 }
@@ -985,4 +1009,66 @@ TEST("DOC-01u", "test-only template replacement (mock screens for the manual): u
 	CHECK(overrideTemplate("header", {}) && overrideTemplate("digit1", {}));
 	CHECK(headerTemplate(3) == builtIn && digitTemplate(1) == digit1);
 	CHECK(headerDistance(preview().view(), {}, P(), nullptr, 3) < 12.0);
+}
+
+TEST("UT-S07", "zoom and translation follow the stable card grid through battle and reset between matches")
+{
+	const Canvas normal = preview(), confirmed = ready({1, 0, 2, 0, 0, 3});
+	for (double scale : {0.90, 1.05}) {
+		const int dx = scale < 1 ? 24 : -16, dy = scale < 1 ? -12 : 24;
+		auto transform = [&](const Canvas &input, int shiftY = 0) {
+			Canvas output;
+			for (int y = 0; y < input.h; ++y) {
+				const int sy = static_cast<int>(std::floor((y + .5 - 540 - dy - shiftY) / scale + 540));
+				if (sy < 0 || sy >= input.h)
+					continue;
+				for (int x = 0; x < input.w; ++x) {
+					const int sx = static_cast<int>(std::floor((x + .5 - 960 - dx) / scale + 960));
+					if (sx >= 0 && sx < input.w)
+						std::copy_n(&input.px[(sy * input.w + sx) * 4], 4, &output.px[(y * input.w + x) * 4]);
+				}
+			}
+			return output;
+		};
+		Run run;
+		const Canvas scaled = transform(normal);
+		Canvas counted = normal;
+		previewCounter(counted, 3);
+		auto small = to720(transform(counted));
+		const auto low = classify(FrameView{1280, 720, 1280 * 4, small.data()}, {}, P());
+		CHECK(low.screen == Screen::Preview);
+		CHECK(std::abs(low.cardScale - scale) < .005);
+		const auto doubles = classify(transform(preview({}, 0, -1, 4)).view(), {}, P());
+		CHECK(doubles.screen == Screen::Preview);
+		CHECK_EQ(doubles.picks, 4);
+		CHECK(classify(transform(preview({}, 0, 2)).view(), {}, P()).screen != Screen::Preview);
+		run.feed(scaled, 4);
+		const Snapshot team = run.s();
+		CHECK(team.opp && team.own);
+		CHECK(std::abs(team.battleScale - scale) < .005);
+		CHECK(std::abs(team.battleDx - dx) <= 4);
+		CHECK(std::abs(team.battleDy - dy) <= 4);
+		const Canvas scaledReady = transform(confirmed);
+		Run late;
+		late.feed(scaledReady, 4);
+		CHECK(std::abs(late.s().battleScale - scale) < .005);
+		CHECK(std::abs(late.s().battleDy - dy) <= 4);
+		if (scale > 1.) {
+			Run cropped;
+			cropped.feed(transform(confirmed, -34), 4);
+			CHECK_EQ(cropped.s().ownChosen, 3);
+			CHECK(std::abs(cropped.s().battleDy - (dy - 34)) <= 4);
+		}
+		run.feed(scaledReady, 4);
+		CHECK_EQ(run.s().ownChosen, 3);
+		run.feed(other(), 3);
+		const Area game{.1, .2, .75, .6};
+		const auto area = run.s().battleArea(game);
+		CHECK(std::abs(area.w / game.w - scale) < .005);
+		CHECK(std::abs(area.h / game.h - scale) < .005);
+		CHECK(std::abs(((area.x - game.x + area.w / 2) / game.w - .5) * 1920 - dx) <= 4);
+		CHECK(std::abs(((area.y - game.y + area.h / 2) / game.h - .5) * 1080 - dy) <= 4);
+		run.t.nextMatch();
+		CHECK_EQ(run.s().battleScale, 1.);
+	}
 }

@@ -88,6 +88,7 @@ target_sources(
     src/core/record.cpp
     src/core/schema.cpp
     src/core/selection.cpp
+    src/core/opponent.cpp
     src/core/sessions.cpp
     src/core/summary.cpp
     src/core/text.cpp

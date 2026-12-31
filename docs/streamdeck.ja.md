@@ -11,7 +11,7 @@ Elgato Stream Deck で、対応する配信操作をキーに割り当てられ�
 ## 動作要件
 
 - OBS に、チャンピオンズ対戦配信キット（OBS のプラグイン）が入っていること
-- Stream Deck アプリ7.1以降を推奨。Beta 6の設定上の下限は6.9ですが、指定された[Node.js 24は7.1から](https://docs.elgato.com/streamdeck/sdk/introduction/plugin-environment/)です。6.9・7.0での起動は保証できません。[アプリの現行要件](https://help.elgato.com/hc/en-us/articles/34512594204049-Elgato-Stream-Deck-Software-System-Requirements)はWindows 11 x64またはmacOS 13以降です。
+- Stream Deck アプリ7.1以降を推奨。Beta 7の設定上の下限は6.9ですが、指定された[Node.js 24は7.1から](https://docs.elgato.com/streamdeck/sdk/introduction/plugin-environment/)です。6.9・7.0での起動は保証できません。[アプリの現行要件](https://help.elgato.com/hc/en-us/articles/34512594204049-Elgato-Stream-Deck-Software-System-Requirements)はWindows 11 x64またはmacOS 13以降です。
 - Stream Deck 用のプラグイン `com.champions-battle-broadcast-kit.deck.streamDeckPlugin`（[Releases](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases) にあります）
 
 ## インストールと接続

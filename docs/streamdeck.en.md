@@ -11,7 +11,7 @@ Assign supported broadcast actions to an Elgato Stream Deck. Keys can show the o
 ## Requirements
 
 - The Champions Battle Broadcast Kit installed in OBS (the OBS plugin)
-- Stream Deck app 7.1+ recommended. Beta 6 declares 6.9, but [Node.js 24 is available from 7.1](https://docs.elgato.com/streamdeck/sdk/introduction/plugin-environment/). Startup on 6.9 or 7.0 is uncertain. [Current app requirements](https://help.elgato.com/hc/en-us/articles/34512594204049-Elgato-Stream-Deck-Software-System-Requirements) specify Windows 11 x64 or macOS 13+.
+- Stream Deck app 7.1+ recommended. Beta 7 declares 6.9, but [Node.js 24 is available from 7.1](https://docs.elgato.com/streamdeck/sdk/introduction/plugin-environment/). Startup on 6.9 or 7.0 is uncertain. [Current app requirements](https://help.elgato.com/hc/en-us/articles/34512594204049-Elgato-Stream-Deck-Software-System-Requirements) specify Windows 11 x64 or macOS 13+.
 - The Stream Deck plugin `com.champions-battle-broadcast-kit.deck.streamDeckPlugin`, from the [latest release](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)
 
 ## Installation and connection
