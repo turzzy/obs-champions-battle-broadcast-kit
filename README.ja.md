@@ -4,7 +4,11 @@
 
 **[最新版をダウンロード（ベータを含む）](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 7 のファイル](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta7) · [更新履歴](CHANGELOG.md)
 
-**OBS 31以降 ＋ Switchのキャプチャ映像** ｜ Windows 10/11 x64（EXE、実機未確認）・macOS 12以降（PKG、OBSの対応OSも要確認）。[動作環境](#動作環境)
+**Beta 7** ｜ シングルで相手の初登場順を自動で **1・2・3** と表示します。番号は手動で修正できます。[メガシンカと位置補正の使い方](docs/guide.ja.md#feature-marks)
+
+[Windows x64 EXE](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-windows-x64-setup.exe) · [Windows x64 ZIP](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-windows-x64.zip) · [macOS PKG](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-macos-universal.pkg) · [Stream Deck](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/com.champions-battle-broadcast-kit.deck.streamDeckPlugin) · [SHA-256](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/CHECKSUMS.txt)
+
+**OBS 31以降 ＋ Switchのキャプチャ映像** ｜ Windows 10/11 x64（EXE / ZIP、Windows 11 VMで起動確認済み）・macOS 12以降（PKG、OBSの対応OSも要確認）。[動作環境](#動作環境)
 
 OBSを終了 → AssetsからOSに合うファイルを導入 → ［ドック］でキットを開き、［設定・テスト］でシーンを作成。[導入手順](#インストール手順) · [初期設定](#初期設定) · [よくある質問](#よくある質問) · [English](README.en.md)
 
@@ -85,7 +89,7 @@ OBSを終了 → AssetsからOSに合うファイルを導入 → ［ドック�
 | --- | --- |
 | OBS Studio | 31 以降（現行ベータは macOS の OBS 33.0.3 で確認）。OBS の表示言語が日本語の場合は日本語、それ以外の場合は英語で表示します。 |
 | macOS | キットは12以降（Appleシリコン・Intel）。OBS本体の要件も満たしてください。[macOS 12ではOBS 32.1.2まで](https://obsproject.com/kb/macos-versions)。 |
-| Windows | Windows 10／11（x64）向け。Windows 実機での動作は未確認です。 |
+| Windows | Windows 10／11（x64）向け。Windows 11の仮想環境でOBS 33.1.0への導入とドックの表示を確認しました。実機は未確認です。 |
 | ゲーム映像 | Nintendo Switch の『ポケモンチャンピオンズ』を、キャプチャボードから 1920×1080 または 1280×720（16:9）で取り込みます。選出一覧は日本語の選手映像で検証済みです。他言語は試験対応です。名前モザイクの位置は日本語表示で測定しています。他の言語で遊ぶ場合は、プレビューで位置を確認してください。 |
 
 <a id="入れ方"></a>

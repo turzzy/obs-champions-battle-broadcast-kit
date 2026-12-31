@@ -2,6 +2,8 @@
 
 ## 0.11.0 Beta 7
 
+[配布ファイル / Assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta7)
+
 [相手の選出の操作ガイド](docs/guide.ja.md#feature-marks) · [Opponent picks guide](docs/guide.en.md#feature-marks)
 
 シングルではHP欄のアイコンから相手の初登場順を自動表示します。ドック、ホットキー、Stream Deckで番号を修正できます。日本語のメガシンカ表示を確認できると画像が切り替わり、黄色のMが付きます。通常の見せ合い画面から映像の倍率と位置を試合ごとに補正します。ダブルの印付けは手動です。「へんしん」は自動判定の対象外です。<br>

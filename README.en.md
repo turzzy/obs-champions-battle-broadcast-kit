@@ -4,7 +4,11 @@ A free, unofficial OBS Studio overlay for Pokémon Champions. Show both teams au
 
 **[Download the latest build, including betas](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 7 assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta7) · [Changelog](CHANGELOG.md)
 
-**OBS 31+ and a Switch capture feed** | Windows 10/11 x64 (EXE, hardware testing pending) or macOS 12+ (PKG, check OBS compatibility). [Requirements](#requirements)
+**Beta 7** · In singles, opponents are numbered **1, 2, 3** as they appear. You can correct the order manually. [Mega Evolution and capture alignment](docs/guide.en.md#feature-marks)
+
+[Windows x64 EXE](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-windows-x64-setup.exe) · [Windows x64 ZIP](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-windows-x64.zip) · [macOS PKG](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-macos-universal.pkg) · [Stream Deck](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/com.champions-battle-broadcast-kit.deck.streamDeckPlugin) · [SHA-256](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/CHECKSUMS.txt)
+
+**OBS 31+ and a Switch capture feed** | Windows 10/11 x64 (EXE / ZIP, launch tested in a Windows 11 VM) or macOS 12+ (PKG, check OBS compatibility). [Requirements](#requirements)
 
 Quit OBS → install the file for your OS under Assets → open the kit in Docks and create a scene in Setup / Test. [Installation](#installation) · [Initial setup](#initial-setup) · [FAQ](#faq) · [日本語](README.ja.md)
 
@@ -85,7 +89,7 @@ The sample screens use shapes for Pokémon and fictional chat messages on the ri
 | --- | --- |
 | OBS Studio | Version 31 or later. The current beta was checked with OBS 33.0.3 on macOS. The kit's interface is Japanese when OBS is set to Japanese and English otherwise. |
 | macOS | The kit targets 12+ (Apple silicon and Intel). Your Mac must also support the installed OBS version. [On macOS 12, use OBS 32.1.2 or earlier](https://obsproject.com/kb/macos-versions). |
-| Windows | Windows 10 or 11 (x64). Windows hardware testing is pending. |
+| Windows | Windows 10 or 11 (x64). Installation and dock display were tested in OBS 33.1.0 on a Windows 11 VM. Physical hardware remains untested. |
 | Game input | The Nintendo Switch version of *Pokémon Champions*, captured at 1920×1080 or 1280×720 in a 16:9 frame. Team recognition was verified with Japanese player-view recordings. Other game languages have experimental support. The name-mosaic positions were measured on the Japanese display. Check them in the preview if you play in another language. |
 
 <a id="install"></a>
