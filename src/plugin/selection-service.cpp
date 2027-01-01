@@ -427,10 +427,11 @@ void SelectionService::workerLoop()
 				singleInput = !perPlayer_;
 			}
 			if (singleInput && work.ctl == after.controlGen && work.ctl == tracker.controlGeneration()) {
-				auto event = opponent.read(after, fv, area, work.tMs);
-				if (event.slot >= 0 && work.ctl == tracker.controlGeneration()) {
+				for (const auto &event : opponent.read(after, fv, area, work.tMs)) {
+					if (event.slot < 0 || work.ctl != tracker.controlGeneration())
+						continue;
 					auto strip = event.megaIcon ? megaStrip(*after.opp, event.slot, event.megaIcon.get()) : nullptr;
-					markChanged = oppMarks_.observe(after.gameGen, event.slot, event.replaces, std::move(strip));
+					markChanged |= oppMarks_.observe(after.gameGen, event.slot, event.replaces, std::move(strip), after.picks);
 				}
 			} else {
 				opponent = {};
@@ -475,7 +476,7 @@ SelectionStatus SelectionService::status() const
 void SelectionService::toggleOppMega(int index)
 {
 	auto team = ch_[0].tracker.snapshot();
-	if (team.opp && team.picks == 3 && index >= 0 && index < 6)
+	if (team.opp && (team.picks == 3 || team.picks == 4) && index >= 0 && index < 6)
 		oppMarks_.toggleMega(team.gameGen, index, megaStrip(*team.opp, index, nullptr));
 }
 
@@ -620,7 +621,7 @@ QImage SelectionService::checkImage(std::string *summary) const
 	QPainter g(&out);
 	sel::Area a = s.areaSet ? s.area : sel::Area{};
 	const auto team = ch_[0].tracker.snapshot();
-	const bool battle = team.opp && !team.inPreview && team.picks == 3 && !s.bothSix;
+	const bool battle = team.opp && !team.inPreview && (team.picks == 3 || team.picks == 4) && !s.bothSix;
 	const sel::Area cards = battle ? team.battleArea(a) : sel::alignedCardArea(a, lastObs_);
 	auto map = [&](const sel::RefRect &r) {
 		return QRectF((cards.x + cards.w * r.x / 1920.0) * out.width(),
@@ -632,10 +633,13 @@ QImage SelectionService::checkImage(std::string *summary) const
 	g.setPen(QPen(QColor(255, 255, 0), 3));
 	g.drawRect(QRectF(a.x * out.width(), a.y * out.height(), a.w * out.width(), a.h * out.height()));
 	if (battle) {
-		g.setPen(QPen(QColor(0, 230, 255), 3));
-		g.drawRect(map(sel::opponentBar));
-		g.setPen(QPen(QColor(255, 120, 200), 2));
-		g.drawRect(map(sel::opponentPortrait));
+		for (int i = 0; i < (team.picks == 4 ? 2 : 1); ++i) {
+			const auto bar = team.picks == 4 ? sel::doubleBars[i] : sel::opponentBar;
+			g.setPen(QPen(QColor(0, 230, 255), 3));
+			g.drawRect(map(bar));
+			g.setPen(QPen(QColor(255, 120, 200), 2));
+			g.drawRect(map(sel::portraitOf(bar)));
+		}
 		g.end();
 		if (summary)
 			*summary = QString(tl("相手のHP欄　倍率 %3%　位置補正 X %1 / Y %2（1920×1080基準）"))

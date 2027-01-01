@@ -1461,7 +1461,7 @@ void OppMarks::startGame(uint64_t game)
 	display_.reset();
 }
 
-bool OppMarks::observe(uint64_t game, int slot, int replaces, std::shared_ptr<const Image> mega)
+bool OppMarks::observe(uint64_t game, int slot, int replaces, std::shared_ptr<const Image> mega, int picks)
 {
 	std::lock_guard<std::mutex> lock(mtx_);
 	if (game < game_ || slot < 0 || slot >= 6)
@@ -1488,7 +1488,7 @@ bool OppMarks::observe(uint64_t game, int slot, int replaces, std::shared_ptr<co
 			order_.back() = slot;
 		return true;
 	}
-	if (marked || order_.size() >= 3)
+	if (marked || order_.size() >= (picks == 4 ? 4u : 3u))
 		return false;
 	order_.push_back(slot);
 	replaceable_ = slot;

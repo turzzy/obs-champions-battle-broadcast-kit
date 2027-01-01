@@ -188,7 +188,11 @@ std::vector<float> portraitMask(const Image &icon)
 						: (y < 68 ? 10.f : 123.f - x - .022f * (y - 68) * (y - 68));
 				const bool rim = b - g > 33 && (g < 74 || b - r > 16);
 				const int key = std::min({r - 165, r - g - 106, b - g - 28, b - 87});
-				if (distance < -16 || (distance < 3 && (rim || key > 8)))
+				// In doubles the white slant can sit further inside the crop.
+				// Stop before the dark blue rim and the field behind it.
+				if (dir < 0 && distance < 14 && rim)
+					break;
+				if (distance < (dir < 0 ? -5 : -16) || (distance < 3 && (rim || key > 8)))
 					break;
 				if (y < 4 && (rim || r < 120))
 					continue;
@@ -250,45 +254,60 @@ void blendMegaIcon(Image &strip, int slot, const Image &icon)
 	}
 }
 
-Appearance OpponentReader::read(const Snapshot &s, const FrameView &f, const Area &base, int64_t ms)
+std::array<Appearance, 2> OpponentReader::read(const Snapshot &s, const FrameView &f, const Area &base, int64_t ms)
 {
-	if (s.opp != preview_ || s.picks != 3 || s.suppressed)
+	if (s.opp != preview_ || s.picks != picks_ || s.suppressed)
 		*this = {};
-	if (!s.opp || s.picks != 3 || s.inPreview || s.suppressed || !f.valid())
+	if (!s.opp || (s.picks != 3 && s.picks != 4) || s.inPreview || s.suppressed || !f.valid())
 		return {};
 	if (!preview_) {
 		const auto &p = championsSingleProfile();
 		if (s.opp->w != 6 * p.oppCellW + 5 * p.gap || s.opp->h != p.cellH)
 			return {};
 		preview_ = s.opp;
+		picks_ = s.picks;
 		for (int i = 0; i < 6; ++i)
 			templates_[i] = reference(*s.opp, i * (p.oppCellW + p.gap));
 	}
 	if (ms - lastMs_ > 400 || ms <= lastMs_) {
-		run_ = 0;
+		for (auto &lane : lanes_)
+			lane.run = 0;
 		messageRun_ = 0;
 	}
 	lastMs_ = ms;
 	const Area area = s.battleArea(base);
-	if (!megaFound_) {
+	if (!megaFound_ && picks_ == 3) {
 		messageRun_ = message(f, area) ? messageRun_ + 1 : 0;
 		if (messageRun_ == 2)
 			megaUntil_ = ms + 45000;
 	}
-	auto bar = cropStrip(f, area, {opponentBar}, opponentBar.w, opponentBar.h, 0);
+	// Commit simultaneous appearances from screen left to right.
+	std::array<Appearance, 2> events{};
+	if (picks_ == 4) {
+		for (int i = 0; i < 2; ++i)
+			events[i] = readBar(lanes_[i], f, area, doubleBars[i], ms);
+	} else {
+		events[0] = readBar(lanes_[0], f, area, opponentBar, ms);
+	}
+	return events;
+}
+
+Appearance OpponentReader::readBar(Lane &lane, const FrameView &f, const Area &area, RefRect rect, int64_t ms)
+{
+	auto bar = cropStrip(f, area, {rect}, rect.w, rect.h, 0);
 	if (!visible(bar)) {
-		run_ = 0;
+		lane.run = 0;
 		return {};
 	}
 	int slot = match(bar, templates_);
 	bool mega = false;
 	auto name = ink(bar, 116, 36, 210, 40);
-	if (slot < 0 && !megaFound_ && ms <= megaUntil_) {
+	if (slot < 0 && !megaFound_ && (picks_ == 4 || ms <= megaUntil_)) {
 		for (int i = 0; i < 6; ++i) {
 			if (!same(name, names_[i]))
 				continue;
 			if (slot >= 0) {
-				run_ = 0;
+				lane.run = 0;
 				return {};
 			}
 			slot = i;
@@ -296,24 +315,24 @@ Appearance OpponentReader::read(const Snapshot &s, const FrameView &f, const Are
 		}
 	}
 	if (slot < 0) {
-		run_ = 0;
+		lane.run = 0;
 		return {};
 	}
 	const int key = slot + (mega ? 6 : 0);
-	if (!run_ || candidate_ != key) {
-		previous_ = run_ >= 3 && candidate_ < 6 && !mega ? candidate_ : -1;
-		previousHp_ = hp_;
-		candidate_ = key;
-		run_ = 0;
+	if (!lane.run || lane.candidate != key) {
+		lane.previous = lane.run >= 3 && lane.candidate < 6 && !mega ? lane.candidate : -1;
+		lane.previousHp = lane.hp;
+		lane.candidate = key;
+		lane.run = 0;
 	}
-	hp_ = ink(bar, 220, 97, 145, 54);
-	if (++run_ != 3)
+	lane.hp = ink(bar, 220, 97, 145, 54);
+	if (++lane.run != 3)
 		return {};
 	if (mega) {
 		megaFound_ = true;
-		return {slot, -1, std::make_shared<Image>(cropStrip(f, area, {opponentPortrait}, 120, 104, 0))};
+		return {slot, -1, std::make_shared<Image>(cropStrip(f, area, {portraitOf(rect)}, 120, 104, 0))};
 	}
 	names_[slot] = std::move(name);
-	return {slot, same(hp_, previousHp_) ? previous_ : -1, {}};
+	return {slot, picks_ == 3 && same(lane.hp, lane.previousHp) ? lane.previous : -1, {}};
 }
 } // namespace pbk::sel

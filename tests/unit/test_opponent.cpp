@@ -57,7 +57,7 @@ TEST("OPP-02", "Mega replacement only changes display and honours manual removal
 	CHECK(displayed.opp == original.opp);
 }
 
-TEST("OPP-03", "synthetic HP bar requires three consecutive readings, singles only")
+TEST("OPP-03", "synthetic HP bar requires three consecutive readings and independent lanes")
 {
 	std::vector<uint8_t> data(1920 * 1080 * 4);
 	FrameView frame{1920, 1080, 1920 * 4, data.data()};
@@ -90,9 +90,9 @@ TEST("OPP-03", "synthetic HP bar requires three consecutive readings, singles on
 	int64_t ms = 0;
 	auto next = [&]() {
 		ms += 150;
-		return reader.read(team, frame, {}, ms);
+		return reader.read(team, frame, {}, ms)[0];
 	};
-	team.picks = 4;
+	team.picks = 0;
 	for (int i = 0; i < 4; ++i)
 		CHECK(next().slot == -1);
 	team.picks = 3;
@@ -124,6 +124,37 @@ TEST("OPP-03", "synthetic HP bar requires three consecutive readings, singles on
 	CHECK(next().slot == -1);
 	CHECK(next().slot == -1);
 	CHECK(next().slot == 4);
+	// Both leads in one frame, followed by a left-side Mega without a message.
+	team.picks = 4;
+	team.battleDx = team.battleDy = 0;
+	fill(0, 0, 1920, 1080, 0, 0, 0);
+	for (auto rect : doubleBars) {
+		fill(rect.x + 125, 54, 190, 25, 200, 20, 60);
+		fill(rect.x + 160, 38, 150, 4, 250, 250, 250);
+		fill(rect.x + (rect.x == 1076 ? 130 : 180), 55, 15, 16, 255, 255, 255);
+		draw(rect.x, 48, rect.x == 1076 ? 7 : 13);
+	}
+	auto pair = [&]() {
+		ms += 150;
+		return reader.read(team, frame, {}, ms);
+	};
+	CHECK(pair()[0].slot == -1);
+	CHECK(pair()[1].slot == -1);
+	auto leads = pair();
+	CHECK(leads[0].slot == 2);
+	CHECK(leads[1].slot == 4);
+	fill(1076, 48, 120, 104, 0, 0, 0);
+	CHECK(pair()[0].slot == -1);
+	draw(1076, 48, 7);
+	CHECK(pair()[0].slot == -1);
+	fill(1076, 48, 120, 104, 0, 0, 0);
+	draw(1076, 48, 19);
+	CHECK(pair()[0].slot == -1);
+	CHECK(pair()[0].slot == -1);
+	auto mega = pair();
+	CHECK(mega[0].slot == 2);
+	CHECK(mega[0].megaIcon != nullptr);
+	CHECK(mega[1].slot == -1);
 }
 
 TEST("OPP-04", "Mega portrait blends into the original card without modifying other slots")
@@ -169,4 +200,29 @@ TEST("OPP-04", "Mega portrait blends into the original card without modifying ot
 		CHECK(std::equal(before.begin() + at(w, y), before.begin() + left + strip.w * 4,
 				 strip.rgba.begin() + at(w, y)));
 	}
+}
+
+TEST("OPP-05", "doubles preserve manual order and Mega corrections until the next game")
+{
+	OppMarks marks;
+	for (int i : {4, 1, 2, 5})
+		CHECK(marks.observe(1, i, -1, {}, 4));
+	CHECK(!marks.observe(1, 0, -1, {}, 4));
+	CHECK(marks.toggle(1, true, 1, 4) == OppMarks::Result::Unmarked);
+	CHECK(!marks.observe(1, 1, -1, {}, 4));
+	CHECK(marks.toggle(1, true, 3, 4) == OppMarks::Result::Marked);
+	CHECK(marks.order(1) == std::vector<int>({4, 2, 5, 3}));
+	auto strip = std::make_shared<Image>();
+	CHECK(marks.observe(1, 5, -1, strip, 4));
+	marks.toggleMega(1, 3, strip);
+	CHECK(!marks.observe(1, 5, -1, strip, 4));
+	Snapshot team;
+	team.gameGen = 1;
+	team.opp = std::make_shared<Image>();
+	marks.applyDisplay(team);
+	CHECK(team.oppMega == 3);
+	marks.toggleMega(1, 3, strip);
+	CHECK(!marks.observe(1, 5, -1, strip, 4));
+	CHECK(marks.observe(2, 1, -1, {}, 4));
+	CHECK(marks.observe(2, 1, -1, strip, 4));
 }

@@ -1,5 +1,13 @@
 # 更新履歴 / Changelog
 
+## 0.11.0 Beta 8
+
+[配布ファイル / Assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta8) · [操作ガイド](docs/guide.ja.md#feature-marks) · [Guide](docs/guide.en.md#feature-marks)
+
+ダブルでも相手の左右のHP欄から、初めて場に出た順に1〜4の番号を付けます。同時に認識した場合は画面左が先です。名前とアイコンの変化からメガシンカを推定し、画像と黄色のMで表示します。ドックで番号を押し直したり、番号付きのアイコンを右クリックしてMを切り替えたりできます。
+
+In Doubles, both opposing HP bars now determine the order of first appearance (1–4). Simultaneous detections are numbered from left to right. A changed portrait with the same name can trigger a Mega Evolution badge and updated image. Click to adjust marks or right-click a numbered icon to toggle the M.
+
 ## 0.11.0 Beta 7
 
 [配布ファイル / Assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta7)

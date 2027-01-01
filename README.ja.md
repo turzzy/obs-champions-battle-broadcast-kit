@@ -2,13 +2,13 @@
 
 『ポケモンチャンピオンズ』の見せ合いから両チームの6匹をOBSに自動表示し、勝敗を入力すると選出と結果をPNGに残せる無料の非公式プラグインです。
 
-**[最新版をダウンロード（ベータを含む）](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 7 のファイル](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta7) · [更新履歴](CHANGELOG.md)
+**[最新版をダウンロード（ベータを含む）](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 8 のファイル](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta8) · [更新履歴](CHANGELOG.md)
 
-**Beta 7** ｜ シングルで相手の初登場順を自動で **1・2・3** と表示します。番号は手動で修正できます。[メガシンカと位置補正の使い方](docs/guide.ja.md#feature-marks)
+**Beta 8** ｜ ダブルでも相手の初登場順を **1・2・3・4** と自動表示します。番号は手動で修正できます。[メガシンカと位置補正の使い方](docs/guide.ja.md#feature-marks)
 
-[Windows x64 EXE](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-windows-x64-setup.exe) · [Windows x64 ZIP](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-windows-x64.zip) · [macOS PKG](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-macos-universal.pkg) · [Stream Deck](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/com.champions-battle-broadcast-kit.deck.streamDeckPlugin) · [SHA-256](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/CHECKSUMS.txt)
+[Windows x64 EXE](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta8/obs-champions-battle-broadcast-kit-0.11.0-beta8-windows-x64-setup.exe) · [Windows x64 ZIP](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta8/obs-champions-battle-broadcast-kit-0.11.0-beta8-windows-x64.zip) · [macOS PKG](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta8/obs-champions-battle-broadcast-kit-0.11.0-beta8-macos-universal.pkg) · [Stream Deck](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta8/com.champions-battle-broadcast-kit.deck.streamDeckPlugin) · [SHA-256](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta8/CHECKSUMS.txt)
 
-**OBS 31以降 ＋ Switchのキャプチャ映像** ｜ Windows 10/11 x64（EXE / ZIP、Windows 11 VMで起動確認済み）・macOS 12以降（PKG、OBSの対応OSも要確認）。[動作環境](#動作環境)
+**OBS 31以降 ＋ Switchのキャプチャ映像** ｜ Windows 10/11 x64（EXE / ZIP、Beta 7はWindows 11 VMで起動確認済み）・macOS 12以降（PKG、OBSの対応OSも要確認）。[動作環境](#動作環境)
 
 OBSを終了 → AssetsからOSに合うファイルを導入 → ［ドック］でキットを開き、［設定・テスト］でシーンを作成。[導入手順](#インストール手順) · [初期設定](#初期設定) · [よくある質問](#よくある質問) · [English](README.en.md)
 
@@ -49,7 +49,7 @@ OBSを終了 → AssetsからOSに合うファイルを導入 → ［ドック�
 | 機能 | できること |
 | --- | --- |
 | [持ち物](docs/guide.ja.md#feature-items) | 見せ合いで取得した道具を味方の右下に重ね、選出順に合わせて移動。 |
-| [相手の選出](docs/guide.ja.md#feature-marks) | シングルでは登場順を自動表示。メガシンカは黄色のMで表示。番号は手動で修正可能。 |
+| [相手の選出](docs/guide.ja.md#feature-marks) | シングル・ダブルで登場順を自動表示。メガシンカは黄色のMで表示。番号は手動で修正可能。 |
 | [カウンター](docs/guide.ja.md#feature-counter) | 通算勝数などを自由に命名し、加算・訂正。 |
 | [今日の勝敗](docs/guide.ja.md#feature-record) | 勝ち・負け・引き分けを集計。直前の取り消し、訂正、新しい集計の開始に対応。 |
 | [対戦履歴（PNG）](docs/guide.ja.md#feature-battle-history) | 勝敗入力時に日時・成績・両チームの6匹・選出順・相手に付けた印を1枚の画像に保存。保存先を変更でき、相手名は初期設定で非表示。 |
@@ -89,7 +89,7 @@ OBSを終了 → AssetsからOSに合うファイルを導入 → ［ドック�
 | --- | --- |
 | OBS Studio | 31 以降（現行ベータは macOS の OBS 33.0.3 で確認）。OBS の表示言語が日本語の場合は日本語、それ以外の場合は英語で表示します。 |
 | macOS | キットは12以降（Appleシリコン・Intel）。OBS本体の要件も満たしてください。[macOS 12ではOBS 32.1.2まで](https://obsproject.com/kb/macos-versions)。 |
-| Windows | Windows 10／11（x64）向け。Windows 11の仮想環境でOBS 33.1.0への導入とドックの表示を確認しました。実機は未確認です。 |
+| Windows | Windows 10／11（x64）向け。Beta 7ではWindows 11の仮想環境でOBS 33.1.0への導入とドックの表示を確認しました。実機は未確認です。 |
 | ゲーム映像 | Nintendo Switch の『ポケモンチャンピオンズ』を、キャプチャボードから 1920×1080 または 1280×720（16:9）で取り込みます。選出一覧は日本語の選手映像で検証済みです。他言語は試験対応です。名前モザイクの位置は日本語表示で測定しています。他の言語で遊ぶ場合は、プレビューで位置を確認してください。 |
 
 <a id="入れ方"></a>
@@ -152,7 +152,7 @@ ZIP 版を更新するときは OBS を終了し、手動配置したフォル�
 
 **別アプリや仮想カメラは必要ですか？**　通常の表示には不要です。OBSの中で動きます。Stream Deckや大会ソフトとの連携時だけ、別途WebSocketを設定します。
 
-**どこまで自動ですか？**　個人配信では両チームの6匹と自分の選出順を読み取ります。シングルでは相手の登場順もHP欄から読み取ります。ダブルではドックで印を付けます。勝敗は［本日の集計を開始］後、次の見せ合いに進む前に手入力します。
+**どこまで自動ですか？**　個人配信では両チームの6匹と自分の選出順を読み取ります。シングル・ダブルともに、相手の登場順をHP欄から読み取ります。勝敗は［本日の集計を開始］後、次の見せ合いに進む前に手入力します。
 
 **6匹が空のままです。**　［設定・テスト］の［選出一覧］をオンにし、黒帯があれば［ゲーム画面の範囲を合わせる］で調整します。見せ合い中に［判定位置を確認］で枠を見比べてください。
 
@@ -191,7 +191,7 @@ Elgato Stream Deck を使うと、手元のキーで相手の選出に印を付�
 
 1. **選出一覧を確認します。** 見せ合い画面が表示されると、自分と相手の6匹が配信画面に並びます。選出確定後は、自分が選んだ3匹（ダブルは4匹）が先発から順に並びます。読み取り結果が誤っている場合は、OBS のホットキー［一覧を消去］を使うと、次の見せ合いまで空の枠に戻ります。
 2. **選択中の情報をカバーで隠します。** 技や交代先を選び始める前にドック上部の［選択カバー］を押し、選択を終えたらもう一度押して解除します。交代先や選出画面を隠すときは、事前に［ゲーム枠全体］を設定してください。
-3. **相手の選出を確認します。** シングルでは相手のHP欄から初登場順に番号が付きます。誤った番号はドックの［相手の選出］で外し、正しい順に押し直します。ダブルでは登場順に手動で押します。
+3. **相手の選出を確認します。** シングル・ダブルともに相手のHP欄から初登場順に番号が付きます。誤った番号はドックの［相手の選出］で外し、正しい順に押し直します。ダブルで同時に認識した2匹は画面左から順に番号が付きます。
 4. **見どころと対戦結果を記録します。** 振り返りたい場面では、配信中または録画中に［見どころを記録］を押します。各対戦が終わったら［勝ち］［負け］［引き分け］のいずれかを押し、その日の成績を更新します。この企画では、勝った対戦でカウンターの［+1］も押し、通算勝数を更新します。
 
 選択カバーの切り替えや相手の選出への印付けは、OBS の［設定］→［ホットキー］で「対戦配信」を検索し、キーに割り当てられます。Stream Deck から操作する場合は、個人配信用のページを使用します。[Stream Deck 操作ガイド](docs/streamdeck.ja.md)

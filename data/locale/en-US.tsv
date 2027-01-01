@@ -677,5 +677,5 @@ YouTube のチャプターにはなりません（	Not valid as YouTube chapters
 対戦画像の保存先	Choose a folder for battle images
 相手のトレーナー名を画像に含める	Include the opponent’s Trainer name
 オンにすると、配信のモザイク設定にかかわらず、見せ合い時の相手名をそのまま保存します。	When enabled, the image includes the unblurred name from Team Preview, even if the name is hidden on stream.
-シングルは登場順を自動認識します。印のあるポケモンを右クリックするとメガシンカの印（M）を切り替えます。	Single battles are marked automatically. Right-click a marked Pokémon to toggle its Mega Evolution badge (M).
+シングル・ダブルの登場順を自動認識します。印のあるポケモンを右クリックするとメガシンカの印（M）を切り替えます。	Singles and doubles are marked automatically. Right-click a marked Pokémon to toggle its Mega Evolution badge (M).
 相手のHP欄　倍率 %3%　位置補正 X %1 / Y %2（1920×1080基準）	Opponent HP bar at %3%, offset X %1 / Y %2 (at 1920×1080)

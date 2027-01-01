@@ -2,13 +2,13 @@
 
 A free, unofficial OBS Studio overlay for Pokémon Champions. Show both teams automatically at Team Preview and save your picks and result as a PNG when you log a battle.
 
-**[Download the latest build, including betas](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 7 assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta7) · [Changelog](CHANGELOG.md)
+**[Download the latest build, including betas](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases)** · [0.11.0 Beta 8 assets](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/tag/0.11.0-beta8) · [Changelog](CHANGELOG.md)
 
-**Beta 7** · In singles, opponents are numbered **1, 2, 3** as they appear. You can correct the order manually. [Mega Evolution and capture alignment](docs/guide.en.md#feature-marks)
+**Beta 8** · In Doubles, the kit now numbers opponents **1, 2, 3, 4** in order of first appearance. You can correct the order manually. [Mega Evolution and capture alignment](docs/guide.en.md#feature-marks)
 
-[Windows x64 EXE](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-windows-x64-setup.exe) · [Windows x64 ZIP](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-windows-x64.zip) · [macOS PKG](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/obs-champions-battle-broadcast-kit-0.11.0-beta7-macos-universal.pkg) · [Stream Deck](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/com.champions-battle-broadcast-kit.deck.streamDeckPlugin) · [SHA-256](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta7/CHECKSUMS.txt)
+[Windows x64 EXE](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta8/obs-champions-battle-broadcast-kit-0.11.0-beta8-windows-x64-setup.exe) · [Windows x64 ZIP](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta8/obs-champions-battle-broadcast-kit-0.11.0-beta8-windows-x64.zip) · [macOS PKG](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta8/obs-champions-battle-broadcast-kit-0.11.0-beta8-macos-universal.pkg) · [Stream Deck](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta8/com.champions-battle-broadcast-kit.deck.streamDeckPlugin) · [SHA-256](https://github.com/turzzy/obs-champions-battle-broadcast-kit/releases/download/0.11.0-beta8/CHECKSUMS.txt)
 
-**OBS 31+ and a Switch capture feed** | Windows 10/11 x64 (EXE / ZIP, launch tested in a Windows 11 VM) or macOS 12+ (PKG, check OBS compatibility). [Requirements](#requirements)
+**OBS 31+ and a Switch capture feed** | Windows 10/11 x64 (EXE / ZIP, Beta 7 launch tested in a Windows 11 VM) or macOS 12+ (PKG, check OBS compatibility). [Requirements](#requirements)
 
 Quit OBS → install the file for your OS under Assets → open the kit in Docks and create a scene in Setup / Test. [Installation](#installation) · [Initial setup](#initial-setup) · [FAQ](#faq) · [日本語](README.ja.md)
 
@@ -49,7 +49,7 @@ Keep a post-battle record alongside the overlays you use during play.
 | Feature | What you can do |
 | --- | --- |
 | [Held items](docs/guide.en.md#feature-items) | Show captured item icons on your Pokémon and keep each item with its holder when picks reorder. |
-| [Opponent marks](docs/guide.en.md#feature-marks) | Singles automatically show the order of appearance and a yellow M for Mega Evolution. Correct marks manually. |
+| [Opponent marks](docs/guide.en.md#feature-marks) | Singles and Doubles automatically show the order of appearance and a yellow M for Mega Evolution. Correct marks manually. |
 | [Counter](docs/guide.en.md#feature-counter) | Name a running total, increment it or correct its value. |
 | [Today’s record](docs/guide.en.md#feature-record) | Track wins, losses and draws. Undo the last entry, correct totals or start a fresh tally. |
 | [Battle history (PNG)](docs/guide.en.md#feature-battle-history) | Save each result, local time, record, both teams, your picks and marked opponents in one image. Choose a folder. Opponent names are off by default. |
@@ -89,7 +89,7 @@ The sample screens use shapes for Pokémon and fictional chat messages on the ri
 | --- | --- |
 | OBS Studio | Version 31 or later. The current beta was checked with OBS 33.0.3 on macOS. The kit's interface is Japanese when OBS is set to Japanese and English otherwise. |
 | macOS | The kit targets 12+ (Apple silicon and Intel). Your Mac must also support the installed OBS version. [On macOS 12, use OBS 32.1.2 or earlier](https://obsproject.com/kb/macos-versions). |
-| Windows | Windows 10 or 11 (x64). Installation and dock display were tested in OBS 33.1.0 on a Windows 11 VM. Physical hardware remains untested. |
+| Windows | Windows 10 or 11 (x64). Beta 7 installation and dock display were tested in OBS 33.1.0 on a Windows 11 VM. Physical hardware remains untested. |
 | Game input | The Nintendo Switch version of *Pokémon Champions*, captured at 1920×1080 or 1280×720 in a 16:9 frame. Team recognition was verified with Japanese player-view recordings. Other game languages have experimental support. The name-mosaic positions were measured on the Japanese display. Check them in the preview if you play in another language. |
 
 <a id="install"></a>
@@ -152,7 +152,7 @@ If you cannot select the capture device or the mosaic is misaligned, see [Troubl
 
 **Do I need another app or Virtual Camera?** The overlay runs inside OBS. Enable WebSocket only for optional Stream Deck or tournament integrations.
 
-**What is automatic?** On personal streams the kit reads both teams of six and your pick order. In singles, it reads opposing Pokémon from the HP bar. In doubles, mark them manually. Start a tally and enter each result manually before the next Team Preview.
+**What is automatic?** On personal streams the kit reads both teams of six and your pick order. In Singles and Doubles, the kit reads opposing Pokémon from their HP bars. Start a tally and enter each result manually before the next Team Preview.
 
 **Why are the slots empty?** Enable team lists in Setup / Test, adjust the game area to exclude borders and inspect the detection guides during Team Preview.
 
@@ -191,7 +191,7 @@ In this example, the streamer scene shows both the total wins in a 100-win chall
 
 1. **Check both team lists.** Team Preview fills each side with six Pokémon. Once you confirm your picks, your three selected Pokémon (four in Doubles) appear first, starting with the lead. If the capture is wrong, use the **Clear lists** OBS hotkey to return to empty slots until the next Team Preview.
 2. **Hide your choices.** Press **Selection cover** at the top of the dock before choosing a move or switch. Press it again when done. Select **Whole game frame** in advance to hide switches or team selection.
-3. **Check opposing picks.** In singles, the kit numbers opposing Pokémon as they first appear in the HP bar. Under **Opp. picks** in the dock, clear incorrect marks and select the Pokémon in order. In doubles, mark each one manually.
+3. **Check opposing picks.** In Singles and Doubles, the kit numbers opposing Pokémon as they first appear in the HP bar. Under **Opp. picks** in the dock, clear incorrect marks and select the Pokémon in order. When two are recognized together, the one on the left gets the first number.
 4. **Record highlights and results.** Press **Save highlight** while streaming or recording to flag a moment for review. After each battle, press **Won**, **Lost** or **Draw** to update today’s record. For this challenge, also press **+1** on the counter after each win.
 
 To assign keys for the cover or opponent marks, search for “Battle Broadcast” under **Settings → Hotkeys** in OBS. On Stream Deck, use the personal stream page. [Stream Deck guide](docs/streamdeck.en.md)

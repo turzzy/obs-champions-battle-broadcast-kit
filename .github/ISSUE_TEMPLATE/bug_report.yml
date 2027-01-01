@@ -13,7 +13,7 @@ body:
     attributes:
       label: Kit version / キットのバージョン
       description: Use the downloaded filename including the beta number. If unknown, see Setup / Test → About this plugin. / ベータ番号を含む取得ファイル名。不明なら［設定・テスト］→［このプラグインについて］の版。
-      placeholder: "0.11.0-beta7-windows-x64-setup.exe"
+      placeholder: "0.11.0-beta8-windows-x64-setup.exe"
     validations:
       required: true
   - type: input

@@ -233,7 +233,7 @@ public:
 	std::vector<int> order(uint64_t gameGen) const; // empty for another game
 	void clear();
 	// Automatic reads never undo an operator's decision about a slot.
-	bool observe(uint64_t game, int slot, int replaces, std::shared_ptr<const Image> mega = {});
+	bool observe(uint64_t game, int slot, int replaces, std::shared_ptr<const Image> mega = {}, int picks = 3);
 	void toggleMega(uint64_t game, int slot, std::shared_ptr<const Image> strip);
 	void applyDisplay(Snapshot &s) const;
 

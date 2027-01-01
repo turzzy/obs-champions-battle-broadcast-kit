@@ -164,13 +164,13 @@ In **Properties** for **Your Pokémon** or **Opponent’s Six**, toggle **Dim th
 
 ### Mark the Pokémon your opponent brings out
 
-In Singles, the kit compares the opponent’s HP bar icon with the six Pokémon from Team Preview and numbers them in order of first appearance. Returning Pokémon keep their numbers. In Doubles, click the buttons near the top of the dock in appearance order.
+In Singles and Doubles, the kit compares opposing HP bar icons with the six Pokémon from Team Preview and numbers them in order of first appearance. Returning Pokémon keep their numbers. In Doubles, the kit numbers up to four opponents. When it recognizes two at once, it numbers the left one first.
 
 The kit measures uniform scale and offset from the six opponent cards on the standard Team Preview screen and applies both to the HP bar, Mega Evolution messages and icon crops throughout that battle. During a battle, select **Check detection areas** to see the scale and offset (at 1920×1080), the HP bar in cyan and the portrait area in pink. Both are measured again at the next Team Preview.
 
 - **Corrections** — Click to unmark a slot, then click the correct slots in order. A slot you unmark stays excluded from automatic marking for the rest of the battle.
-- **Mega Evolution** — When the Japanese battle message and HP bar confirm a change, the icon updates and gains a yellow M. Its number stays the same. Right-click a numbered button to add the badge manually or restore the original image.
-- **Illusion** — The visible Pokémon gets the number until its identity is revealed. The kit attempts to correct the number if the HP bar remains visible during the reveal. Check the marks after switches under Illusion or after Transform.
+- **Mega Evolution** — Singles uses the Japanese battle message and HP bar. Doubles assumes Mega Evolution after three consecutive readings match a known name but none of the original icons. The icon updates and gains a yellow M. Its number stays the same. Right-click a numbered button to add the badge manually or restore the original image.
+- **Illusion** — The visible Pokémon gets the number until its identity is revealed. In Singles, the kit attempts to correct the number if the HP bar remains visible during the reveal. Check the marks after switches under Illusion or after Transform.
 
 - Once three (four in Doubles) are marked, the rest are dimmed.
 - **Clear** removes all current marks.
@@ -195,7 +195,7 @@ On your first day, click **Start today's tally** in the **Personal Stream** tab.
 In Personal Stream, the kit saves one image per result when a team list is available. You can use this without streaming or recording.
 
 1. Under **Today's Record**, **Save battle image with result** is on by default. Files go to the `CBKit` folder in your system Pictures folder. To choose another location, go to **Save settings… → Change…**.
-2. The kit reads your picks from the confirmation screen. In Singles, check the automatic marks and correct them in OBS or on Stream Deck. The image keeps both teams in their original order, numbers your picks and the opponents you marked, and includes any held items captured for your team.
+2. The kit reads your picks from the confirmation screen. In Singles and Doubles, check the automatic marks and correct them in OBS or on Stream Deck. The image keeps both teams in their original order, numbers your picks and the opponents you marked, and includes any held items captured for your team.
 3. Before clearing the lists or starting the next Team Preview, select **Won**, **Lost** or **Draw** in OBS, with a hotkey or on Stream Deck. Select **Open folder** to view the image.
 
 A filename such as `CBKit_2026-12-13_21-35-08_WIN.png` uses the local date and time you entered the result. A numeric suffix prevents overwriting files with the same name.
